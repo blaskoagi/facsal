@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A facsal családfája, anyakönyvi forrásai és kutatási naplója.">
   <title>facsal · Családfakutatás</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <style>
     :root {
       color-scheme: light;
@@ -109,15 +107,20 @@
     .source-list .tag { margin-right: .5rem; }
     .place-map { margin-bottom: .75rem; }
     .place-map figcaption { margin-top: .55rem; font-size: .82rem; color: var(--muted); }
-    #family-map { height: clamp(20rem, 55vw, 35rem); border-radius: .35rem; background: var(--soft); isolation: isolate; }
-    #map-fallback { padding: .6rem .8rem; }
-    .map-pin { border: 2px solid white; border-radius: 50%; background: var(--pin, #274c3d); box-shadow: 0 1px 5px #0007; }
-    .map-pin-varga { --pin: var(--varga); }
-    .map-pin-mezes { --pin: var(--mezes); }
-    .map-pin-blasko { --pin: var(--blasko); }
-    .map-pin-murai { --pin: var(--murai); }
-    .map-popup-name { display: block; font-weight: 700; }
-    .map-popup p { margin: .4rem 0; }
+    .map-scroll { overflow-x: auto; border-radius: .35rem; background: var(--soft); }
+    #family-map { display: block; width: 100%; min-width: 880px; }
+    #family-map .river { fill: none; stroke: #8cabb1; stroke-width: 2; stroke-linecap: round; }
+    #family-map .river-name { fill: #46666b; font-size: 13px; font-style: italic; }
+    #family-map .map-label { fill: var(--ink); text-anchor: middle; font-size: 14px; cursor: pointer; }
+    #family-map .map-label:hover .map-town, #family-map .map-label:focus .map-town { text-decoration: underline; }
+    #family-map .map-town { font-size: 15px; font-weight: 700; }
+    #family-map .map-leader { fill: none; stroke: currentColor; stroke-width: 1; opacity: .7; }
+    #family-map .map-dot { fill: currentColor; stroke: var(--soft); stroke-width: 1.5; }
+    #family-map .map-varga { color: var(--varga); }
+    #family-map .map-mezes { color: var(--mezes); }
+    #family-map .map-blasko { color: var(--blasko); }
+    #family-map .map-murai { color: var(--murai); }
+    @media (max-width: 940px) { .map-scroll-hint::after { content: ' A teljes térkép oldalra görgethető.'; } }
     tr:target { background: var(--soft); }
     .person-facts { margin: .6rem 0 .85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .45rem; }
     .person-facts div { min-width: 0; padding: .45rem .55rem; border: 1px solid var(--line); border-radius: .35rem; }
@@ -369,9 +372,17 @@
         <p>A települést az ismert eseménnyel és az adat eredetével együtt tüntetjük fel.</p>
       </div>
       <figure class="panel place-map">
-        <div id="family-map" role="region" aria-label="A családi helyszínek interaktív térképe" hidden></div>
-        <p id="map-fallback" role="status">A helyszínek az alábbi táblázatban is megtalálhatók.</p>
-        <figcaption>A térkép nagyítható és mozgatható. A jelölőre kattintva megjelennek a kapcsolódó nevek és események. A kérdőjel bizonytalan családi kötődést jelöl.</figcaption>
+        <div class="map-scroll" tabindex="0" role="region" aria-label="A családi helyszínek vázlattérképe">
+          <svg id="family-map" viewBox="0 0 960 470" aria-labelledby="sketch-title">
+            <title id="sketch-title">Családi helyszínek a Duna és a Tisza mentén</title>
+            <path class="river" d="M7 139 Q90 160 148 140 T255 143 Q299 156 342 140 Q383 112 410 141 Q426 164 422 212 Q434 280 408 338 T412 470"/>
+            <path class="river" d="M918 56 Q902 99 870 122 Q832 149 827 184 Q818 219 782 241 Q713 256 692 293 Q658 318 678 354 T644 470"/>
+            <text class="river-name" x="195" y="130">Duna</text>
+            <text class="river-name" x="781" y="269">Tisza</text>
+            <g id="map-labels"></g>
+          </svg>
+        </div>
+        <figcaption class="map-scroll-hint">Vázlattérkép a Duna és a Tisza vonalával. A feliratokra kattintva megnyílik a helyszín és a forrás.</figcaption>
       </figure>
       <div class="table-wrap">
         <table>
@@ -481,8 +492,6 @@
 
     <footer>Megjelenítési minta <a href="https://family.arminhamp.com/">Family research · Armin Hamp</a></footer>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script>
     'use strict';
 
@@ -493,8 +502,8 @@
       { id: 'murai', label: 'Murai–Fekete' }
     ];
     const people = {
-      2: { name: 'Varga Balázs' },
-      3: { name: 'Blaskó Ágnes' },
+      2: { name: 'Varga Balázs', children: '2' },
+      3: { name: 'Blaskó Ágnes', children: '2' },
       4: { name: 'Varga László', note: 'Szülei azonosítása a családi közlésen alapul.' },
       5: { name: 'Mézes Klára' },
       6: { name: 'Blaskó Béla (fiatalabb)' },
@@ -507,8 +516,8 @@
       13: { name: 'Pap Katalin', born: '1920', died: '2000', birthplace: 'Eger', basis: 'Pedagógusi visszaemlékezés', note: 'Az Angolkisasszonyok egri tanítóképzőjében végzett. 1941-től Görbeházán tanított.' },
       14: { name: 'Murai Gábor' },
       15: { name: 'Fekete Éva', note: 'Édesanyja Müller Irén a családi közlés szerint. Fekete János lehetséges apa.' },
-      16: { name: 'Varga Imre', born: '1865–1866?', birthplace: 'Rábacsanak', basis: 'Anyakönyvi kép', note: 'A születési év az iratokban közölt életkorból becsült. József születésekor (1898) földműves, Béla születésekor (1911) napszámos.', sources: ['f-jozsef', 'f-varga'] },
-      17: { name: 'Feller Mária', born: '1875', birthplace: 'Árpás', basis: 'Anyakönyvi kép', note: 'Rábacsanakon élt. 1898-ban háztartásbeli. A családi közlésben Fellner alakban is szerepel.', sources: ['f-feller-kereszteles', 'f-jozsef', 'f-varga', 'f-halal'] },
+      16: { name: 'Varga Imre', born: '1865–1866?', birthplace: 'Rábacsanak', children: 'Legalább 2', basis: 'Anyakönyvi kép', note: 'A születési év az iratokban közölt életkorból becsült. József születésekor (1898) földműves, Béla születésekor (1911) napszámos.', sources: ['f-jozsef', 'f-varga'] },
+      17: { name: 'Feller Mária', born: '1875', birthplace: 'Árpás', children: 'Legalább 2', basis: 'Anyakönyvi kép', note: 'Rábacsanakon élt. 1898-ban háztartásbeli. A családi közlésben Fellner alakban is szerepel.', sources: ['f-feller-kereszteles', 'f-jozsef', 'f-varga', 'f-halal'] },
       18: { name: 'Tengelics János', born: '1864–1865?', basis: 'Anyakönyvi kép', note: 'A születési év az 1910-es iratban közölt életkorból becsült. A korábbi családi közlés Istvánt említett. Két anyakönyvi kép Jánost nevez meg.', sources: ['f-tengelics', 'f-hazassag'] },
       19: { name: 'Nagy Ilona', born: '1873–1874?', basis: 'Anyakönyvi kép', note: 'A születési év az 1910-es iratban közölt életkorból becsült.', sources: ['f-tengelics', 'f-hazassag'] },
       21: { name: 'Kemenczky Júlia' },
@@ -543,8 +552,6 @@
     const canvas = byId('fan');
     const context = canvas.getContext('2d');
     const panel = byId('szemely');
-    let placeMap;
-    let placeLayer;
     let activeBranch = 'all';
     let selected = 1;
     let cursor = 1;
@@ -690,11 +697,13 @@
       addText(detail, 'span', status(selected), 'tag');
       addText(detail, 'h3', nodeName(selected));
       if (person) {
+        const knownChildren = person.children ?? (person.candidate ? undefined : 'Legalább 1');
         const facts = addText(detail, 'dl', '', 'person-facts');
         for (const [label, value] of [
           ['Születési év', person.born],
           ['Halálozási év', person.died],
-          ['Születési hely', person.birthplace]
+          ['Születési hely', person.birthplace],
+          ['Ismert gyermekek', knownChildren]
         ]) {
           const item = addText(facts, 'div', '');
           addText(item, 'dt', label);
@@ -742,64 +751,44 @@
     }
 
     const mapPlaces = [
-      ['rabacsanak', 'Rábacsanak', 'varga', 47.526, 17.290, 'Varga Béla · Tengelics Mária · Varga Imre, földműves és napszámos'],
-      ['arpas', 'Árpás', 'varga', 47.516, 17.398, 'Feller Mária és a Feller–Sámson család'],
-      ['komarom', 'Komárom?', 'mezes', 47.748, 18.122, 'Mézes Ferenc, asztalos · a születési hely családi közlés'],
-      ['budapest', 'Budapest', 'varga', 47.498, 19.040, 'Varga Béla és Tengelics Mária házassága, 1937'],
-      ['jozsefvaros', 'Budapest VIII.', 'mezes', 47.491, 19.078, 'Mézes Ferenc és Bense Mária · Kis Fuvaros utca 4., 1941-es anyakönyvi nyom'],
-      ['hatvan', 'Hatvan', 'murai', 47.666, 19.683, 'Murai Andrea? · családi közlés'],
-      ['eger', 'Eger', 'blasko', 47.903, 20.377, 'Pap Katalin és Blaskó Béla · tanítóképző'],
-      ['polgar', 'Polgár', 'blasko', 47.870, 21.112, 'Blaskó Béla (1911) · tanító'],
-      ['gorbehaza', 'Görbeháza', 'blasko', 47.824, 21.231, 'Blaskó Béla és Pap Katalin · tanítók'],
-      ['devavanya', 'Dévaványa', 'blasko', 47.032, 20.960, 'Blaskó Béla és Czibulka Irén házassága, 1910'],
-      ['mezotur', 'Mezőtúr', 'blasko', 47.006, 20.620, 'Vigh Vilma születése, 1867'],
-      ['torokszentmiklos', 'Törökszentmiklós', 'blasko', 47.178, 20.412, 'Blaskó Pál és Vigh Vilma házassága, 1883'],
-      ['kapolna', 'Kápolna', 'blasko', 47.758, 20.245, 'Blaskó Béla · kántortanító, Vigh Vilma halála, 1955']
+      ['rabacsanak', 'Rábacsanak', 'varga', [94, 217], [94, 29], ['Varga Béla · Tengelics Mária', 'Varga Imre · Feller Mária']],
+      ['arpas', 'Árpás', 'varga', [116, 225], [135, 287], ['Feller Mária · Feller Móricz', 'Sámson Erzsébet']],
+      ['komarom', 'Komárom?', 'mezes', [247, 148], [250, 29], ['Mézes Ferenc, asztalos']],
+      ['budapest', 'Budapest', 'varga', [402, 220], [387, 29], ['Varga Béla', 'Tengelics Mária']],
+      ['jozsefvaros', 'Budapest VIII.', 'mezes', [416, 229], [371, 298], ['Mézes Ferenc · Bense Mária', '1941-es lakcímnyom']],
+      ['hatvan', 'Hatvan', 'murai', [529, 190], [512, 97], ['Murai Andrea?']],
+      ['eger', 'Eger', 'blasko', [652, 128], [650, 29], ['Pap Katalin · Blaskó Béla']],
+      ['polgar', 'Polgár', 'blasko', [787, 141], [805, 29], ['Blaskó Béla, tanító']],
+      ['gorbehaza', 'Görbeháza', 'blasko', [811, 155], [864, 201], ['Blaskó Béla', 'Pap Katalin']],
+      ['devavanya', 'Dévaványa', 'blasko', [770, 350], [821, 415], ['Blaskó Béla · Czibulka Irén']],
+      ['mezotur', 'Mezőtúr', 'blasko', [702, 359], [613, 415], ['Vigh Vilma']],
+      ['torokszentmiklos', 'Törökszentmiklós', 'blasko', [658, 318], [508, 379], ['Blaskó Pál · Vigh Vilma']],
+      ['kapolna', 'Kápolna', 'blasko', [629, 166], [616, 240], ['Blaskó Béla, kántortanító', 'Vigh Vilma']]
     ];
 
-    function setupPlaceMap() {
-      if (!window.L) return;
-      const container = byId('family-map');
-      container.hidden = false;
-      const fallback = byId('map-fallback');
-      fallback.hidden = true;
-      placeMap = L.map(container, { scrollWheelZoom: false, minZoom: 5, maxZoom: 18 })
-        .setView([47.54, 19.35], 7);
-      placeLayer = L.featureGroup().addTo(placeMap);
-      const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> közreműködők'
-      });
-      let anyTileLoaded = false;
-      tiles.on('tileload', () => { anyTileLoaded = true; fallback.hidden = true; });
-      tiles.on('tileerror', () => {
-        if (anyTileLoaded) return;
-        fallback.textContent = 'A térképi háttér nem töltődött be. Az alábbi táblázatban minden helyszín elérhető.';
-        fallback.hidden = false;
-      });
-      tiles.addTo(placeMap);
+    function addMapElement(parent, tag, attributes, text = '') {
+      const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+      element.textContent = text;
+      parent.append(element);
+      return element;
     }
 
     function updatePlaceMap(branch) {
-      if (!placeLayer) return;
-      placeLayer.clearLayers();
-      for (const [id, label, scope, lat, lng, peopleText] of mapPlaces) {
+      const labels = byId('map-labels');
+      labels.replaceChildren();
+      for (const [id, town, scope, [px, py], [x, y], names] of mapPlaces) {
         if (branch !== 'all' && scope !== branch) continue;
-        const marker = L.marker([lat, lng], {
-          title: label + ' · ' + peopleText,
-          alt: label,
-          icon: L.divIcon({ className: 'map-pin map-pin-' + scope, iconSize: [18, 18] })
+        const label = addMapElement(labels, 'a', {
+          href: '#hely-' + id, class: 'map-label map-' + scope,
+          'aria-label': [town, ...names].join(' · ')
         });
-        const popup = document.createElement('div');
-        popup.className = 'map-popup';
-        addText(popup, 'strong', label, 'map-popup-name');
-        addText(popup, 'p', peopleText);
-        const details = addText(popup, 'a', 'Helyszín és forrás');
-        details.href = '#hely-' + id;
-        marker.bindTooltip(label).bindPopup(popup).addTo(placeLayer);
+        const lineEnd = y < py ? y + names.length * 18 + 7 : y - 16;
+        addMapElement(label, 'line', { x1: px, y1: py, x2: x, y2: lineEnd, class: 'map-leader' });
+        addMapElement(label, 'circle', { cx: px, cy: py, r: 4.5, class: 'map-dot' });
+        addMapElement(label, 'text', { x, y, class: 'map-town' }, town);
+        names.forEach((name, index) => addMapElement(label, 'text', { x, y: y + (index + 1) * 18 }, name));
       }
-      const bounds = placeLayer.getBounds();
-      if (bounds.isValid()) placeMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 11, animate: false });
     }
 
     function renderPeopleList() {
@@ -979,7 +968,6 @@
     renderFilters();
     renderMatrix();
     renderSearch();
-    setupPlaceMap();
     applyFilter('all');
     setTheme(darkMode.matches);
   </script>
