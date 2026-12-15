@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A facsal családfája, anyakönyvi forrásai és kutatási naplója.">
   <title>facsal · Családfakutatás</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <style>
     :root {
       color-scheme: light;
@@ -105,20 +107,22 @@
     .source-list li { padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--panel); }
     .source-list p { color: var(--muted); font-size: .88rem; margin: .22rem 0 0; }
     .source-list .tag { margin-right: .5rem; }
-    .place-map { margin-bottom: .75rem; overflow-x: auto; }
+    .place-map { margin-bottom: .75rem; }
     .place-map figcaption { margin-top: .55rem; font-size: .82rem; color: var(--muted); }
-    .map-grid {
-      position: relative; min-width: 54rem; height: 17rem; border-radius: .35rem; background-color: var(--soft);
-      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 15% 28%;
-    }
-    .map-grid a {
-      position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
-      font-size: .78rem; font-weight: 650; border: 1px solid var(--line); border-radius: .4rem;
-      background: var(--panel); text-decoration: none; padding: .26rem .55rem;
-    }
-    .map-grid a small { display: block; font-size: .71rem; font-weight: 500; color: var(--muted); }
-    .map-grid a:hover, tr:target { background: var(--soft); }
+    #family-map { height: clamp(20rem, 55vw, 35rem); border-radius: .35rem; background: var(--soft); isolation: isolate; }
+    #map-fallback { padding: .6rem .8rem; }
+    .map-pin { border: 2px solid white; border-radius: 50%; background: var(--pin, #274c3d); box-shadow: 0 1px 5px #0007; }
+    .map-pin-varga { --pin: var(--varga); }
+    .map-pin-mezes { --pin: var(--mezes); }
+    .map-pin-blasko { --pin: var(--blasko); }
+    .map-pin-murai { --pin: var(--murai); }
+    .map-popup-name { display: block; font-weight: 700; }
+    .map-popup p { margin: .4rem 0; }
+    tr:target { background: var(--soft); }
+    .person-facts { margin: .6rem 0 .85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .45rem; }
+    .person-facts div { min-width: 0; padding: .45rem .55rem; border: 1px solid var(--line); border-radius: .35rem; }
+    .person-facts dt { font-size: .75rem; color: var(--muted); }
+    .person-facts dd { margin: 0; font-size: .94rem; font-weight: 650; }
     .journal { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
     .journal article { border-left: 3px solid var(--accent); }
     .journal h3 { margin: .45rem 0 .65rem; }
@@ -340,10 +344,10 @@
           <p>A házastárs és a szülők neve egyezik a többi bejegyzésben olvasható nevekkel.</p>
         </li>
         <li id="f-mezes" data-scope="mezes">
-          <span class="tag">Index · azonosítási jelölt</span>
-          <a href="https://www.familysearch.org/ark:/61903/1:1:6CTH-LY1B">A Mézes–Bense névpár egy budapesti halotti bejegyzésben</a>
-          <p>A bejegyzésben szereplő szülők neve egyezik a családi közléssel. További irat kell a családi ág azonosításához.</p>
-          <p><a href="https://www.familysearch.org/ark:/61903/3:1:S3HY-DR6Q-Q42?view=index&amp;personArk=%2Fark%3A%2F61903%2F1%3A1%3A6CTH-LY1B&amp;action=view&amp;lang=en">Anyakönyvi kép · 129. kép</a></p>
+          <span class="tag">Anyakönyvi kép · a családi kapcsolat ellenőrzésre vár</span>
+          <a href="https://www.familysearch.org/ark:/61903/3:1:S3HY-DR6Q-Q42?view=index&amp;personArk=%2Fark%3A%2F61903%2F1%3A1%3A6CTH-LY1B&amp;action=view&amp;lang=en">A Mézes–Bense névpár és a Kis Fuvaros utcai cím, 1941</a>
+          <p>Budapest VIII., 129. kép, legfelső sor. A bejegyzésben az elhunyt újszülött Mézes Ferenc szülei Mézes Ferenc és Bense Mária. A feltüntetett cím Kis Fuvaros utca 4. A családfához tartozás külön igazolandó.</p>
+          <p><a href="https://www.familysearch.org/ark:/61903/1:1:6CTH-LY1B">Kereshető névmutató</a></p>
         </li>
         <li id="f-komaromi-lapok" data-scope="mezes">
           <span class="tag">Újságoldal · azonosítási jelölt</span>
@@ -365,40 +369,9 @@
         <p>A települést az ismert eseménnyel és az adat eredetével együtt tüntetjük fel.</p>
       </div>
       <figure class="panel place-map">
-        <div class="map-grid" aria-label="A kutatásban szereplő települések elhelyezkedése">
-          <a data-scope="varga" href="#hely-rabacsanak" style="left:13%;top:77%"><i class="dot" style="--dot:var(--varga)"></i>Rábacsanak
-            <small>Varga Béla · Tengelics Mária</small><small>Varga Imre · földműves, napszámos</small>
-          </a>
-          <a data-scope="varga" href="#hely-arpas" style="left:16%;top:38%"><i class="dot" style="--dot:var(--varga)"></i>Árpás
-            <small>Feller Mária · Feller Móricz</small><small>Sámson Erzsébet · Sámson László</small>
-            <small>Feller János · Csizmazia Zsuzsanna</small><small>Gerebenits Erzsébet</small>
-          </a>
-          <a data-scope="mezes" href="#hely-komarom" style="left:34%;top:45%"><i class="dot" style="--dot:var(--mezes)"></i>Komárom?
-            <small>Mézes Ferenc · asztalos</small>
-          </a>
-          <a data-scope="varga" href="#hely-budapest" style="left:49%;top:82%"><i class="dot" style="--dot:var(--varga)"></i>Budapest
-            <small>Varga Béla · Tengelics Mária</small>
-          </a>
-          <a data-scope="murai" href="#hely-hatvan" style="left:62%;top:53%"><i class="dot" style="--dot:var(--murai)"></i>Hatvan
-            <small>Murai Andrea?</small>
-          </a>
-          <a data-scope="blasko" href="#hely-eger" style="left:75%;top:19%"><i class="dot" style="--dot:var(--blasko)"></i>Eger
-            <small>Pap Katalin · id. Blaskó Béla</small><small>Egri tanítóképző</small>
-          </a>
-          <a data-scope="blasko" href="#hely-polgar" style="left:91%;top:38%"><i class="dot" style="--dot:var(--blasko)"></i>Polgár
-            <small>Blaskó Béla (1911) · tanító</small>
-          </a>
-          <a data-scope="blasko" href="#hely-gorbehaza" style="left:90%;top:72%"><i class="dot" style="--dot:var(--blasko)"></i>Görbeháza
-            <small>Blaskó Béla · Pap Katalin</small><small>Tanítók</small>
-          </a>
-          <a data-scope="blasko" href="#hely-devavanya" style="left:73%;top:88%"><i class="dot" style="--dot:var(--blasko)"></i>Dévaványa
-            <small>Blaskó Béla · Czibulka Irén</small><small>Házasság, 1910</small>
-          </a>
-          <a data-scope="blasko" href="#hely-mezotur" style="left:61%;top:77%"><i class="dot" style="--dot:var(--blasko)"></i>Mezőtúr
-            <small>Vigh Vilma születése, 1867</small>
-          </a>
-        </div>
-        <figcaption>Vázlatos elhelyezkedés nyugatról keletre. A kérdőjel bizonytalan családi kötődést jelöl.</figcaption>
+        <div id="family-map" role="region" aria-label="A családi helyszínek interaktív térképe" hidden></div>
+        <p id="map-fallback" role="status">A helyszínek az alábbi táblázatban is megtalálhatók.</p>
+        <figcaption>A térkép nagyítható és mozgatható. A jelölőre kattintva megjelennek a kapcsolódó nevek és események. A kérdőjel bizonytalan családi kötődést jelöl.</figcaption>
       </figure>
       <div class="table-wrap">
         <table>
@@ -407,6 +380,7 @@
             <tr id="hely-rabacsanak" data-scope="varga"><th scope="row">Rábacsanak</th><td>Varga Béla és Tengelics Mária születése. Varga Imre földművesként, később napszámosként szerepel. Feller Máriát 1898-ban háztartásbeliként jegyezték be.</td><td><a href="#f-jozsef">1898-as születési kép</a> · <a href="#f-varga">1911-es születési kép</a></td></tr>
             <tr id="hely-arpas" data-scope="varga"><th scope="row">Árpás</th><td>Feller Mária itt született és itt keresztelték. Szülei, Feller Móricz és Sámson Erzsébet itt házasodtak össze. A házassági sor az ő szüleiket is megnevezi.</td><td><a href="#f-feller-kereszteles">Keresztelési kép</a> · <a href="#f-arpas-hazassag">Házassági kép</a></td></tr>
             <tr id="hely-budapest" data-scope="varga"><th scope="row">Budapest</th><td>Varga Béla és Tengelics Mária házassága, 1937</td><td><a href="#f-hazassag">Anyakönyvi kép</a></td></tr>
+            <tr id="hely-jozsefvaros" data-scope="mezes"><th scope="row">Budapest VIII.</th><td>Mézes Ferenc és Bense Mária neve egy 1941-es halotti lapon. Az iraton szereplő cím Kis Fuvaros utca 4.</td><td><a href="#f-mezes">Anyakönyvi kép</a> · a családi kapcsolat ellenőrzésre vár</td></tr>
             <tr id="hely-komarom" data-scope="mezes"><th scope="row">Komárom</th><td>Mézes Ferenc asztalos lehetséges születési helye</td><td>Családi közlés · a történeti hely pontosítandó</td></tr>
             <tr id="hely-eger" data-scope="blasko"><th scope="row">Eger</th><td>Pap Katalin születése és a házaspár tanítóképzős kötődése</td><td>Családi közlés</td></tr>
             <tr id="hely-polgar" data-scope="blasko"><th scope="row">Polgár</th><td>Az 1911-ben Dévaványán született Blaskó Béla itt kezdett tanítani.</td><td>Görbeházi pedagógusi visszaemlékezés</td></tr>
@@ -414,7 +388,8 @@
             <tr data-scope="blasko"><th scope="row">Dévaványa és Kápolna</th><td>Az 1887-ben született Blaskó Béla Dévaványán iparos tanonciskolát vezetett, Kápolnán kántortanító és iskolaigazgató volt.</td><td><a href="#f-blasko-kantor">Pedagógusi életrajz</a></td></tr>
             <tr id="hely-devavanya" data-scope="blasko"><th scope="row">Dévaványa</th><td>Blaskó Béla tanító és Czibulka Irén itt házasodtak össze 1910-ben. A következő évben itt született Béla fiuk.</td><td><a href="#f-blasko-czibulka-hazassag">Házassági lap</a> · <a href="#f-blasko-bela-szuletes">Születési lap</a></td></tr>
             <tr id="hely-mezotur" data-scope="blasko"><th scope="row">Mezőtúr</th><td>Vigh Vilma itt született 1867. március 21-én. Szülei Vigh Pál és Griff Terézia.</td><td><a href="#f-vigh-vilma-kereszteles">Keresztelési lap</a></td></tr>
-            <tr data-scope="blasko"><th scope="row">Törökszentmiklós és Kápolna</th><td>Vigh Vilma halotti lapja szerint 1883-ban Törökszentmiklóson házasodott össze Blaskó Pállal. Özvegyként Kápolnán halt meg 1955-ben.</td><td><a href="#f-vigh-vilma-halal">Kápolnai halotti lap</a></td></tr>
+            <tr id="hely-torokszentmiklos" data-scope="blasko"><th scope="row">Törökszentmiklós</th><td>Blaskó Pál és Vigh Vilma házassága, 1883 a későbbi halotti lap szerint.</td><td><a href="#f-vigh-vilma-halal">Kápolnai halotti lap</a></td></tr>
+            <tr id="hely-kapolna" data-scope="blasko"><th scope="row">Kápolna</th><td>Blaskó Béla kántortanítóként és igazgatóként dolgozott itt. Vigh Vilma 1955-ben itt halt meg.</td><td><a href="#f-blasko-kantor">Életrajz</a> · <a href="#f-vigh-vilma-halal">Halotti lap</a></td></tr>
             <tr id="hely-hatvan" data-scope="murai"><th scope="row">Hatvan</th><td>A Murai ág kutatásának egyik kiindulópontja</td><td>Családi közlés</td></tr>
           </tbody>
         </table>
@@ -427,6 +402,12 @@
         <p>Minden bejegyzés megmutatja, melyik forrás változtatta meg a családfát, és hol maradt nyitva a kérdés.</p>
       </div>
       <div class="journal">
+        <article class="panel" id="mezes-kis-fuvaros-utca" data-scope="mezes">
+          <time datetime="2026-12-15">2026. december 15.</time>
+          <h3>A Mézes–Bense névpár a Józsefvárosban</h3>
+          <p>Az 1941. március 23-án elhunyt újszülött Mézes Ferenc halotti bejegyzése két szülőt nevez meg, Mézes Ferencet és Bense Máriát. A lapról egy budapesti cím is kiolvasható, a VIII. kerületi Kis Fuvaros utca 4. Ez az 1941-es cím a házaspár azonosításának új támpontja. Mézes Klárával a kapcsolat még vizsgálandó.</p>
+          <p><a href="#f-mezes">Az eredeti halotti lap</a> · <a href="#hely-jozsefvaros">A helyszín</a></p>
+        </article>
         <article class="panel" id="vigh-vilma-mezotur-kapolna" data-scope="blasko">
           <time datetime="2026-12-15">2026. december 15.</time>
           <h3>Vigh Vilma útja Mezőtúrtól Kápolnáig</h3>
@@ -500,6 +481,8 @@
 
     <footer>Megjelenítési minta <a href="https://family.arminhamp.com/">Family research · Armin Hamp</a></footer>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script>
     'use strict';
 
@@ -516,29 +499,29 @@
       5: { name: 'Mézes Klára' },
       6: { name: 'Blaskó Béla (fiatalabb)' },
       7: { name: 'Murai Andrea' },
-      8: { name: 'Varga Béla', years: '1911–1966', basis: 'Anyakönyvi kép és index', note: 'Rábacsanak. Az 1937-es házasság és a halotti index is támogatja az azonosítást.', sources: ['f-varga', 'f-hazassag', 'f-halal'] },
-      9: { name: 'Tengelics Mária', years: '1910', basis: 'Anyakönyvi kép', note: 'Rábacsanak. Az apja a születési és a házassági bejegyzésben is Tengelics János.', sources: ['f-tengelics', 'f-hazassag'] },
-      10: { name: 'Mézes Ferenc', years: '1905 vagy 1915? – 1989', note: 'Komárom és az asztalos foglalkozás családi közlés. A budapesti indexben szereplő azonos nevű apa kutatási jelölt.', sources: ['f-mezes'] },
-      11: { name: 'Bense Mária', years: '1910–1995', sources: ['f-mezes'] },
-      12: { name: 'Blaskó Béla (idősebb)', years: '1911–2009', basis: 'Anyakönyvi kép és korabeli sajtó', note: 'Dévaványán született, Egerben képezte magát. Polgáron tanított, 1942-ben Görbeházára költözött. Matematika–fizika szakos tanár és iskolaigazgató-helyettes volt.', sources: ['f-blasko-bela-szuletes', 'f-blasko-kituntetes', 'f-blasko-riport'] },
-      13: { name: 'Pap Katalin', years: '1920–2000', basis: 'Pedagógusi visszaemlékezés', note: 'Egerben született, és az Angolkisasszonyok egri tanítóképzőjében végzett. 1941-től Görbeházán tanított.' },
+      8: { name: 'Varga Béla', born: '1911', died: '1966', birthplace: 'Rábacsanak', basis: 'Anyakönyvi kép és index', note: 'Az 1937-es házasság és a halotti index is támogatja az azonosítást.', sources: ['f-varga', 'f-hazassag', 'f-halal'] },
+      9: { name: 'Tengelics Mária', born: '1910', birthplace: 'Rábacsanak', basis: 'Anyakönyvi kép', note: 'Az apja a születési és a házassági bejegyzésben is Tengelics János.', sources: ['f-tengelics', 'f-hazassag'] },
+      10: { name: 'Mézes Ferenc', born: '1905? vagy 1915?', died: '1989', birthplace: 'Komárom?', note: 'A születési hely és az asztalos foglalkozás családi közlés. Az 1941-es budapesti iratban szereplő azonos nevű apa kutatási jelölt.', sources: ['f-mezes'] },
+      11: { name: 'Bense Mária', born: '1910', died: '1995', note: 'A budapesti halotti iratban szereplő azonos nevű anya kutatási jelölt.', sources: ['f-mezes'] },
+      12: { name: 'Blaskó Béla (idősebb)', born: '1911', died: '2009', birthplace: 'Dévaványa', basis: 'Anyakönyvi kép és korabeli sajtó', note: 'Egerben képezte magát. Polgáron tanított, 1942-ben Görbeházára költözött. Matematika–fizika szakos tanár és iskolaigazgató-helyettes volt.', sources: ['f-blasko-bela-szuletes', 'f-blasko-kituntetes', 'f-blasko-riport'] },
+      13: { name: 'Pap Katalin', born: '1920', died: '2000', birthplace: 'Eger', basis: 'Pedagógusi visszaemlékezés', note: 'Az Angolkisasszonyok egri tanítóképzőjében végzett. 1941-től Görbeházán tanított.' },
       14: { name: 'Murai Gábor' },
       15: { name: 'Fekete Éva', note: 'Édesanyja Müller Irén a családi közlés szerint. Fekete János lehetséges apa.' },
-      16: { name: 'Varga Imre', basis: 'Anyakönyvi kép', note: 'Rábacsanakon született és élt. József születésekor (1898) földműves, Béla születésekor (1911) napszámos.', sources: ['f-jozsef', 'f-varga'] },
-      17: { name: 'Feller Mária', years: '1875', basis: 'Anyakönyvi kép', note: 'Árpáson született, Rábacsanakon élt. 1898-ban háztartásbeli. A családi közlésben Fellner alakban is szerepel.', sources: ['f-feller-kereszteles', 'f-jozsef', 'f-varga', 'f-halal'] },
-      18: { name: 'Tengelics János', basis: 'Anyakönyvi kép', note: 'A korábbi családi közlés Istvánt említett. Két anyakönyvi kép Jánost nevez meg.', sources: ['f-tengelics', 'f-hazassag'] },
-      19: { name: 'Nagy Ilona', basis: 'Anyakönyvi kép', sources: ['f-tengelics', 'f-hazassag'] },
+      16: { name: 'Varga Imre', born: '1865–1866?', birthplace: 'Rábacsanak', basis: 'Anyakönyvi kép', note: 'A születési év az iratokban közölt életkorból becsült. József születésekor (1898) földműves, Béla születésekor (1911) napszámos.', sources: ['f-jozsef', 'f-varga'] },
+      17: { name: 'Feller Mária', born: '1875', birthplace: 'Árpás', basis: 'Anyakönyvi kép', note: 'Rábacsanakon élt. 1898-ban háztartásbeli. A családi közlésben Fellner alakban is szerepel.', sources: ['f-feller-kereszteles', 'f-jozsef', 'f-varga', 'f-halal'] },
+      18: { name: 'Tengelics János', born: '1864–1865?', basis: 'Anyakönyvi kép', note: 'A születési év az 1910-es iratban közölt életkorból becsült. A korábbi családi közlés Istvánt említett. Két anyakönyvi kép Jánost nevez meg.', sources: ['f-tengelics', 'f-hazassag'] },
+      19: { name: 'Nagy Ilona', born: '1873–1874?', basis: 'Anyakönyvi kép', note: 'A születési év az 1910-es iratban közölt életkorból becsült.', sources: ['f-tengelics', 'f-hazassag'] },
       21: { name: 'Kemenczky Júlia' },
       22: { name: 'Bense István?', candidate: true, note: 'Bense Mária lehetséges apja a családi emlékezet szerint. A kapcsolat igazolásához születési vagy házassági bejegyzés kell.' },
       23: { name: 'Szécsi Erzsébet' },
-      24: { name: 'Blaskó Béla (kántortanító)', years: '1887', basis: 'Anyakönyvi kép és pedagógusi életrajz', note: 'Törökszentmiklóson született. Dévaványán tanított, és itt kötött házasságot Czibulka Irénnel. Kápolnán kántortanító, dalárdavezető és 1928-tól iskolaigazgató volt.', sources: ['f-blasko-czibulka-hazassag', 'f-blasko-kantor'] },
+      24: { name: 'Blaskó Béla (kántortanító)', born: '1887', birthplace: 'Törökszentmiklós', basis: 'Anyakönyvi kép és pedagógusi életrajz', note: 'Dévaványán tanított, és itt kötött házasságot Czibulka Irénnel. Kápolnán kántortanító, dalárdavezető és 1928-tól iskolaigazgató volt.', sources: ['f-blasko-czibulka-hazassag', 'f-blasko-kantor'] },
       25: { name: 'Czibulka Irén', basis: 'Anyakönyvi kép', note: 'Czibulka Gáspár és Sambach Mária lánya. 1910. július 6-án Dévaványán ment feleségül Blaskó Bélához.', sources: ['f-blasko-czibulka-hazassag', 'f-blasko-bela-szuletes'] },
       30: { name: 'Fekete János?', candidate: true, note: 'Fekete Éva lehetséges apja a családi közlés szerint.' },
       31: { name: 'Müller Irén', note: 'Fekete Éva édesanyja a családi közlés szerint.' },
-      34: { name: 'Feller Móricz', years: '1843', basis: 'Anyakönyvi kép', note: 'Árpáson keresztelték meg. 1874-ben itt vette feleségül Sámson Erzsébetet.', sources: ['f-moricz-kereszteles', 'f-arpas-hazassag', 'f-feller-kereszteles'] },
-      35: { name: 'Sámson Erzsébet', years: '1850?', basis: 'Anyakönyvi kép', note: 'Feller Mária anyja. Az 1874-es házassági sorban 18 éves. Az azonos szülők 1850-ben megkeresztelt Erzsébet nevű lánya ekkor 23 éves lett volna.', sources: ['f-arpas-hazassag', 'f-samson-kereszteles', 'f-feller-kereszteles'] },
+      34: { name: 'Feller Móricz', born: '1843', birthplace: 'Árpás? (keresztelés)', basis: 'Anyakönyvi kép', note: 'Árpáson keresztelték meg. 1874-ben itt vette feleségül Sámson Erzsébetet.', sources: ['f-moricz-kereszteles', 'f-arpas-hazassag', 'f-feller-kereszteles'] },
+      35: { name: 'Sámson Erzsébet', born: '1850?', birthplace: 'Árpás?', basis: 'Anyakönyvi kép', note: 'Feller Mária anyja. Az 1874-es házassági sorban 18 éves. Az azonos szülők 1850-ben megkeresztelt Erzsébet nevű lánya ekkor 23 éves lett volna.', sources: ['f-arpas-hazassag', 'f-samson-kereszteles', 'f-feller-kereszteles'] },
       48: { name: 'Blaskó Pál', basis: 'Anyakönyvi kép', note: 'A kántortanító Blaskó Béla apja az 1910-es dévaványai házassági bejegyzés szerint.', sources: ['f-blasko-czibulka-hazassag'] },
-      49: { name: 'Vigh Vilma', years: '1867–1955', basis: 'Anyakönyvi kép', note: 'Mezőtúron született és Vilhelminaként keresztelték. A kápolnai halotti lap szerint 1883-ban Törökszentmiklóson házasodott össze Blaskó Pállal.', sources: ['f-vigh-vilma-kereszteles', 'f-vigh-vilma-halal', 'f-blasko-czibulka-hazassag'] },
+      49: { name: 'Vigh Vilma', born: '1867', died: '1955', birthplace: 'Mezőtúr', basis: 'Anyakönyvi kép', note: 'Vilhelminaként keresztelték. A kápolnai halotti lap szerint 1883-ban Törökszentmiklóson házasodott össze Blaskó Pállal.', sources: ['f-vigh-vilma-kereszteles', 'f-vigh-vilma-halal', 'f-blasko-czibulka-hazassag'] },
       50: { name: 'Czibulka Gáspár', basis: 'Anyakönyvi kép', note: 'Czibulka Irén apja az 1910-es dévaványai házassági bejegyzés szerint.', sources: ['f-blasko-czibulka-hazassag'] },
       51: { name: 'Sambach Mária', basis: 'Anyakönyvi kép', note: 'Czibulka Irén anyja az 1910-es dévaványai házassági bejegyzés szerint.', sources: ['f-blasko-czibulka-hazassag'] },
       68: { name: 'Feller János', basis: 'Anyakönyvi kép', note: 'Feller Móricz apja az árpási házassági és keresztelési bejegyzés szerint.', sources: ['f-arpas-hazassag', 'f-moricz-kereszteles'] },
@@ -560,6 +543,8 @@
     const canvas = byId('fan');
     const context = canvas.getContext('2d');
     const panel = byId('szemely');
+    let placeMap;
+    let placeLayer;
     let activeBranch = 'all';
     let selected = 1;
     let cursor = 1;
@@ -704,7 +689,19 @@
       const person = people[selected];
       addText(detail, 'span', status(selected), 'tag');
       addText(detail, 'h3', nodeName(selected));
-      addText(detail, 'p', [generationNames[depth(selected)], branchOf(selected)?.label, person?.years].filter(Boolean).join(' · '));
+      if (person) {
+        const facts = addText(detail, 'dl', '', 'person-facts');
+        for (const [label, value] of [
+          ['Születési év', person.born],
+          ['Halálozási év', person.died],
+          ['Születési hely', person.birthplace]
+        ]) {
+          const item = addText(facts, 'div', '');
+          addText(item, 'dt', label);
+          addText(item, 'dd', value || '–');
+        }
+      }
+      addText(detail, 'p', [generationNames[depth(selected)], branchOf(selected)?.label].filter(Boolean).join(' · '));
       if (person?.note) addText(detail, 'p', person.note);
       if (selected === 1) addText(detail, 'p', 'A két gyermek felmenői azonosak. Az ábrán vagy a listában lehet megnyitni a részleteket.');
       if (missing(selected)) addText(detail, 'p', 'Ehhez a szülőhöz egyelőre nincs név. A gyermek születési, házassági vagy halotti bejegyzése segíthet.');
@@ -739,8 +736,70 @@
       }
       byId('no-sources').hidden = Boolean(document.querySelector('.source-list li:not([hidden])'));
       byId('no-journal').hidden = Boolean(document.querySelector('.journal article:not([hidden])'));
+      updatePlaceMap(branch);
       renderPeopleList();
       selectPerson(id);
+    }
+
+    const mapPlaces = [
+      ['rabacsanak', 'Rábacsanak', 'varga', 47.526, 17.290, 'Varga Béla · Tengelics Mária · Varga Imre, földműves és napszámos'],
+      ['arpas', 'Árpás', 'varga', 47.516, 17.398, 'Feller Mária és a Feller–Sámson család'],
+      ['komarom', 'Komárom?', 'mezes', 47.748, 18.122, 'Mézes Ferenc, asztalos · a születési hely családi közlés'],
+      ['budapest', 'Budapest', 'varga', 47.498, 19.040, 'Varga Béla és Tengelics Mária házassága, 1937'],
+      ['jozsefvaros', 'Budapest VIII.', 'mezes', 47.491, 19.078, 'Mézes Ferenc és Bense Mária · Kis Fuvaros utca 4., 1941-es anyakönyvi nyom'],
+      ['hatvan', 'Hatvan', 'murai', 47.666, 19.683, 'Murai Andrea? · családi közlés'],
+      ['eger', 'Eger', 'blasko', 47.903, 20.377, 'Pap Katalin és Blaskó Béla · tanítóképző'],
+      ['polgar', 'Polgár', 'blasko', 47.870, 21.112, 'Blaskó Béla (1911) · tanító'],
+      ['gorbehaza', 'Görbeháza', 'blasko', 47.824, 21.231, 'Blaskó Béla és Pap Katalin · tanítók'],
+      ['devavanya', 'Dévaványa', 'blasko', 47.032, 20.960, 'Blaskó Béla és Czibulka Irén házassága, 1910'],
+      ['mezotur', 'Mezőtúr', 'blasko', 47.006, 20.620, 'Vigh Vilma születése, 1867'],
+      ['torokszentmiklos', 'Törökszentmiklós', 'blasko', 47.178, 20.412, 'Blaskó Pál és Vigh Vilma házassága, 1883'],
+      ['kapolna', 'Kápolna', 'blasko', 47.758, 20.245, 'Blaskó Béla · kántortanító, Vigh Vilma halála, 1955']
+    ];
+
+    function setupPlaceMap() {
+      if (!window.L) return;
+      const container = byId('family-map');
+      container.hidden = false;
+      const fallback = byId('map-fallback');
+      fallback.hidden = true;
+      placeMap = L.map(container, { scrollWheelZoom: false, minZoom: 5, maxZoom: 18 })
+        .setView([47.54, 19.35], 7);
+      placeLayer = L.featureGroup().addTo(placeMap);
+      const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> közreműködők'
+      });
+      let anyTileLoaded = false;
+      tiles.on('tileload', () => { anyTileLoaded = true; fallback.hidden = true; });
+      tiles.on('tileerror', () => {
+        if (anyTileLoaded) return;
+        fallback.textContent = 'A térképi háttér nem töltődött be. Az alábbi táblázatban minden helyszín elérhető.';
+        fallback.hidden = false;
+      });
+      tiles.addTo(placeMap);
+    }
+
+    function updatePlaceMap(branch) {
+      if (!placeLayer) return;
+      placeLayer.clearLayers();
+      for (const [id, label, scope, lat, lng, peopleText] of mapPlaces) {
+        if (branch !== 'all' && scope !== branch) continue;
+        const marker = L.marker([lat, lng], {
+          title: label + ' · ' + peopleText,
+          alt: label,
+          icon: L.divIcon({ className: 'map-pin map-pin-' + scope, iconSize: [18, 18] })
+        });
+        const popup = document.createElement('div');
+        popup.className = 'map-popup';
+        addText(popup, 'strong', label, 'map-popup-name');
+        addText(popup, 'p', peopleText);
+        const details = addText(popup, 'a', 'Helyszín és forrás');
+        details.href = '#hely-' + id;
+        marker.bindTooltip(label).bindPopup(popup).addTo(placeLayer);
+      }
+      const bounds = placeLayer.getBounds();
+      if (bounds.isValid()) placeMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 11, animate: false });
     }
 
     function renderPeopleList() {
@@ -871,7 +930,10 @@
       const point = [(event.clientX - rect.left) * canvas.width / rect.width,
                      (event.clientY - rect.top) * canvas.height / rect.height];
       const hit = shapes.find(({ shape }) => context.isPointInPath(shape, ...point));
-      if (hit) selectPerson(hit.id);
+      if (hit) {
+        selectPerson(hit.id);
+        if (matchMedia('(max-width: 730px)').matches) panel.scrollIntoView({ block: 'nearest' });
+      }
     });
     canvas.addEventListener('keydown', event => {
       const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' '];
@@ -917,6 +979,7 @@
     renderFilters();
     renderMatrix();
     renderSearch();
+    setupPlaceMap();
     applyFilter('all');
     setTheme(darkMode.matches);
   </script>
