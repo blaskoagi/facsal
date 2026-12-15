@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>facsal · Családfa</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f3e9;
+      --card: #fffdf8;
+      --ink: #292a23;
+      --muted: #585b50;
+      --green: #2b5747;
+      --line: #d4cfbe;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main { max-width: 74rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem); }
+    header {
+      border-block: 1px solid var(--line);
+      padding: clamp(2rem, 7vw, 5rem) 0;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.15; font-family: Georgia, serif; }
+    h1 { font-size: clamp(3rem, 10vw, 6.5rem); letter-spacing: -.05em; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.45rem); }
+    h3 { font-size: 1.25rem; }
+    p { margin: .55rem 0 0; }
+    .label {
+      margin: 0 0 .65rem;
+      color: var(--green);
+      font-size: .77rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .lead { max-width: 42rem; color: var(--muted); font-size: 1.08rem; }
+    .children { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
+    .child {
+      padding: .18rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: 2rem;
+      background: var(--card);
+    }
+    .branches {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+      margin: 1.5rem 0;
+    }
+    .branch, .sources {
+      padding: clamp(1.15rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      background: var(--card);
+    }
+    .branch { border-top: 4px solid var(--green); }
+    .branch.maternal { border-top-color: #9c573a; }
+    .ancestor {
+      margin-top: 1.25rem;
+      padding: .9rem 0 0;
+      border-top: 1px solid var(--line);
+    }
+    ul.tree { list-style: none; margin: .65rem 0 0; padding: 0 0 0 1rem; border-left: 1px solid var(--line); }
+    .tree li { position: relative; margin: .48rem 0; }
+    .tree li::before {
+      position: absolute;
+      top: .8em;
+      left: -1rem;
+      width: .65rem;
+      border-top: 1px solid var(--line);
+      content: "";
+    }
+    .note { display: block; color: var(--muted); font-size: .86rem; }
+    details { margin-top: .65rem; }
+    summary { width: fit-content; color: var(--green); cursor: pointer; }
+    a { color: var(--green); text-underline-offset: .15em; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .sources p { max-width: 48rem; }
+    .sources ul { margin-bottom: 0; }
+    @media (max-width: 700px) {
+      .branches { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="label">Családfakutatás</p>
+      <h1>facsal</h1>
+      <p class="lead">Két gyermek felmenői a Varga–Mézes és a Blaskó–Murai családi ágon.</p>
+      <div class="children" aria-label="A családfa kiindulópontjai">
+        <span class="child">1. gyermek</span>
+        <span class="child">2. gyermek</span>
+      </div>
+    </header>
+
+    <div class="branches">
+      <section class="branch" aria-labelledby="paternal">
+        <p class="label">Apai ág</p>
+        <h2 id="paternal">Varga Balázs</h2>
+        <section class="ancestor" aria-labelledby="varga">
+          <h3 id="varga">Varga László</h3>
+          <ul class="tree" aria-label="Varga László felmenői">
+            <li>
+              <strong>Varga Béla</strong> <span class="note">1911–1966 · Rábacsanak</span>
+              <details>
+                <summary>Szülei az anyakönyvben</summary>
+                <ul class="tree">
+                  <li>Varga Imre</li>
+                  <li>Feller Mária <span class="note">A családi közlésben Fellner Mária.</span></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <strong>Tengelics Mária</strong> <span class="note">1910 · Rábacsanak</span>
+              <details>
+                <summary>Szülei az anyakönyvben</summary>
+                <ul class="tree">
+                  <li>Tengelics János <span class="note">A családi közlésben Tengelics István.</span></li>
+                  <li>Nagy Ilona</li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+        </section>
+        <section class="ancestor" aria-labelledby="mezes">
+          <h3 id="mezes">Mézes Klára</h3>
+          <ul class="tree" aria-label="Mézes Klára felmenői">
+            <li>
+              <strong>Mézes Ferenc</strong> <span class="note">1905 vagy 1915 körül? – 1989</span>
+              <ul class="tree" aria-label="Mézes Ferenc ismert felmenői">
+                <li>Kemenczky Júlia</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Bense Mária</strong> <span class="note">1910–1995</span>
+              <ul class="tree" aria-label="Bense Mária felmenői">
+                <li>Szécsi Erzsébet</li>
+                <li>Bense István? <span class="note">Az apai kapcsolat ellenőrzésre vár.</span></li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <section class="branch maternal" aria-labelledby="maternal">
+        <p class="label">Anyai ág</p>
+        <h2 id="maternal">Blaskó Ágnes</h2>
+        <section class="ancestor" aria-labelledby="blasko">
+          <h3 id="blasko">Blaskó Béla <small>(fiatalabb)</small></h3>
+          <ul class="tree" aria-label="A fiatalabb Blaskó Béla felmenői">
+            <li><strong>Blaskó Béla</strong> <span class="note">Idősebb</span></li>
+            <li><strong>Pap Katalin</strong> <span class="note">1920, Eger – 2000, Budapest</span></li>
+          </ul>
+        </section>
+        <section class="ancestor" aria-labelledby="murai">
+          <h3 id="murai">Murai Andrea</h3>
+          <ul class="tree" aria-label="Murai Andrea felmenői">
+            <li><strong>Murai Gábor</strong></li>
+            <li><strong>Fekete Éva</strong></li>
+          </ul>
+        </section>
+      </section>
+    </div>
+
+    <section class="sources" aria-labelledby="sources">
+      <h2 id="sources">Források</h2>
+      <p>A családfa a családi közlésekkel indul. A kérdőjel ellenőrzésre váró adatot vagy rokoni kapcsolatot jelöl.</p>
+      <p>Varga Béla és Tengelics Mária születési bejegyzése, valamint 1937-es budapesti házassági bejegyzésük egymást erősíti. A kapcsolatuk Varga Lászlóval családi közlésen alapul.</p>
+      <ul>
+        <li><a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9TVN-X69">Varga Béla születési bejegyzése</a></li>
+        <li><a href="https://www.familysearch.org/ark:/61903/3:1:33SQ-GTVN-DCR">Tengelics Mária születési bejegyzése</a></li>
+        <li><a href="https://www.familysearch.org/ark:/61903/3:1:S3HT-DWK3-LNQ">Varga Béla és Tengelics Mária házassági bejegyzése</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
