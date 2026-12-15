@@ -3,184 +3,749 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>facsal · Családfa</title>
+  <meta name="description" content="A facsal családfája, anyakönyvi forrásai és kutatási naplója.">
+  <title>facsal · Családfakutatás</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f7f3e9;
-      --card: #fffdf8;
-      --ink: #292a23;
-      --muted: #585b50;
-      --green: #2b5747;
-      --line: #d4cfbe;
+      --paper: #f3efe6; --panel: #fffdf7; --ink: #262c27; --muted: #585e53;
+      --line: #d6d0c1; --accent: #274c3d; --soft: #e7e9dd; --focus: #1966a8;
+      --varga: #447a64; --mezes: #9c553d; --blasko: #586e9f; --murai: #856833;
     }
-
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #171d19; --panel: #202821; --ink: #f2ecdc; --muted: #c1c6b8;
+      --line: #48534a; --accent: #b6d9bf; --soft: #2b382d; --focus: #8bc5ff;
+      --varga: #67977d; --mezes: #c4795d; --blasko: #8096c7; --murai: #b29456;
+    }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 1rem/1.6 system-ui, sans-serif;
+    html { scroll-padding-top: 1.25rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.13; }
+    h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); letter-spacing: -.05em; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.3rem; }
+    p + p { margin-top: .65rem; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: .14em; }
+    button, input, select { font: inherit; }
+    button, select, input[type="search"] {
+      color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: .35rem;
+      padding: .42rem .65rem;
     }
-    main { max-width: 74rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem); }
-    header {
-      border-block: 1px solid var(--line);
-      padding: clamp(2rem, 7vw, 5rem) 0;
+    button, select, summary { cursor: pointer; }
+    button:hover, button[aria-pressed="true"] { background: var(--soft); border-color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 77rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+    .skip { position: absolute; transform: translateY(-150%); padding: .5rem; background: var(--panel); z-index: 3; }
+    .skip:focus { transform: none; }
+    .top { border-bottom: 1px solid var(--line); }
+    .toolbar { display: flex; padding-block: .8rem; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    .wordmark { font: bold 1.45rem Georgia, serif; text-decoration: none; margin-inline-end: auto; }
+    .search { position: relative; }
+    .search input { width: min(18rem, 51vw); }
+    .search-results {
+      position: absolute; inset: calc(100% + .35rem) 0 auto; z-index: 2; background: var(--panel);
+      border: 1px solid var(--line); border-radius: .35rem; padding: .35rem; max-height: 18rem; overflow: auto;
+      box-shadow: 0 .4rem 1rem #15191126;
     }
-    h1, h2, h3 { margin: 0; line-height: 1.15; font-family: Georgia, serif; }
-    h1 { font-size: clamp(3rem, 10vw, 6.5rem); letter-spacing: -.05em; }
-    h2 { font-size: clamp(1.7rem, 4vw, 2.45rem); }
-    h3 { font-size: 1.25rem; }
-    p { margin: .55rem 0 0; }
-    .label {
-      margin: 0 0 .65rem;
-      color: var(--green);
-      font-size: .77rem;
-      font-weight: 750;
-      letter-spacing: .13em;
-      text-transform: uppercase;
+    .search-results button { display: block; width: 100%; text-align: left; border: 0; }
+    .nav { display: flex; flex-wrap: wrap; gap: .28rem 1.3rem; padding-block: .65rem; border-top: 1px solid var(--line); font-size: .9rem; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .intro { padding-block: clamp(2rem, 5vw, 4rem) 1.65rem; }
+    .eyebrow { color: var(--accent); font-size: .74rem; font-weight: 730; letter-spacing: .14em; text-transform: uppercase; }
+    .lede { color: var(--muted); max-width: 44rem; margin-top: .7rem; font-size: 1.08rem; }
+    .child-switch { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-top: 1rem; }
+    .child-switch span { color: var(--muted); font-size: .85rem; margin-right: .25rem; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-block: 1px solid var(--line); }
+    .metrics div { padding: .85rem .75rem; }
+    .metrics div + div { border-left: 1px solid var(--line); }
+    .metrics dt { color: var(--muted); font-size: .83rem; }
+    .metrics dd { margin: .2rem 0 0; font: bold clamp(1.45rem, 4vw, 2.3rem) Georgia, serif; }
+    .part { padding-block: 2.15rem; border-bottom: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; gap: 1rem; justify-content: space-between; flex-wrap: wrap; margin-bottom: .95rem; }
+    .section-heading p { max-width: 38rem; color: var(--muted); font-size: .91rem; }
+    .tree-layout { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(15rem, 1fr); gap: 1rem; align-items: start; }
+    .panel { border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); padding: clamp(.85rem, 2.4vw, 1.35rem); }
+    .fan-panel { padding-bottom: .7rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-bottom: .5rem; }
+    .filters button { font-size: .84rem; }
+    .dot { display: inline-block; width: .68rem; height: .68rem; border-radius: 50%; background: var(--dot, var(--accent)); margin-right: .36rem; }
+    .fan { display: block; width: 100%; aspect-ratio: 760 / 425; touch-action: manipulation; cursor: pointer; }
+    .legend { display: flex; flex-wrap: wrap; gap: .3rem .85rem; color: var(--muted); padding: .4rem 0; font-size: .79rem; }
+    .swatch { display: inline-block; width: .9rem; height: .68rem; vertical-align: baseline; margin-right: .32rem; border: 1px solid var(--muted); }
+    .solid { background: var(--varga); }
+    .hatched { background: repeating-linear-gradient(130deg,var(--panel),var(--panel) 2px,var(--muted) 3px,var(--panel) 4px); }
+    .dashed { border-style: dashed; background: var(--soft); }
+    .inspector h3 { margin: .28rem 0 .6rem; }
+    .inspector p, .inspector ul { font-size: .91rem; }
+    .inspector ul { padding-inline-start: 1.25rem; }
+    .tag { display: inline-block; border: 1px solid var(--line); border-radius: 2rem; padding: .08rem .56rem; color: var(--accent); font-size: .76rem; font-weight: 670; }
+    .inspector-nav { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .75rem; }
+    .inspector-nav button { font-size: .8rem; }
+    details { margin-top: .75rem; }
+    summary { font-weight: 650; color: var(--accent); }
+    .list { display: grid; grid-template-columns: repeat(auto-fit,minmax(10rem,1fr)); gap: .35rem; margin-top: .65rem; }
+    .list button { text-align: left; font-size: .84rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); }
+    table { border-collapse: collapse; width: 100%; text-align: left; font-size: .89rem; }
+    caption { text-align: left; color: var(--muted); padding: .7rem .85rem; }
+    th, td { padding: .6rem .8rem; border-top: 1px solid var(--line); }
+    thead th { white-space: nowrap; color: var(--accent); background: var(--soft); }
+    .matrix button { width: 100%; min-width: 4.7rem; text-align: left; font-size: .82rem; }
+    .meter { display: block; height: .25rem; margin-top: .25rem; background: var(--line); border-radius: 1rem; overflow: hidden; }
+    .meter i { display: block; height: 100%; background: var(--dot); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .72rem; }
+    .cards p { margin-top: .45rem; color: var(--muted); font-size: .9rem; }
+    .cards h3 { margin: .38rem 0 .15rem; }
+    .source-list { display: grid; gap: .6rem; padding: 0; list-style: none; margin: 0; }
+    .source-list li { padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--panel); }
+    .source-list p { color: var(--muted); font-size: .88rem; margin: .22rem 0 0; }
+    .source-list .tag { margin-right: .5rem; }
+    .place-map { margin-bottom: .75rem; overflow-x: auto; }
+    .place-map figcaption { margin-top: .55rem; font-size: .82rem; color: var(--muted); }
+    .map-grid {
+      position: relative; min-width: 29rem; height: 12rem; border-radius: .35rem; background-color: var(--soft);
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 15% 28%;
     }
-    .lead { max-width: 42rem; color: var(--muted); font-size: 1.08rem; }
-    .children { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
-    .child {
-      padding: .18rem .75rem;
-      border: 1px solid var(--line);
-      border-radius: 2rem;
-      background: var(--card);
+    .map-grid a {
+      position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+      font-size: .78rem; font-weight: 650; border: 1px solid var(--line); border-radius: 2rem;
+      background: var(--panel); text-decoration: none; padding: .18rem .46rem;
     }
-    .branches {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-      align-items: start;
-      margin: 1.5rem 0;
-    }
-    .branch, .sources {
-      padding: clamp(1.15rem, 3vw, 2rem);
-      border: 1px solid var(--line);
-      border-radius: .6rem;
-      background: var(--card);
-    }
-    .branch { border-top: 4px solid var(--green); }
-    .branch.maternal { border-top-color: #9c573a; }
-    .ancestor {
-      margin-top: 1.25rem;
-      padding: .9rem 0 0;
-      border-top: 1px solid var(--line);
-    }
-    ul.tree { list-style: none; margin: .65rem 0 0; padding: 0 0 0 1rem; border-left: 1px solid var(--line); }
-    .tree li { position: relative; margin: .48rem 0; }
-    .tree li::before {
-      position: absolute;
-      top: .8em;
-      left: -1rem;
-      width: .65rem;
-      border-top: 1px solid var(--line);
-      content: "";
-    }
-    .note { display: block; color: var(--muted); font-size: .86rem; }
-    details { margin-top: .65rem; }
-    summary { width: fit-content; color: var(--green); cursor: pointer; }
-    a { color: var(--green); text-underline-offset: .15em; }
-    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-    .sources p { max-width: 48rem; }
-    .sources ul { margin-bottom: 0; }
-    @media (max-width: 700px) {
-      .branches { grid-template-columns: 1fr; }
+    .map-grid a:hover, tr:target { background: var(--soft); }
+    .journal { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+    .journal article { border-left: 3px solid var(--accent); }
+    .journal h3 { margin: .45rem 0 .65rem; }
+    .journal p { font-size: .92rem; }
+    time, footer { color: var(--muted); font-size: .83rem; }
+    footer { padding-block: 1.1rem 2rem; }
+    @media (max-width: 730px) {
+      .tree-layout, .cards, .journal { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2,1fr); }
+      .metrics div:nth-child(3) { border-left: 0; }
+      .metrics div:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="label">Családfakutatás</p>
-      <h1>facsal</h1>
-      <p class="lead">Két gyermek felmenői a Varga–Mézes és a Blaskó–Murai családi ágon.</p>
-      <div class="children" aria-label="A családfa kiindulópontjai">
-        <span class="child">1. gyermek</span>
-        <span class="child">2. gyermek</span>
+  <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="top">
+    <div class="wrap toolbar">
+      <a class="wordmark" href="#tartalom">facsal</a>
+      <div class="search">
+        <input id="kereso" type="search" aria-label="Név keresése" placeholder="Név keresése" autocomplete="off" aria-controls="talalatok" aria-expanded="false">
+        <div id="talalatok" class="search-results" hidden></div>
+      </div>
+      <button id="theme" type="button" aria-pressed="false">Sötét mód</button>
+    </div>
+    <nav class="wrap nav" aria-label="Fejezetek">
+      <a href="#csaladfa">Családfa</a>
+      <a href="#lefedettseg">Lefedettség</a>
+      <a href="#kerdesek">Nyitott kérdések</a>
+      <a href="#forrasok">Források</a>
+      <a href="#helyek">Helyek</a>
+      <a href="#naplo">Kutatási napló</a>
+    </nav>
+  </header>
+
+  <main id="tartalom" class="wrap">
+    <header class="intro">
+      <p class="eyebrow">Családfakutatás</p>
+      <h1>Négy családi ág</h1>
+      <p class="lede">A Varga–Tengelics, Mézes–Bense, Blaskó–Pap és Murai–Fekete ág felmenői a két gyermek nézőpontjából.</p>
+      <div class="child-switch" role="group" aria-label="A családfa kiindulópontja">
+        <span>Kiindulópont</span>
+        <button type="button" data-root="1. gyermek" aria-pressed="true">1. gyermek</button>
+        <button type="button" data-root="2. gyermek" aria-pressed="false">2. gyermek</button>
       </div>
     </header>
+    <dl class="metrics" aria-label="A kutatás állása">
+      <div><dt>Névvel jelölt felmenői hely</dt><dd id="named-metric">20 / 30</dd></div>
+      <div><dt>Elért nemzedék</dt><dd id="depth-metric">4</dd></div>
+      <div><dt>Hivatkozott anyakönyvi tétel</dt><dd id="source-metric">5</dd></div>
+      <div><dt>Közvetlenül kereshető szülő</dt><dd id="gap-metric">9</dd></div>
+    </dl>
 
-    <div class="branches">
-      <section class="branch" aria-labelledby="paternal">
-        <p class="label">Apai ág</p>
-        <h2 id="paternal">Varga Balázs</h2>
-        <section class="ancestor" aria-labelledby="varga">
-          <h3 id="varga">Varga László</h3>
-          <ul class="tree" aria-label="Varga László felmenői">
-            <li>
-              <strong>Varga Béla</strong> <span class="note">1911–1966 · Rábacsanak</span>
-              <details>
-                <summary>Szülei az anyakönyvben</summary>
-                <ul class="tree">
-                  <li>Varga Imre</li>
-                  <li>Feller Mária <span class="note">A családi közlésben Fellner Mária.</span></li>
-                </ul>
-              </details>
-            </li>
-            <li>
-              <strong>Tengelics Mária</strong> <span class="note">1910 · Rábacsanak</span>
-              <details>
-                <summary>Szülei az anyakönyvben</summary>
-                <ul class="tree">
-                  <li>Tengelics János <span class="note">A családi közlésben Tengelics István.</span></li>
-                  <li>Nagy Ilona</li>
-                </ul>
-              </details>
-            </li>
-          </ul>
-        </section>
-        <section class="ancestor" aria-labelledby="mezes">
-          <h3 id="mezes">Mézes Klára</h3>
-          <ul class="tree" aria-label="Mézes Klára felmenői">
-            <li>
-              <strong>Mézes Ferenc</strong> <span class="note">1905 vagy 1915 körül? – 1989</span>
-              <ul class="tree" aria-label="Mézes Ferenc ismert felmenői">
-                <li>Kemenczky Júlia</li>
-              </ul>
-            </li>
-            <li>
-              <strong>Bense Mária</strong> <span class="note">1910–1995</span>
-              <ul class="tree" aria-label="Bense Mária felmenői">
-                <li>Szécsi Erzsébet</li>
-                <li>Bense István? <span class="note">Az apai kapcsolat ellenőrzésre vár.</span></li>
-              </ul>
-            </li>
-          </ul>
-        </section>
-      </section>
-
-      <section class="branch maternal" aria-labelledby="maternal">
-        <p class="label">Anyai ág</p>
-        <h2 id="maternal">Blaskó Ágnes</h2>
-        <section class="ancestor" aria-labelledby="blasko">
-          <h3 id="blasko">Blaskó Béla <small>(fiatalabb)</small></h3>
-          <ul class="tree" aria-label="A fiatalabb Blaskó Béla felmenői">
-            <li><strong>Blaskó Béla</strong> <span class="note">Idősebb</span></li>
-            <li><strong>Pap Katalin</strong> <span class="note">1920, Eger – 2000, Budapest</span></li>
-          </ul>
-        </section>
-        <section class="ancestor" aria-labelledby="murai">
-          <h3 id="murai">Murai Andrea</h3>
-          <ul class="tree" aria-label="Murai Andrea felmenői">
-            <li><strong>Murai Gábor</strong></li>
-            <li><strong>Fekete Éva</strong></li>
-          </ul>
-        </section>
-      </section>
-    </div>
-
-    <section class="sources" aria-labelledby="sources">
-      <h2 id="sources">Források</h2>
-      <p>A családfa a családi közlésekkel indul. A kérdőjel ellenőrzésre váró adatot vagy rokoni kapcsolatot jelöl.</p>
-      <p>Varga Béla és Tengelics Mária születési bejegyzése, valamint 1937-es budapesti házassági bejegyzésük egymást erősíti. A kapcsolatuk Varga Lászlóval családi közlésen alapul.</p>
-      <ul>
-        <li><a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9TVN-X69">Varga Béla születési bejegyzése</a></li>
-        <li><a href="https://www.familysearch.org/ark:/61903/3:1:33SQ-GTVN-DCR">Tengelics Mária születési bejegyzése</a></li>
-        <li><a href="https://www.familysearch.org/ark:/61903/3:1:S3HT-DWK3-LNQ">Varga Béla és Tengelics Mária házassági bejegyzése</a></li>
-      </ul>
+    <section class="part" id="csaladfa" aria-labelledby="tree-title">
+      <div class="section-heading">
+        <h2 id="tree-title">Felmenők</h2>
+        <p>A középponttól kifelé minden gyűrű egy nemzedék. Válassz egy szeletet a személy vagy a keresendő szülő adatlapjához.</p>
+      </div>
+      <div class="tree-layout">
+        <figure class="panel fan-panel">
+          <div class="filters" id="filters" role="group" aria-label="Családi ág szűrése"></div>
+          <canvas id="fan" class="fan" width="760" height="425" tabindex="0" role="group" aria-label="Interaktív felmenői legyező" aria-describedby="fan-help">
+            A legyező tartalma a felmenők listájában is elérhető.
+          </canvas>
+          <figcaption class="legend" id="fan-help">
+            <span><i class="swatch solid"></i>Névvel jelölt</span>
+            <span><i class="swatch dashed"></i>Jelölt</span>
+            <span><i class="swatch hatched"></i>Keresendő szülő</span>
+            <span>Nyilak a szeletekhez · Enter az adatlaphoz</span>
+          </figcaption>
+          <details id="list-details">
+            <summary>Felmenők listája</summary>
+            <div class="list" id="person-list"></div>
+          </details>
+        </figure>
+        <aside class="panel inspector" id="szemely" tabindex="-1" aria-label="Kiválasztott felmenő adatlapja">
+          <div id="person-detail" aria-live="polite"></div>
+          <div class="inspector-nav" id="person-navigation"></div>
+        </aside>
+      </div>
+      <noscript><p>A legyező és a névkereső JavaScriptet használ. A kutatási jegyzetek és a források lent így is olvashatók.</p></noscript>
     </section>
+
+    <section class="part" id="lefedettseg" aria-labelledby="matrix-title">
+      <div class="section-heading">
+        <h2 id="matrix-title">Lefedettség nemzedékenként</h2>
+        <p>A nevező a lehetséges felmenői helyek száma. A családi közlések beleszámítanak, a jelöltek külön jelennek meg.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="matrix">
+          <caption>A két gyermek azonos felmenői. Egy cella kiválasztásával az adott ág és nemzedék nyílik meg a legyezőben.</caption>
+          <thead id="matrix-head"></thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" id="kerdesek" aria-labelledby="gaps-title">
+      <div class="section-heading">
+        <h2 id="gaps-title">Nyitott kérdések</h2>
+        <p>Minden nyomhoz megadjuk, milyen irat segíthet eldönteni a kérdést.</p>
+      </div>
+      <div class="cards">
+        <article class="panel" data-scope="varga">
+          <span class="tag">Varga–Tengelics</span>
+          <h3>Két rábacsanaki szülőpár</h3>
+          <p>Varga Imre és Feller Mária, illetve Tengelics János és Nagy Ilona házassági bejegyzése adhatja meg a következő nemzedék neveit. A gyermekek születési bejegyzéseiben közölt életkor csak közelítő támpont.</p>
+        </article>
+        <article class="panel" data-scope="mezes">
+          <span class="tag">Mézes–Bense</span>
+          <h3>Melyik évben született Mézes Ferenc?</h3>
+          <p>A családban 1905 és 1915 is elhangzott. A Mézes–Bense házassági bejegyzésben keresendő a születési hely, az életkor és az anya neve. Kemenczky Júlia neve azonosítási támpont.</p>
+        </article>
+        <article class="panel" data-scope="blasko">
+          <span class="tag">Blaskó–Pap</span>
+          <h3>Pap Katalin és az idősebb Blaskó Béla szülei</h3>
+          <p>Pap Katalin egri születési adata konkrét kiindulópont. A házassági bejegyzés vagy a tanítóképző iratai pontosíthatják az idősebb Blaskó Béla születési helyét. Polgár egyelőre kutatási nyom.</p>
+        </article>
+        <article class="panel" data-scope="murai">
+          <span class="tag">Murai–Fekete</span>
+          <h3>Murai Gábor és Fekete Éva felmenői</h3>
+          <p>A szülőnevekhez a házassági bejegyzés a következő keresendő irat. Hatvan a családi közlésben szereplő támpont.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="part" id="forrasok" aria-labelledby="sources-title">
+      <div class="section-heading">
+        <h2 id="sources-title">Forrásjegyzék</h2>
+        <p>A minősítés az adott állításra vonatkozik. Egy személy anyakönyve és a családfához kapcsoló rokoni lánc külön ellenőrizhető.</p>
+      </div>
+      <ul class="source-list">
+        <li id="f-varga" data-scope="varga">
+          <span class="tag">Anyakönyvi kép</span>
+          <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9TVN-X69">Varga Béla születése, 1911</a>
+          <p>Szilsárkányi kötet, 83. kép. Varga Imre és Feller Mária neve és rábacsanaki lakhelye.</p>
+        </li>
+        <li id="f-tengelics" data-scope="varga">
+          <span class="tag">Anyakönyvi kép</span>
+          <a href="https://www.familysearch.org/ark:/61903/3:1:33SQ-GTVN-DCR">Tengelics Mária születése, 1910</a>
+          <p>Szilsárkányi kötet, 63. kép. Tengelics János és Nagy Ilona neve és rábacsanaki lakhelye.</p>
+        </li>
+        <li id="f-hazassag" data-scope="varga">
+          <span class="tag">Anyakönyvi kép</span>
+          <a href="https://www.familysearch.org/ark:/61903/3:1:S3HT-DWK3-LNQ">Varga Béla és Tengelics Mária házassága, 1937</a>
+          <p>Budapest, 201. bejegyzés, 70. kép. Rábacsanak szerepel mindkét születési helynél.</p>
+        </li>
+        <li id="f-halal" data-scope="varga">
+          <span class="tag">Index</span>
+          <a href="https://www.familysearch.org/ark:/61903/1:1:6MPV-VXN2">Varga Béla halála, 1966</a>
+          <p>A házastárs és a szülők neve egyezik a többi bejegyzésben olvasható nevekkel.</p>
+        </li>
+        <li id="f-mezes" data-scope="mezes">
+          <span class="tag">Index · azonosítási jelölt</span>
+          <a href="https://www.familysearch.org/ark:/61903/1:1:6CTH-LY1B">A Mézes–Bense névpár egy budapesti halotti bejegyzésben</a>
+          <p>A bejegyzésben szereplő szülők neve egyezik a családi közléssel. További irat kell a családi ág azonosításához.</p>
+        </li>
+      </ul>
+      <p id="no-sources" hidden>Ehhez az ághoz jelenleg családi közléseket jelöl a fa.</p>
+    </section>
+
+    <section class="part" id="helyek" aria-labelledby="places-title">
+      <div class="section-heading">
+        <h2 id="places-title">Helyek és események</h2>
+        <p>A települést az ismert eseménnyel és az adat eredetével együtt tüntetjük fel.</p>
+      </div>
+      <figure class="panel place-map">
+        <div class="map-grid" aria-label="A kutatásban szereplő települések elhelyezkedése">
+          <a data-scope="varga" href="#hely-rabacsanak" style="left:9%;top:75%"><i class="dot" style="--dot:var(--varga)"></i>Rábacsanak</a>
+          <a data-scope="mezes" href="#hely-komarom" style="left:27%;top:43%"><i class="dot" style="--dot:var(--mezes)"></i>Komárom?</a>
+          <a data-scope="varga" href="#hely-budapest" style="left:46%;top:80%"><i class="dot" style="--dot:var(--varga)"></i>Budapest</a>
+          <a data-scope="murai" href="#hely-hatvan" style="left:60%;top:54%"><i class="dot" style="--dot:var(--murai)"></i>Hatvan</a>
+          <a data-scope="blasko" href="#hely-eger" style="left:75%;top:19%"><i class="dot" style="--dot:var(--blasko)"></i>Eger</a>
+          <a data-scope="blasko" href="#hely-polgar" style="left:91%;top:25%"><i class="dot" style="--dot:var(--blasko)"></i>Polgár?</a>
+        </div>
+        <figcaption>Vázlatos elhelyezkedés nyugatról keletre. A kérdőjel bizonytalan családi kötődést jelöl.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Hely</th><th scope="col">Esemény vagy kapcsolat</th><th scope="col">Forrásállapot</th></tr></thead>
+          <tbody>
+            <tr id="hely-rabacsanak" data-scope="varga"><th scope="row">Rábacsanak</th><td>Varga Béla és Tengelics Mária születése</td><td><a href="#f-hazassag">Anyakönyvi kép</a></td></tr>
+            <tr id="hely-budapest" data-scope="varga"><th scope="row">Budapest</th><td>Varga Béla és Tengelics Mária házassága, 1937</td><td><a href="#f-hazassag">Anyakönyvi kép</a></td></tr>
+            <tr id="hely-komarom" data-scope="mezes"><th scope="row">Komárom</th><td>Mézes Ferenc lehetséges születési helye</td><td>Családi közlés · a történeti hely pontosítandó</td></tr>
+            <tr id="hely-eger" data-scope="blasko"><th scope="row">Eger</th><td>Pap Katalin születése és a házaspár tanítóképzős kötődése</td><td>Családi közlés</td></tr>
+            <tr id="hely-polgar" data-scope="blasko"><th scope="row">Polgár</th><td>Az idősebb Blaskó Béla lehetséges születési helye</td><td>Kutatási nyom</td></tr>
+            <tr id="hely-hatvan" data-scope="murai"><th scope="row">Hatvan</th><td>A Murai ág kutatásának egyik kiindulópontja</td><td>Családi közlés</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" id="naplo" aria-labelledby="journal-title">
+      <div class="section-heading">
+        <h2 id="journal-title">Kutatási napló</h2>
+        <p>Minden bejegyzés megmutatja, melyik forrás változtatta meg a családfát, és hol maradt nyitva a kérdés.</p>
+      </div>
+      <div class="journal">
+        <article class="panel" data-scope="varga">
+          <time datetime="2026-12-15">2026. december 15.</time>
+          <h3>Az 1937-es házasság összeköti a két születési bejegyzést</h3>
+          <p>Az 1937. április 3-i budapesti házassági bejegyzés mindkét házasuló születési helyeként Rábacsanakot adja meg. Varga Béla születési lapján Feller Mária olvasható, a családban Fellner alakban maradt fenn a név. Tengelics Mária apját a születési és a házassági bejegyzés is Jánosként nevezi meg, a korábbi családi közlésben István szerepelt.</p>
+          <p><strong>Következő ellenőrzés.</strong> Varga László születési bejegyzése igazolhatja a családi közlés szerinti kapcsolatot a házaspárral.</p>
+          <p><a href="#f-varga">Születési források és az 1937-es házasság</a></p>
+        </article>
+        <article class="panel" data-scope="mezes">
+          <time datetime="2026-12-15">2026. december 15.</time>
+          <h3>A budapesti indexben együtt szerepel a Mézes–Bense névpár</h3>
+          <p>A szülőpár neve egyezik a családi közléssel, ezért az index ígéretes nyom. Ugyanez a tétel nem ad választ Mézes Ferenc vitatott születési évére. A komáromi újságban szereplő azonos nevű férfi cikkében sincs olyan adat, amely a Bense családhoz kötné.</p>
+          <p><strong>Következő ellenőrzés.</strong> A házassági bejegyzésben az életkort, a születési helyet és Kemenczky Júlia nevét kell keresni.</p>
+          <p><a href="#f-mezes">A budapesti halotti index</a></p>
+        </article>
+        <article class="panel" data-scope="mezes">
+          <span class="tag">Elvetett névazonosság</span>
+          <h3>A pécsi irattáros másik Mézes Ferenc</h3>
+          <p>A pécsi férfi 1909-ben már városi nyilvántartóként szerepelt. Ez a családban említett két születési évvel és a komáromi asztalos pályájával sem egyeztethető össze. A pécsi nyomot lezártuk.</p>
+        </article>
+        <article class="panel" data-scope="blasko">
+          <span class="tag">Családi közlés</span>
+          <h3>Két azonos nevű Blaskó Béla és az egri szál</h3>
+          <p>Az idősebb és a fiatalabb Blaskó Béla külön személy a fán. Az idősebb Béla és Pap Katalin házassága biztos családi adat, mindketten kötődtek az egri tanítóképzőhöz. Közös évfolyamukról egyelőre nincs adat.</p>
+        </article>
+      </div>
+      <p id="no-journal" hidden>Ehhez az ághoz a nyitott kérdéseknél található a következő kutatási irány.</p>
+    </section>
+
+    <footer>Megjelenítési minta <a href="https://family.arminhamp.com/">Family research · Armin Hamp</a></footer>
   </main>
+  <script>
+    'use strict';
+
+    const branches = [
+      { id: 'varga', label: 'Varga–Tengelics' },
+      { id: 'mezes', label: 'Mézes–Bense' },
+      { id: 'blasko', label: 'Blaskó–Pap' },
+      { id: 'murai', label: 'Murai–Fekete' }
+    ];
+    const people = {
+      2: { name: 'Varga Balázs' },
+      3: { name: 'Blaskó Ágnes' },
+      4: { name: 'Varga László', note: 'Szülei azonosítása a családi közlésen alapul.' },
+      5: { name: 'Mézes Klára' },
+      6: { name: 'Blaskó Béla (fiatalabb)' },
+      7: { name: 'Murai Andrea' },
+      8: { name: 'Varga Béla', years: '1911–1966', basis: 'Anyakönyvi kép és index', note: 'Rábacsanak. Az 1937-es házasság és a halotti index is támogatja az azonosítást.', sources: ['f-varga', 'f-hazassag', 'f-halal'] },
+      9: { name: 'Tengelics Mária', years: '1910', basis: 'Anyakönyvi kép', note: 'Rábacsanak. Az apja a születési és a házassági bejegyzésben is Tengelics János.', sources: ['f-tengelics', 'f-hazassag'] },
+      10: { name: 'Mézes Ferenc', years: '1905 vagy 1915? – 1989', note: 'Komárom és az asztalos foglalkozás családi közlés. A budapesti indexben szereplő azonos nevű apa kutatási jelölt.', sources: ['f-mezes'] },
+      11: { name: 'Bense Mária', years: '1910–1995', sources: ['f-mezes'] },
+      12: { name: 'Blaskó Béla (idősebb)', note: 'Pap Katalin férje. Az egri tanítóképzős kötődés családi közlés. Polgár lehetséges születési hely.' },
+      13: { name: 'Pap Katalin', years: '1920–2000', note: 'Születési helye Eger, halálának helye Budapest a családi közlés szerint.' },
+      14: { name: 'Murai Gábor' },
+      15: { name: 'Fekete Éva' },
+      16: { name: 'Varga Imre', basis: 'Anyakönyvi kép', note: 'Varga Béla születési bejegyzése szerint napszámos, a bejegyzéskor 45 éves.', sources: ['f-varga'] },
+      17: { name: 'Feller Mária', basis: 'Anyakönyvi kép', note: 'A családi közlésben Fellner Mária. A születési képen Feller olvasható.', sources: ['f-varga', 'f-halal'] },
+      18: { name: 'Tengelics János', basis: 'Anyakönyvi kép', note: 'A korábbi családi közlés Istvánt említett. Két anyakönyvi kép Jánost nevez meg.', sources: ['f-tengelics', 'f-hazassag'] },
+      19: { name: 'Nagy Ilona', basis: 'Anyakönyvi kép', sources: ['f-tengelics', 'f-hazassag'] },
+      21: { name: 'Kemenczky Júlia' },
+      22: { name: 'Bense István?', candidate: true, note: 'Bense Mária lehetséges apja a családi emlékezet szerint. A kapcsolat igazolásához születési vagy házassági bejegyzés kell.' },
+      23: { name: 'Szécsi Erzsébet' }
+    };
+    const generationNames = ['Kiindulópont', 'Szülők', 'Nagyszülők', 'Dédszülők', 'Ükszülők'];
+    const ids = Array.from({ length: 31 }, (_, index) => index + 1);
+    const depth = id => Math.floor(Math.log2(id));
+    const branchOf = id => depth(id) >= 2 ? branches[Math.floor(id / 2 ** (depth(id) - 2)) - 4] : undefined;
+    const missing = id => id > 1 && !people[id] && Boolean(people[Math.floor(id / 2)]);
+    const byId = id => document.getElementById(id);
+    const canvas = byId('fan');
+    const context = canvas.getContext('2d');
+    const panel = byId('szemely');
+    let activeBranch = 'all';
+    let selected = 1;
+    let cursor = 1;
+    let rootName = '1. gyermek';
+    let shapes = [];
+
+    function nodeName(id) {
+      if (id === 1) return rootName;
+      if (people[id]) return people[id].name;
+      const child = people[Math.floor(id / 2)];
+      return child ? child.name + (id % 2 ? ' anyja' : ' apja') : 'Ismeretlen felmenő';
+    }
+
+    function visible(id) {
+      const branch = branchOf(id);
+      return activeBranch === 'all' || !branch || branch.id === activeBranch;
+    }
+
+    function status(id) {
+      if (id === 1) return 'Kiindulópont';
+      if (missing(id)) return 'Keresendő szülő';
+      if (people[id]?.candidate) return 'Kutatási jelölt';
+      return people[id]?.basis || 'Családi közlés';
+    }
+
+    function setTheme(dark) {
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      const theme = byId('theme');
+      theme.setAttribute('aria-pressed', String(dark));
+      theme.textContent = dark ? 'Világos mód' : 'Sötét mód';
+      drawFan();
+    }
+
+    function drawFan() {
+      if (!context) return;
+      const theme = getComputedStyle(document.documentElement);
+      const color = key => theme.getPropertyValue('--' + key).trim();
+      const bounds = canvas.getBoundingClientRect();
+      if (!bounds.width) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 3) * bounds.width / 760;
+      canvas.width = Math.round(760 * ratio);
+      canvas.height = Math.round(425 * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      shapes = [];
+      const center = { x: 380, y: 380 };
+      const steps = [0, 51, 125, 203, 281, 359];
+      const first = Math.PI;
+      const span = Math.PI;
+      for (const id of ids) {
+        const generation = depth(id);
+        const size = 2 ** generation;
+        const arc = span / size;
+        const angle = first + (id - size) * arc;
+        const inset = generation ? .008 : 0;
+        const start = angle + inset;
+        const end = angle + arc - inset;
+        const inner = steps[generation] + (generation ? 2 : 0);
+        const outer = steps[generation + 1] - 2;
+        const shape = new Path2D();
+        shape.arc(center.x, center.y, outer, start, end);
+        if (inner) shape.arc(center.x, center.y, inner, end, start, true);
+        else shape.lineTo(center.x, center.y);
+        shape.closePath();
+
+        const branch = branchOf(id)?.id;
+        const isVisible = visible(id);
+        const person = people[id];
+        const candidate = Boolean(person?.candidate);
+        const isMissing = missing(id);
+        const available = Boolean(person || id === 1);
+        context.globalAlpha = isVisible ? 1 : .15;
+        context.fillStyle = available && !candidate ? color(branch || 'soft') : color('panel');
+        context.fill(shape);
+        if (isMissing || candidate) {
+          context.save();
+          context.clip(shape);
+          context.globalAlpha *= .45;
+          context.strokeStyle = color(isMissing ? 'muted' : branch);
+          context.lineWidth = 1.1;
+          const stripe = isMissing ? 8 : 13;
+          for (let x = -410; x < 760; x += stripe) {
+            context.beginPath();
+            context.moveTo(x, 425);
+            context.lineTo(x + 425, 0);
+            context.stroke();
+          }
+          context.restore();
+        }
+        context.strokeStyle = id === selected ? color('ink') : color('line');
+        context.lineWidth = id === selected ? 2.5 : 1;
+        if (candidate) context.setLineDash([4, 3]);
+        context.stroke(shape);
+        context.setLineDash([]);
+
+        if (isVisible && (available || isMissing)) {
+          const mid = start + (end - start) / 2;
+          const radius = id === 1 ? 12 : (inner + outer) / 2;
+          const textX = center.x + Math.cos(mid) * radius;
+          const textY = center.y + Math.sin(mid) * radius;
+          const surname = person?.name.split(' ')[0];
+          const text = id === 1 ? rootName : isMissing ? '?' : (generation < 3 ? person.name.split(' (')[0] : surname + (candidate ? '?' : ''));
+          context.save();
+          context.translate(textX, textY);
+          if (generation >= 3) {
+            const rotation = mid > Math.PI * 1.5 ? mid : mid - Math.PI;
+            context.rotate(rotation);
+          }
+          context.font = (generation > 2 ? '600 14px' : '650 16px') + ' system-ui';
+          context.fillStyle = branch && available && !candidate ? '#fff' : color('ink');
+          if (document.documentElement.dataset.theme === 'dark' && branch && available && !candidate) context.fillStyle = '#141a16';
+          context.textAlign = 'center';
+          context.textBaseline = 'middle';
+          context.fillText(text, 0, 0, generation > 2 ? outer - inner - 7 : generation === 2 ? 110 : 132);
+          context.restore();
+          shapes.push({ id, shape });
+        }
+        context.globalAlpha = 1;
+      }
+    }
+
+    function selectPerson(id, { moveFocus = false } = {}) {
+      if (!ids.includes(id) || (id > 1 && !people[id] && !missing(id))) return;
+      selected = cursor = id;
+      renderDetails();
+      drawFan();
+      if (moveFocus) panel.focus({ preventScroll: true });
+    }
+
+    function addText(parent, tag, text, className) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      parent.append(node);
+      return node;
+    }
+
+    function renderDetails() {
+      const detail = byId('person-detail');
+      const familyNav = byId('person-navigation');
+      detail.replaceChildren();
+      familyNav.replaceChildren();
+      const person = people[selected];
+      addText(detail, 'span', status(selected), 'tag');
+      addText(detail, 'h3', nodeName(selected));
+      addText(detail, 'p', [generationNames[depth(selected)], branchOf(selected)?.label, person?.years].filter(Boolean).join(' · '));
+      if (person?.note) addText(detail, 'p', person.note);
+      if (selected === 1) addText(detail, 'p', 'A két gyermek felmenői azonosak. Az ábrán vagy a listában lehet megnyitni a részleteket.');
+      if (missing(selected)) addText(detail, 'p', 'Ehhez a szülőhöz egyelőre nincs név. A gyermek születési, házassági vagy halotti bejegyzése segíthet.');
+      if (person?.sources) {
+        const list = document.createElement('ul');
+        for (const key of person.sources) {
+          const record = byId(key).querySelector('a');
+          const line = document.createElement('li');
+          const link = addText(line, 'a', record.textContent);
+          link.href = '#' + key;
+          list.append(line);
+        }
+        detail.append(list);
+      }
+      const related = [[Math.floor(selected / 2), 'Leszármazott'], [selected * 2, 'Apa'], [selected * 2 + 1, 'Anya']];
+      for (const [id, label] of related) {
+        if (id < 1 || id > 31 || (id !== 1 && !people[id] && !missing(id))) continue;
+        const button = addText(familyNav, 'button', label);
+        button.type = 'button';
+        button.title = nodeName(id);
+        button.addEventListener('click', () => selectPerson(id, { moveFocus: true }));
+      }
+    }
+
+    function applyFilter(branch, id = 1) {
+      activeBranch = branch;
+      for (const button of byId('filters').querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String(button.dataset.branch === activeBranch));
+      }
+      for (const card of document.querySelectorAll('[data-scope]')) {
+        card.hidden = branch !== 'all' && card.dataset.scope !== branch;
+      }
+      byId('no-sources').hidden = Boolean(document.querySelector('.source-list li:not([hidden])'));
+      byId('no-journal').hidden = Boolean(document.querySelector('.journal article:not([hidden])'));
+      renderPeopleList();
+      selectPerson(id);
+    }
+
+    function renderPeopleList() {
+      const list = byId('person-list');
+      list.replaceChildren();
+      for (const id of ids.filter(id => id > 1 && visible(id) && (people[id] || missing(id)))) {
+        const button = addText(list, 'button', generationNames[depth(id)] + ' · ' + nodeName(id));
+        button.type = 'button';
+        button.addEventListener('click', () => selectPerson(id, { moveFocus: true }));
+      }
+    }
+
+    function filterLabel(parent, label, branch) {
+      if (branch) {
+        const dot = document.createElement('i');
+        dot.className = 'dot';
+        dot.style.setProperty('--dot', 'var(--' + branch.id + ')');
+        dot.setAttribute('aria-hidden', 'true');
+        parent.append(dot);
+      }
+      parent.append(document.createTextNode(label));
+    }
+
+    function renderFilters() {
+      for (const branch of [{ id: 'all', label: 'Minden ág' }, ...branches]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.branch = branch.id;
+        button.setAttribute('aria-pressed', String(branch.id === activeBranch));
+        filterLabel(button, branch.label, branch.id === 'all' ? undefined : branch);
+        button.addEventListener('click', () => applyFilter(branch.id, branch.id === 'all' ? 1 : branches.indexOf(branch) + 4));
+        byId('filters').append(button);
+      }
+    }
+
+    function renderMatrix() {
+      const head = document.createElement('tr');
+      addText(head, 'th', 'Nemzedék').scope = 'col';
+      for (const branch of branches) {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        filterLabel(th, branch.label, branch);
+        head.append(th);
+      }
+      addText(head, 'th', 'Összesen').scope = 'col';
+      byId('matrix-head').append(head);
+
+      for (let generation = 2; generation <= 4; generation++) {
+        const row = document.createElement('tr');
+        addText(row, 'th', generationNames[generation]).scope = 'row';
+        const generationIds = ids.filter(id => depth(id) === generation);
+        for (const branch of branches) {
+          const slots = generationIds.filter(id => branchOf(id).id === branch.id);
+          const known = slots.filter(id => people[id] && !people[id].candidate).length;
+          const candidates = slots.filter(id => people[id]?.candidate).length;
+          const cell = document.createElement('td');
+          const label = known + ' / ' + slots.length + (candidates ? ' + ' + candidates + ' jelölt' : '');
+          const button = addText(cell, 'button', label);
+          button.type = 'button';
+          button.setAttribute('aria-label', branch.label + ', ' + generationNames[generation] + ', ' + label);
+          const bar = document.createElement('span');
+          bar.className = 'meter';
+          bar.setAttribute('aria-hidden', 'true');
+          const fill = document.createElement('i');
+          fill.style.setProperty('--dot', 'var(--' + branch.id + ')');
+          fill.style.width = known / slots.length * 100 + '%';
+          bar.append(fill);
+          button.append(bar);
+          button.addEventListener('click', () => {
+            applyFilter(branch.id, slots.find(id => missing(id)) || slots.find(id => people[id]) || branches.indexOf(branch) + 4);
+            byId('csaladfa').scrollIntoView();
+            panel.focus({ preventScroll: true });
+          });
+          row.append(cell);
+        }
+        addText(row, 'td', generationIds.filter(id => people[id] && !people[id].candidate).length + ' / ' + generationIds.length);
+        byId('matrix-body').append(row);
+      }
+    }
+
+    function renderSearch() {
+      const input = byId('kereso');
+      const results = byId('talalatok');
+      const normalize = text => text.toLocaleLowerCase('hu').normalize('NFD').replace(/\p{M}/gu, '');
+      const showResults = () => {
+        results.replaceChildren();
+        const query = normalize(input.value.trim());
+        const hits = Object.keys(people).map(Number).filter(id => normalize(nodeName(id)).includes(query));
+        const expanded = query.length > 0;
+        results.hidden = !expanded;
+        input.setAttribute('aria-expanded', String(expanded));
+        if (!expanded) return;
+        if (!hits.length) addText(results, 'p', 'Nincs találat.');
+        for (const id of hits) {
+          const button = addText(results, 'button', nodeName(id));
+          button.type = 'button';
+          button.addEventListener('click', () => {
+            input.value = '';
+            showResults();
+            applyFilter(branchOf(id)?.id || 'all', id);
+            byId('csaladfa').scrollIntoView();
+            panel.focus({ preventScroll: true });
+          });
+        }
+      };
+      input.addEventListener('input', showResults);
+      input.addEventListener('focus', showResults);
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Enter') results.querySelector('button')?.click();
+      });
+      input.parentElement.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          input.value = '';
+          showResults();
+          input.focus();
+        }
+      });
+      input.parentElement.addEventListener('focusout', event => {
+        if (!input.parentElement.contains(event.relatedTarget)) {
+          results.hidden = true;
+          input.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    canvas.addEventListener('click', event => {
+      const rect = canvas.getBoundingClientRect();
+      const point = [(event.clientX - rect.left) * canvas.width / rect.width,
+                     (event.clientY - rect.top) * canvas.height / rect.height];
+      const hit = shapes.find(({ shape }) => context.isPointInPath(shape, ...point));
+      if (hit) selectPerson(hit.id);
+    });
+    canvas.addEventListener('keydown', event => {
+      const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' '];
+      if (!keys.includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === 'Enter' || event.key === ' ') {
+        selectPerson(cursor, { moveFocus: true });
+        return;
+      }
+      const neighbors = shapes.map(item => item.id);
+      if (event.key === 'ArrowUp') cursor = [cursor * 2 + Number(event.shiftKey)].find(id => neighbors.includes(id)) || cursor;
+      if (event.key === 'ArrowDown') cursor = neighbors.includes(Math.floor(cursor / 2)) ? Math.floor(cursor / 2) : cursor;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        const ring = neighbors.filter(id => depth(id) === depth(cursor));
+        cursor = ring[ring.indexOf(cursor) + (event.key === 'ArrowLeft' ? -1 : 1)] || cursor;
+      }
+      selectPerson(cursor);
+    });
+
+    for (const button of document.querySelectorAll('[data-root]')) {
+      button.addEventListener('click', () => {
+        rootName = button.dataset.root;
+        for (const other of document.querySelectorAll('[data-root]')) other.setAttribute('aria-pressed', String(button === other));
+        applyFilter('all');
+      });
+    }
+
+    const darkMode = matchMedia('(prefers-color-scheme: dark)');
+    let themeOverridden = false;
+    darkMode.addEventListener('change', event => {
+      if (!themeOverridden) setTheme(event.matches);
+    });
+    byId('theme').addEventListener('click', () => {
+      themeOverridden = true;
+      setTheme(document.documentElement.dataset.theme !== 'dark');
+    });
+    new ResizeObserver(drawFan).observe(canvas);
+
+    byId('named-metric').textContent = Object.values(people).filter(person => !person.candidate).length + ' / ' + (ids.length - 1);
+    byId('depth-metric').textContent = Math.max(...Object.keys(people).map(id => depth(Number(id))));
+    byId('source-metric').textContent = document.querySelectorAll('.source-list li').length;
+    byId('gap-metric').textContent = ids.filter(missing).length;
+    renderFilters();
+    renderMatrix();
+    renderSearch();
+    applyFilter('all');
+    setTheme(darkMode.matches);
+  </script>
 </body>
 </html>
