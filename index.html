@@ -108,15 +108,16 @@
     .place-map { margin-bottom: .75rem; overflow-x: auto; }
     .place-map figcaption { margin-top: .55rem; font-size: .82rem; color: var(--muted); }
     .map-grid {
-      position: relative; min-width: 29rem; height: 12rem; border-radius: .35rem; background-color: var(--soft);
+      position: relative; min-width: 54rem; height: 17rem; border-radius: .35rem; background-color: var(--soft);
       background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
       background-size: 15% 28%;
     }
     .map-grid a {
       position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
-      font-size: .78rem; font-weight: 650; border: 1px solid var(--line); border-radius: 2rem;
-      background: var(--panel); text-decoration: none; padding: .18rem .46rem;
+      font-size: .78rem; font-weight: 650; border: 1px solid var(--line); border-radius: .4rem;
+      background: var(--panel); text-decoration: none; padding: .26rem .55rem;
     }
+    .map-grid a small { display: block; font-size: .71rem; font-weight: 500; color: var(--muted); }
     .map-grid a:hover, tr:target { background: var(--soft); }
     .journal { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
     .journal article { border-left: 3px solid var(--accent); }
@@ -165,10 +166,10 @@
       </div>
     </header>
     <dl class="metrics" aria-label="A kutatás állása">
-      <div><dt>Névvel jelölt felmenői hely</dt><dd id="named-metric">20 / 30</dd></div>
-      <div><dt>Elért nemzedék</dt><dd id="depth-metric">4</dd></div>
-      <div><dt>Dokumentumtári tétel</dt><dd id="source-metric">8</dd></div>
-      <div><dt>Közvetlenül kereshető szülő</dt><dd id="gap-metric">9</dd></div>
+      <div><dt>Névvel jelölt felmenői hely</dt><dd id="named-metric">23 / 62</dd></div>
+      <div><dt>Elért nemzedék</dt><dd id="depth-metric">5</dd></div>
+      <div><dt>Dokumentumtári tétel</dt><dd id="source-metric">9</dd></div>
+      <div><dt>Közvetlenül kereshető szülő</dt><dd id="gap-metric">19</dd></div>
     </dl>
 
     <section class="part" id="csaladfa" aria-labelledby="tree-title">
@@ -229,8 +230,8 @@
       <div class="cards">
         <article class="panel" data-scope="varga">
           <span class="tag">Varga–Tengelics</span>
-          <h3>Két rábacsanaki szülőpár</h3>
-          <p>Varga Imre és Feller Mária, illetve Tengelics János és Nagy Ilona házassági bejegyzése adhatja meg a következő nemzedék neveit. A gyermekek születési bejegyzéseiben közölt életkor csak közelítő támpont.</p>
+          <h3>A rábacsanaki apai ág</h3>
+          <p>Varga Imre és Feller Mária házassági irata Varga Imre szüleihez vezethet. Tengelics János és Nagy Ilona felmenőinél is a házassági bejegyzés a következő támpont.</p>
         </article>
         <article class="panel" data-scope="mezes">
           <span class="tag">Mézes–Bense</span>
@@ -258,6 +259,11 @@
       <p class="lede">Az iratok és az újságoldalak az őrző gyűjteményben nyílnak meg. A FamilySearch egyes képeihez bejelentkezés szükséges.</p>
       <br>
       <ul class="source-list">
+        <li id="f-feller-kereszteles" data-scope="varga">
+          <span class="tag">Anyakönyvi kép</span>
+          <a href="https://www.familysearch.org/ark:/61903/3:1:9396-C3ZR">Feller Mári születése és keresztelése, 1875</a>
+          <p>Árpás, 1875. január 24., 5. bejegyzés, 86. kép. Szülei Feller Móricz és Sámson Erzse. József 1898-as születési lapján az anya Feller Mária, árpási születésű, 23 éves.</p>
+        </li>
         <li id="f-jozsef" data-scope="varga">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9TVN-6VC">Varga József születése, 1898</a>
@@ -310,12 +316,27 @@
       </div>
       <figure class="panel place-map">
         <div class="map-grid" aria-label="A kutatásban szereplő települések elhelyezkedése">
-          <a data-scope="varga" href="#hely-rabacsanak" style="left:9%;top:75%"><i class="dot" style="--dot:var(--varga)"></i>Rábacsanak</a>
-          <a data-scope="mezes" href="#hely-komarom" style="left:27%;top:43%"><i class="dot" style="--dot:var(--mezes)"></i>Komárom?</a>
-          <a data-scope="varga" href="#hely-budapest" style="left:46%;top:80%"><i class="dot" style="--dot:var(--varga)"></i>Budapest</a>
-          <a data-scope="murai" href="#hely-hatvan" style="left:60%;top:54%"><i class="dot" style="--dot:var(--murai)"></i>Hatvan</a>
-          <a data-scope="blasko" href="#hely-eger" style="left:75%;top:19%"><i class="dot" style="--dot:var(--blasko)"></i>Eger</a>
-          <a data-scope="blasko" href="#hely-polgar" style="left:91%;top:25%"><i class="dot" style="--dot:var(--blasko)"></i>Polgár?</a>
+          <a data-scope="varga" href="#hely-rabacsanak" style="left:13%;top:77%"><i class="dot" style="--dot:var(--varga)"></i>Rábacsanak
+            <small>Varga Béla · Tengelics Mária</small><small>Varga Imre · földműves, napszámos</small>
+          </a>
+          <a data-scope="varga" href="#hely-arpas" style="left:16%;top:38%"><i class="dot" style="--dot:var(--varga)"></i>Árpás
+            <small>Feller Mária · Feller Móricz</small><small>Sámson Erzsébet</small>
+          </a>
+          <a data-scope="mezes" href="#hely-komarom" style="left:34%;top:45%"><i class="dot" style="--dot:var(--mezes)"></i>Komárom?
+            <small>Mézes Ferenc · asztalos</small>
+          </a>
+          <a data-scope="varga" href="#hely-budapest" style="left:49%;top:82%"><i class="dot" style="--dot:var(--varga)"></i>Budapest
+            <small>Varga Béla · Tengelics Mária</small>
+          </a>
+          <a data-scope="murai" href="#hely-hatvan" style="left:62%;top:53%"><i class="dot" style="--dot:var(--murai)"></i>Hatvan
+            <small>Murai Andrea?</small>
+          </a>
+          <a data-scope="blasko" href="#hely-eger" style="left:75%;top:19%"><i class="dot" style="--dot:var(--blasko)"></i>Eger
+            <small>Pap Katalin · id. Blaskó Béla</small><small>Egri tanítóképző</small>
+          </a>
+          <a data-scope="blasko" href="#hely-polgar" style="left:91%;top:38%"><i class="dot" style="--dot:var(--blasko)"></i>Polgár?
+            <small>id. Blaskó Béla</small>
+          </a>
         </div>
         <figcaption>Vázlatos elhelyezkedés nyugatról keletre. A kérdőjel bizonytalan családi kötődést jelöl.</figcaption>
       </figure>
@@ -323,9 +344,10 @@
         <table>
           <thead><tr><th scope="col">Hely</th><th scope="col">Esemény vagy kapcsolat</th><th scope="col">Forrásállapot</th></tr></thead>
           <tbody>
-            <tr id="hely-rabacsanak" data-scope="varga"><th scope="row">Rábacsanak</th><td>Varga Béla és Tengelics Mária születése</td><td><a href="#f-hazassag">Anyakönyvi kép</a></td></tr>
+            <tr id="hely-rabacsanak" data-scope="varga"><th scope="row">Rábacsanak</th><td>Varga Béla és Tengelics Mária születése. Varga Imre földművesként, később napszámosként szerepel. Feller Máriát 1898-ban háztartásbeliként jegyezték be.</td><td><a href="#f-jozsef">1898-as születési kép</a> · <a href="#f-varga">1911-es születési kép</a></td></tr>
+            <tr id="hely-arpas" data-scope="varga"><th scope="row">Árpás</th><td>Feller Mária itt született és itt keresztelték. Szülei Feller Móricz és Sámson Erzsébet.</td><td><a href="#f-feller-kereszteles">Keresztelési kép</a></td></tr>
             <tr id="hely-budapest" data-scope="varga"><th scope="row">Budapest</th><td>Varga Béla és Tengelics Mária házassága, 1937</td><td><a href="#f-hazassag">Anyakönyvi kép</a></td></tr>
-            <tr id="hely-komarom" data-scope="mezes"><th scope="row">Komárom</th><td>Mézes Ferenc lehetséges születési helye</td><td>Családi közlés · a történeti hely pontosítandó</td></tr>
+            <tr id="hely-komarom" data-scope="mezes"><th scope="row">Komárom</th><td>Mézes Ferenc asztalos lehetséges születési helye</td><td>Családi közlés · a történeti hely pontosítandó</td></tr>
             <tr id="hely-eger" data-scope="blasko"><th scope="row">Eger</th><td>Pap Katalin születése és a házaspár tanítóképzős kötődése</td><td>Családi közlés</td></tr>
             <tr id="hely-polgar" data-scope="blasko"><th scope="row">Polgár</th><td>Az idősebb Blaskó Béla lehetséges születési helye</td><td>Kutatási nyom</td></tr>
             <tr id="hely-hatvan" data-scope="murai"><th scope="row">Hatvan</th><td>A Murai ág kutatásának egyik kiindulópontja</td><td>Családi közlés</td></tr>
@@ -340,6 +362,12 @@
         <p>Minden bejegyzés megmutatja, melyik forrás változtatta meg a családfát, és hol maradt nyitva a kérdés.</p>
       </div>
       <div class="journal">
+        <article class="panel" id="feller-arpas" data-scope="varga">
+          <time datetime="2026-12-15">2026. december 15.</time>
+          <h3>Feller Mária rábacsanaki otthonából Árpásig vezet a nyom</h3>
+          <p>Amikor Józsefet 1898-ban bejegyezték, anyja 23 éves volt, és Árpást adták meg születési helyeként. Az árpási anyakönyvben 1875. január 24-én szerepel Mári születése és keresztelése. Szülei Feller Móricz és Sámson Erzse. József bejegyzése idején Mária háztartásbeli volt, férje, Varga Imre földműves.</p>
+          <p><a href="#f-feller-kereszteles">Az árpási keresztelés</a> · <a href="#f-jozsef">József születési lapja</a></p>
+        </article>
         <article class="panel" data-scope="varga">
           <time datetime="2026-12-15">2026. december 15.</time>
           <h3>Varga Bélának volt egy József nevű bátyja</h3>
@@ -405,20 +433,27 @@
       12: { name: 'Blaskó Béla (idősebb)', note: 'Pap Katalin férje. Az egri tanítóképzős kötődés családi közlés. Polgár lehetséges születési hely.' },
       13: { name: 'Pap Katalin', years: '1920–2000', note: 'Születési helye Eger, halálának helye Budapest a családi közlés szerint.' },
       14: { name: 'Murai Gábor' },
-      15: { name: 'Fekete Éva' },
-      16: { name: 'Varga Imre', basis: 'Anyakönyvi kép', note: 'Varga Béla születési bejegyzése szerint napszámos, a bejegyzéskor 45 éves.', sources: ['f-varga'] },
-      17: { name: 'Feller Mária', basis: 'Anyakönyvi kép', note: 'A családi közlésben Fellner Mária. A születési képen Feller olvasható.', sources: ['f-varga', 'f-halal'] },
+      15: { name: 'Fekete Éva', note: 'Édesanyja Müller Irén a családi közlés szerint. Fekete János lehetséges apa.' },
+      16: { name: 'Varga Imre', basis: 'Anyakönyvi kép', note: 'Rábacsanakon született és élt. József születésekor (1898) földműves, Béla születésekor (1911) napszámos.', sources: ['f-jozsef', 'f-varga'] },
+      17: { name: 'Feller Mária', years: '1875', basis: 'Anyakönyvi kép', note: 'Árpáson született, Rábacsanakon élt. 1898-ban háztartásbeli. A családi közlésben Fellner alakban is szerepel.', sources: ['f-feller-kereszteles', 'f-jozsef', 'f-varga', 'f-halal'] },
       18: { name: 'Tengelics János', basis: 'Anyakönyvi kép', note: 'A korábbi családi közlés Istvánt említett. Két anyakönyvi kép Jánost nevez meg.', sources: ['f-tengelics', 'f-hazassag'] },
       19: { name: 'Nagy Ilona', basis: 'Anyakönyvi kép', sources: ['f-tengelics', 'f-hazassag'] },
       21: { name: 'Kemenczky Júlia' },
       22: { name: 'Bense István?', candidate: true, note: 'Bense Mária lehetséges apja a családi emlékezet szerint. A kapcsolat igazolásához születési vagy házassági bejegyzés kell.' },
-      23: { name: 'Szécsi Erzsébet' }
+      23: { name: 'Szécsi Erzsébet' },
+      30: { name: 'Fekete János?', candidate: true, note: 'Fekete Éva lehetséges apja a családi közlés szerint.' },
+      31: { name: 'Müller Irén', note: 'Fekete Éva édesanyja a családi közlés szerint.' },
+      34: { name: 'Feller Móricz', basis: 'Anyakönyvi kép', note: 'Feller Mária apja, az 1875-ös árpási keresztelési bejegyzés szerint.', sources: ['f-feller-kereszteles'] },
+      35: { name: 'Sámson Erzsébet', basis: 'Anyakönyvi kép', note: 'Feller Mária anyja. Az árpási bejegyzésben Sámson Erzse néven szerepel.', sources: ['f-feller-kereszteles'] }
     };
-    const generationNames = ['Kiindulópont', 'Szülők', 'Nagyszülők', 'Dédszülők', 'Ükszülők'];
-    const ids = Array.from({ length: 31 }, (_, index) => index + 1);
+    const generationNames = ['Kiindulópont', 'Szülők', 'Nagyszülők', 'Dédszülők', 'Ükszülők', 'Szépszülők'];
+    const ids = Array.from({ length: 2 ** generationNames.length - 1 }, (_, index) => index + 1);
     const depth = id => Math.floor(Math.log2(id));
     const branchOf = id => depth(id) >= 2 ? branches[Math.floor(id / 2 ** (depth(id) - 2)) - 4] : undefined;
-    const missing = id => id > 1 && !people[id] && Boolean(people[Math.floor(id / 2)]);
+    const missing = id => {
+      const child = people[Math.floor(id / 2)];
+      return id > 1 && !people[id] && Boolean(child && !child.candidate);
+    };
     const byId = id => document.getElementById(id);
     const canvas = byId('fan');
     const context = canvas.getContext('2d');
@@ -468,7 +503,7 @@
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       shapes = [];
       const center = { x: 380, y: 380 };
-      const steps = [0, 51, 125, 203, 281, 359];
+      const steps = [0, 48, 113, 177, 238, 299, 359];
       const first = Math.PI;
       const span = Math.PI;
       for (const id of ids) {
@@ -584,7 +619,7 @@
       }
       const related = [[Math.floor(selected / 2), 'Leszármazott'], [selected * 2, 'Apa'], [selected * 2 + 1, 'Anya']];
       for (const [id, label] of related) {
-        if (id < 1 || id > 31 || (id !== 1 && !people[id] && !missing(id))) continue;
+        if (id < 1 || id > ids.length || (id !== 1 && !people[id] && !missing(id))) continue;
         const button = addText(familyNav, 'button', label);
         button.type = 'button';
         button.title = nodeName(id);
@@ -651,7 +686,7 @@
       addText(head, 'th', 'Összesen').scope = 'col';
       byId('matrix-head').append(head);
 
-      for (let generation = 2; generation <= 4; generation++) {
+      for (let generation = 2; generation < generationNames.length; generation++) {
         const row = document.createElement('tr');
         addText(row, 'th', generationNames[generation]).scope = 'row';
         const generationIds = ids.filter(id => depth(id) === generation);
