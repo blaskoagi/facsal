@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A facsal családfája, anyakönyvi forrásai és kutatási naplója.">
   <title>facsal · Családfakutatás</title>
+  <link rel="stylesheet" href="atlas.css">
   <style>
     :root {
       color-scheme: light;
@@ -105,22 +106,6 @@
     .source-list li { padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--panel); }
     .source-list p { color: var(--muted); font-size: .88rem; margin: .22rem 0 0; }
     .source-list .tag { margin-right: .5rem; }
-    .place-map { margin-bottom: .75rem; }
-    .place-map figcaption { margin-top: .55rem; font-size: .82rem; color: var(--muted); }
-    .map-scroll { overflow-x: auto; border-radius: .35rem; background: var(--soft); }
-    #family-map { display: block; width: 100%; min-width: 880px; }
-    #family-map .river { fill: none; stroke: #8cabb1; stroke-width: 2; stroke-linecap: round; }
-    #family-map .river-name { fill: #46666b; font-size: 13px; font-style: italic; }
-    #family-map .map-label { fill: var(--ink); text-anchor: middle; font-size: 14px; cursor: pointer; }
-    #family-map .map-label:hover .map-town, #family-map .map-label:focus .map-town { text-decoration: underline; }
-    #family-map .map-town { font-size: 15px; font-weight: 700; }
-    #family-map .map-leader { fill: none; stroke: currentColor; stroke-width: 1; opacity: .7; }
-    #family-map .map-dot { fill: currentColor; stroke: var(--soft); stroke-width: 1.5; }
-    #family-map .map-varga { color: var(--varga); }
-    #family-map .map-mezes { color: var(--mezes); }
-    #family-map .map-blasko { color: var(--blasko); }
-    #family-map .map-murai { color: var(--murai); }
-    @media (max-width: 940px) { .map-scroll-hint::after { content: ' A teljes térkép oldalra görgethető.'; } }
     tr:target { background: var(--soft); }
     .person-facts { margin: .6rem 0 .85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .45rem; }
     .person-facts div { min-width: 0; padding: .45rem .55rem; border: 1px solid var(--line); border-radius: .35rem; }
@@ -362,6 +347,10 @@
           <a href="https://aol.mnl.gov.hu/hwrview/allami-anyakonyvek-docs/13ADE3D8F19C466965837142B2F3896E/">Fekete Rozália halála, Tóalmás, 1936</a>
           <p>129. kép, 47. bejegyzés. December 17-én, 81 évesen halt meg. Szécsi Pál özvegye, apja Fekete András. Anyja nevét ismeretlenként jegyezték be.</p>
         </li>
+        <li id="f-szecsi-istvan-kereszteles" data-scope="mezes">
+          <a href="https://www.familysearch.org/ark:/61903/3:1:9398-NWW7-V?view=explore">Szécsi István keresztelése, Jásztelek, 1881</a>
+          <p>Római katolikus anyakönyv, DGS 004552468, 129. kép. A bejegyzés Szécsi Pált és Fekete Rozált nevezi meg szülőként. <a href="https://www.familysearch.org/ark:/61903/1:1:X6JY-P8Z">FamilySearch-index</a></p>
+        </li>
         <li id="f-szecsi-istvan-hazassag" data-scope="mezes">
           <a href="https://aol.mnl.gov.hu/hwrview/allami-anyakonyvek-docs/CCDE4B1AC2BD44A18D7FD8157467EF30/">Szécsi István házassági bejegyzése, Tóalmás, 1904</a>
           <p>209-r. oldal, 22. bejegyzés, október 24. A vőlegény 1881. augusztus 10-én született Jászteleken és béresként dolgozott. Szülei Szécsi Pál gulyás és Fekete Rozália. A család Boldogkátapusztán lakott.</p>
@@ -399,18 +388,38 @@
         <h2 id="places-title">Helyek és események</h2>
         <p>A települést az ismert eseménnyel és az adat eredetével együtt tüntetjük fel.</p>
       </div>
-      <figure class="panel place-map">
-        <div class="map-scroll" tabindex="0" role="region" aria-label="A családi helyszínek vázlattérképe">
-          <svg id="family-map" viewBox="0 0 960 470" aria-labelledby="sketch-title">
-            <title id="sketch-title">Családi helyszínek a Duna és a Tisza mentén</title>
-            <path class="river" d="M7 139 Q90 160 148 140 T255 143 Q299 156 342 140 Q383 112 410 141 Q426 164 422 212 Q434 280 408 338 T412 470"/>
-            <path class="river" d="M918 56 Q902 99 870 122 Q832 149 827 184 Q818 219 782 241 Q713 256 692 293 Q658 318 678 354 T644 470"/>
-            <text class="river-name" x="195" y="130">Duna</text>
-            <text class="river-name" x="781" y="269">Tisza</text>
-            <g id="map-labels"></g>
-          </svg>
+      <figure class="atlas" id="atlas" hidden>
+        <div class="atlas-layout">
+          <div class="atlas-stage" id="atlas-stage">
+            <svg id="atlas-map" role="group" tabindex="0" aria-label="Családi eredettérkép" aria-describedby="atlas-instructions"></svg>
+            <span class="atlas-tooltip" id="atlas-tooltip" aria-hidden="true" hidden></span>
+            <div class="atlas-controls" aria-label="Térképnézet">
+              <button type="button" id="atlas-plus" aria-label="Nagyítás">+</button>
+              <button type="button" id="atlas-minus" aria-label="Kicsinyítés">−</button>
+              <button type="button" id="atlas-reset">Alaphelyzet</button>
+            </div>
+          </div>
+          <aside class="panel atlas-legend" aria-labelledby="atlas-legend-title">
+            <h3 id="atlas-legend-title">Családi ágak</h3>
+            <div class="atlas-branch-list" id="atlas-legend"></div>
+            <p>A szaggatott kör feltételezett helyet jelez. A színfoltok a családi kötődéseket mutatják.</p>
+            <div class="atlas-filters" aria-label="Térképszűrők">
+              <label>Személy <select id="atlas-person"><option value="">Minden személy</option></select></label>
+              <label>Esemény <select id="atlas-type"><option value="">Minden esemény</option></select></label>
+              <div class="atlas-years">
+                <label>Ettől az évtől <input type="number" id="atlas-from" inputmode="numeric" placeholder="pl. 1850"></label>
+                <label>Eddig az évig <input type="number" id="atlas-to" inputmode="numeric" placeholder="pl. 1950"></label>
+              </div>
+              <button type="button" id="atlas-clear">Szűrők törlése</button>
+            </div>
+            <p class="atlas-status" id="atlas-status" aria-live="polite"></p>
+          </aside>
         </div>
-        <figcaption class="map-scroll-hint">Vázlattérkép a Duna és a Tisza vonalával. A feliratokra kattintva megnyílik a helyszín és a forrás.</figcaption>
+        <figcaption class="atlas-credit">
+          <span id="atlas-instructions">Nagyításhoz használd a + gombot, majd húzd a térképet. Válassz egy települést az eseményeihez.</span>
+          Földrajzi adatok: <a href="https://www.naturalearthdata.com/">Natural Earth</a> és <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). A határok a mai földrajzi tájékozódást szolgálják.
+        </figcaption>
+        <section class="panel atlas-detail" id="atlas-detail" aria-labelledby="atlas-detail-heading" hidden></section>
       </figure>
       <div class="table-wrap">
         <table>
@@ -538,6 +547,9 @@
 
     <footer>Megjelenítési minta <a href="https://family.arminhamp.com/">Family research · Armin Hamp</a></footer>
   </main>
+  <script src="atlas-geometry.js"></script>
+  <script src="atlas-data.js"></script>
+  <script src="atlas.js"></script>
   <script>
     'use strict';
 
@@ -794,51 +806,8 @@
       }
       byId('no-sources').hidden = Boolean(document.querySelector('.source-list li:not([hidden])'));
       byId('no-journal').hidden = Boolean(document.querySelector('.journal article:not([hidden])'));
-      updatePlaceMap(branch);
       renderPeopleList();
       selectPerson(id);
-    }
-
-    const mapPlaces = [
-      ['rabacsanak', 'Rábacsanak', 'varga', [94, 217], [94, 29], ['Varga Béla · Tengelics Mária', 'Varga Imre · Feller Mária']],
-      ['arpas', 'Árpás', 'varga', [116, 225], [135, 287], ['Feller Mária · Feller Móricz', 'Sámson Erzsébet']],
-      ['komarom', 'Komárom?', 'mezes', [247, 148], [250, 29], ['Mézes Ferenc, asztalos']],
-      ['budapest', 'Budapest', 'varga', [402, 220], [387, 29], ['Varga Béla', 'Tengelics Mária']],
-      ['jozsefvaros', 'Budapest VIII.', 'mezes', [416, 229], [371, 298], ['Mézes Ferenc · Bense Mária', '1941-es lakcímnyom']],
-      ['hatvan', 'Hatvan', 'murai', [529, 190], [512, 97], ['Murai Andrea?']],
-      ['toalmas', 'Tóalmás', 'mezes', [540, 213], [520, 265], ['Bense Mária · Bense Terézia', 'Bense Mihály · Szécsi Erzsébet']],
-      ['eger', 'Eger', 'blasko', [652, 128], [650, 29], ['Pap Katalin · Blaskó Béla']],
-      ['polgar', 'Polgár', 'blasko', [787, 141], [805, 29], ['Blaskó Béla, tanító']],
-      ['gorbehaza', 'Görbeháza', 'blasko', [811, 155], [864, 201], ['Blaskó Béla', 'Pap Katalin']],
-      ['devavanya', 'Dévaványa', 'blasko', [770, 350], [821, 415], ['Blaskó Béla · Czibulka Irén']],
-      ['mezotur', 'Mezőtúr', 'blasko', [702, 359], [613, 415], ['Vigh Vilma']],
-      ['torokszentmiklos', 'Törökszentmiklós', 'blasko', [658, 318], [508, 379], ['Blaskó Pál · Vigh Vilma']],
-      ['kapolna', 'Kápolna', 'blasko', [629, 166], [616, 240], ['Blaskó Béla, kántortanító', 'Vigh Vilma']]
-    ];
-
-    function addMapElement(parent, tag, attributes, text = '') {
-      const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
-      for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
-      element.textContent = text;
-      parent.append(element);
-      return element;
-    }
-
-    function updatePlaceMap(branch) {
-      const labels = byId('map-labels');
-      labels.replaceChildren();
-      for (const [id, town, scope, [px, py], [x, y], names] of mapPlaces) {
-        if (branch !== 'all' && scope !== branch) continue;
-        const label = addMapElement(labels, 'a', {
-          href: '#hely-' + id, class: 'map-label map-' + scope,
-          'aria-label': [town, ...names].join(' · ')
-        });
-        const lineEnd = y < py ? y + names.length * 18 + 7 : y - 16;
-        addMapElement(label, 'line', { x1: px, y1: py, x2: x, y2: lineEnd, class: 'map-leader' });
-        addMapElement(label, 'circle', { cx: px, cy: py, r: 4.5, class: 'map-dot' });
-        addMapElement(label, 'text', { x, y, class: 'map-town' }, town);
-        names.forEach((name, index) => addMapElement(label, 'text', { x, y: y + (index + 1) * 18 }, name));
-      }
     }
 
     function renderPeopleList() {
@@ -1019,6 +988,19 @@
     renderMatrix();
     renderSearch();
     applyFilter('all');
+    if (window.createFamilyAtlas && window.familyAtlasData && window.familyAtlasGeometry) {
+      createFamilyAtlas(byId('atlas'), {
+        people, branches, branchOf,
+        openPerson(id) {
+          applyFilter(branchOf(id)?.id || 'all', id);
+          byId('szemely').scrollIntoView({block: 'start'});
+          byId('szemely').focus({preventScroll: true});
+        },
+        revealSource(source) {
+          if (byId(source).hidden) applyFilter('all');
+        }
+      });
+    }
     setTheme(darkMode.matches);
   </script>
 </body>
