@@ -58,6 +58,7 @@
     element(base, 'path', '', {d: lake, class: 'atlas-lake'});
     const wash = element(svg, 'g', '', {'aria-hidden': 'true', 'pointer-events': 'none'});
     const guides = element(svg, 'g', '', {'aria-hidden': 'true', 'pointer-events': 'none'});
+    const leaders = element(svg, 'g', '', {'aria-hidden': 'true', 'pointer-events': 'none'});
     const pins = element(svg, 'g');
 
     const personFilter = get('person');
@@ -189,9 +190,10 @@
       pins.replaceChildren();
       wash.replaceChildren();
       guides.replaceChildren();
+      leaders.replaceChildren();
       const plotted = visiblePlaces.map(place => ({...place, point: toScreen(...project(...places[place.id].slice(1)))}))
         .filter(({point:[x,y]}) => x > 0 && y > 0 && x < width && y < height);
-      const boxes = plotted.map(({point:[x,y]}) => [x - 11, y - 11, x + 11, y + 11]);
+      const boxes = plotted.map(({point:[x,y]}) => [x - 9, y - 9, x + 9, y + 9]);
 
       function label(parent, text, x, y, className, size, gap) {
         if (canvas) canvas.font = `${className === 'atlas-place-label' ? '600' : '400'} ${size}px Georgia`;
@@ -201,10 +203,29 @@
           [xValues[2], y - gap - size], [xValues[2], y + gap],
           [xValues[0], y - gap - size], [xValues[1], y - gap - size],
           [xValues[0], y + gap], [xValues[1], y + gap]];
-        for (const [left,top] of positions) {
+        if (className === 'atlas-place-label') {
+          for (const offset of [26, 43, 62]) {
+            for (const vertical of [-1, 1]) {
+              const top = y + offset * vertical - size / 2;
+              for (const left of [xValues[2], xValues[0], xValues[1]]) {
+                positions.push([Math.min(width - textWidth - 5, Math.max(left, 5)), top, true]);
+              }
+            }
+          }
+        }
+        for (const [left,top,leader] of positions) {
           const box = [left, top, left + textWidth, top + size + 3];
           if (left < 4 || top < 2 || box[2] > width - 4 || box[3] > height - 2 || boxes.some(other => intersect(other,box))) continue;
           boxes.push(box);
+          if (leader) {
+            const endX = Math.max(left + 3, Math.min(box[2] - 3, x));
+            const endY = top < y ? box[3] : top;
+            const length = Math.hypot(endX - x, endY - y);
+            element(leaders, 'line', '', {
+              x1: x + (endX - x) * 8 / length, y1: y + (endY - y) * 8 / length,
+              x2: endX, y2: endY, class: 'atlas-leader'
+            });
+          }
           element(parent, 'text', text, {x: left + 4, y: top + size, class: className, 'font-size': size});
           return;
         }

@@ -27,6 +27,7 @@
 .atlas-city { fill: #79817b; }
 .atlas-city-label, .atlas-water-label { fill: #505951; font-family: Georgia, serif; }
 .atlas-water-label { fill: #456b76; font-style: italic; }
+.atlas-leader { stroke: #706f62; stroke-width: .8; opacity: .7; }
 .atlas-pin { cursor: pointer; pointer-events: bounding-box; }
 .atlas-pin .atlas-selected { fill: #fff7e2; fill-opacity: .55; stroke: #364d42; stroke-width: 1.5; opacity: 0; }
 .atlas-pin:hover .atlas-selected, .atlas-pin:focus .atlas-selected, .atlas-pin[aria-pressed="true"] .atlas-selected { opacity: 1; }
