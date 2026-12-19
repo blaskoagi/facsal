@@ -32,6 +32,9 @@ window.familyAtlasData = {
     'jozsef-varga': {name: 'Varga József', born: '1898', branch: 'varga', source: 'f-jozsef'}
   },
   events: [
+    ['rabacsanak', 'birth', 1864, [18,36,37], 'Tengelics János keresztelése. Szülei Tengelics István és Balogh Teréz.', ['f-tengelics-janos-kereszteles']],
+    ['rabacsanak', 'birth', 1873, [19,38,39], 'Nagy Ilona november 12-én született. A keresztelési lapon Ilka néven szerepel.', ['f-nagy-ilona-kereszteles']],
+    ['rabacsanak', 'marriage', 1891, [18,19,36,37,38,39], 'Tengelics János és Nagy Ilona február 3-i esküvője. Mindkét apa gazda volt.', ['f-tengelics-nagy-hazassag']],
     ['rabacsanak', 'birth', 1898, ['jozsef-varga'], 'Varga József születése.', ['f-jozsef']],
     ['rabacsanak', 'work', 1898, [16,17], 'Varga Imre földművesként, Feller Mária háztartásbeliként szerepel.', ['f-jozsef']],
     ['rabacsanak', 'birth', 1910, [9,18,19], 'Tengelics Mária születése. Szülei Tengelics János és Nagy Ilona.', ['f-tengelics']],
