@@ -48,7 +48,7 @@ window.familyAtlasData = {
     ['arpas', 'marriage', 1874, [34,35,68,69,70,71], 'Feller Móricz és Sámson Erzsébet házassága. Az irat mindkét szülőpárt megnevezi.', ['f-arpas-hazassag']],
     ['arpas', 'birth', 1875, [17,34,35], 'Feller Mária születése és keresztelése.', ['f-feller-kereszteles']],
     ['budapest', 'marriage', 1937, [8,9], 'Varga Béla és Tengelics Mária házassága.', ['f-hazassag']],
-    ['budapest', 'residence', 1941, [10,11], 'A józsefvárosi halotti lapon Mézes Ferenc és Bense Mária neve szerepel, a cím Kis Fuvaros utca 4.', ['f-mezes'], 'A névazonosság mellett a családi kapcsolat további igazolást igényel.'],
+    ['budapest', 'residence', 1941, [10,11], 'A józsefvárosi halotti lapon Mézes Ferenc és Bense Mária neve szerepel, a cím Kis Fuvaros utca 10.', ['f-mezes'], 'A névazonosság mellett a családi kapcsolat további igazolást igényel.'],
     ['budapest', 'death', 1966, [8], 'Varga Béla halála a budapesti halotti index szerint.', ['f-halal']],
     ['budapest', 'death', 2000, [13], 'Pap Katalin halála, a családtól kapott életrajzi adat szerint.', []],
     ['komarom', 'birth', [1905,1915], [10], 'Mézes Ferenc asztalos feltételezett születési helye a családi közlés szerint.', [], 'A születési év 1905? vagy 1915?. A történeti Komárom melyik részéről van szó, még kérdéses. A jelölő tájékozódási pont.'],
