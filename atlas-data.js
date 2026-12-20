@@ -17,6 +17,7 @@ window.familyAtlasData = {
     devavanya: ['Dévaványa', 20.96667, 47.03333],
     mezotur: ['Mezőtúr', 20.63333, 47],
     torokszentmiklos: ['Törökszentmiklós', 20.41667, 47.18333],
+    tiszapuspoki: ['Tiszapüspöki', 20.31667, 47.21667],
     kapolna: ['Kápolna', 20.25, 47.76667]
   },
   cities: [
@@ -80,7 +81,13 @@ window.familyAtlasData = {
     ['devavanya', 'marriage', 1910, [24,25,48,49,50,51], 'Blaskó Béla és Czibulka Irén házassága. Az irat megnevezi a szülőket is.', ['f-blasko-czibulka-hazassag']],
     ['devavanya', 'birth', 1911, [12,24,25], 'A későbbi görbeházi tanító, Blaskó Béla születése.', ['f-blasko-bela-szuletes']],
     ['mezotur', 'birth', 1867, [49,98,99], 'Vigh Vilma születése. Szülei Vigh Pál és Griff Terézia.', ['f-vigh-vilma-kereszteles']],
+    ['tiszapuspoki', 'marriage', 1795, [388,389], 'Polgár József és Kolonits Anna házassága, november 2.', ['f-polgar-kolonits-1795']],
+    ['tiszapuspoki', 'birth', 1802, [194,388,389], 'Polgár Pál keresztelése. Szülei Polgár József és Kolonits Anna.', ['f-polgar-pal-1802']],
+    ['tiszapuspoki', 'marriage', 1822, [194,195], 'Polgár Pál és Telek Anna házassága, november 12.', ['f-polgar-telek-1822']],
+    ['mezotur', 'birth', 1824, [96,192,193], 'Blaskó István keresztelése. Szülei Blaskó Márton és Kiss Apollónia.', ['f-blasko-istvan-1824']],
+    ['torokszentmiklos', 'birth', 1829, [97,194,195], 'Polgár Ágnes keresztelése, január 27.', ['f-polgar-agnes-1829']],
     ['torokszentmiklos', 'marriage', 1855, [96,97,192,193], 'Blaskó István és Polgár Ágnes házassága, október 30. A vőlegény szülei Blaskó Márton és Kiss Apollónia.', ['f-blasko-polgar-hazassag']],
+    ['torokszentmiklos', 'death', 1898, [97,48], 'Özvegy Blaskó Istvánné Polgár Ágnes halála. A bejelentő Blaskó Pál.', ['f-polgar-agnes-1898']],
     ['torokszentmiklos', 'birth', 1859, [48,96,97], 'Blaskó Pál keresztelése. Szülei Blaskó István és Polgár Ágnes.', ['f-blasko-pal-kereszteles']],
     ['torokszentmiklos', 'marriage', 1883, [48,49,96,97,98,99], 'Blaskó Pál és Vigh Vilma házassága, május 29.', ['f-blasko-vigh-hazassag']],
     ['torokszentmiklos', 'birth', 1887, [24], 'Blaskó Béla, a későbbi kántortanító születése.', ['f-blasko-czibulka-hazassag','f-blasko-kantor']],
