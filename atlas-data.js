@@ -90,6 +90,11 @@ window.familyAtlasData = {
       "Kápolna",
       20.25,
       47.76667
+    ],
+    "besenyszog": [
+      "Szentiván (ma Besenyszög)",
+      20.26667,
+      47.3
     ]
   },
   "cities": [
@@ -1013,6 +1018,114 @@ window.familyAtlasData = {
       "Czakó Erzsébet keresztelése június 6-án. Szülei Czakó Sebestyén és Ladányi Katalin.",
       [
         "f-czako-erzsebet-1779"
+      ]
+    ],
+    [
+      "besenyszog",
+      "marriage",
+      1728,
+      [
+        1560,
+        1561,
+        3122
+      ],
+      "Telek Pál és Kovács Judit esküvője, 1728.",
+      [
+        "f-telek-kovacs-1728"
+      ]
+    ],
+    [
+      "besenyszog",
+      "marriage",
+      1736,
+      [
+        1566,
+        1567,
+        3134
+      ],
+      "Ladányi György és Lajkó Anna esküvője, 1736.",
+      [
+        "f-ladanyi-lajko-1736"
+      ]
+    ],
+    [
+      "besenyszog",
+      "birth",
+      1743,
+      [
+        780,
+        1560,
+        1561
+      ],
+      "Telek Pál keresztelése, 1743.",
+      [
+        "f-telek-pal-1743"
+      ]
+    ],
+    [
+      "besenyszog",
+      "birth",
+      1752,
+      [
+        783,
+        1566,
+        1567
+      ],
+      "Ladányi Katalin keresztelése, 1752.",
+      [
+        "f-ladanyi-katalin-1752"
+      ]
+    ],
+    [
+      "tiszapuspoki",
+      "death",
+      1818,
+      [
+        780,
+        781
+      ],
+      "Telek Pál halotti bejegyzése, 1818.",
+      [
+        "f-telek-pal-1818"
+      ]
+    ],
+    [
+      "tiszapuspoki",
+      "death",
+      1820,
+      [
+        783,
+        782
+      ],
+      "Ladányi Katalin halotti bejegyzése, 1820.",
+      [
+        "f-ladanyi-katalin-1820"
+      ]
+    ],
+    [
+      "tiszapuspoki",
+      "death",
+      1807,
+      [
+        782,
+        783
+      ],
+      "Czakó Sebestyén halotti bejegyzése, 1807.",
+      [
+        "f-czako-sebestyen-1807"
+      ]
+    ],
+    [
+      "mezotur",
+      "birth",
+      1814,
+      [
+        192,
+        193
+      ],
+      "Blaskó Márton és Kiss Apollónia fiának keresztelése, 1814.",
+      [
+        "f-blasko-istvan-1814"
       ]
     ]
   ]
