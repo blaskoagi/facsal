@@ -138,6 +138,15 @@
       .metrics div:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
   </style>
+
+    <style id="source-view-enhancement">
+      .source-view-hint { color: var(--muted); margin: .55rem 0 1rem; }
+      .source-list .source-primary-link { display: block; width: fit-content; max-width: 100%; }
+      .source-external-link::after { content: " ↗"; font-size: .86em; }
+      .source-link-instruction { display: block; color: var(--muted); margin: .2rem 0 .45rem; }
+      .source-direct { margin-block: .75rem 1rem; }
+      .source-direct-images { margin-block: .5rem 0; padding-inline-start: 1.3rem; }
+    </style>
 <style id="document-preview-style">
     .document-preview { margin: 1rem 0; }
     .document-preview img { display: block; max-width: 100%; height: auto; border: 1px solid #bcb4a7; }
@@ -259,25 +268,42 @@
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Hely</th><th scope="col">Esemény vagy kapcsolat</th><th scope="col">Forrásállapot</th></tr></thead>
-          <tbody>
-            <tr id="hely-rabacsanak" data-scope="varga"><th scope="row">Rábacsanak</th><td>Tengelics János és Nagy Ilona 1891-es esküvője, Varga Béla és Tengelics Mária születése. Varga Imre földművesként, később napszámosként szerepel.</td><td><a href="#f-tengelics-nagy-hazassag">1891-es házassági kép</a> · <a href="#f-jozsef">1898-as születési kép</a> · <a href="#f-varga">1911-es születési kép</a></td></tr>
-            <tr id="hely-arpas" data-scope="varga"><th scope="row">Árpás</th><td>Feller Mária itt született és itt keresztelték. Szülei, Feller Móricz és Sámson Erzsébet itt házasodtak össze. A házassági sor az ő szüleiket is megnevezi.</td><td><a href="#f-feller-kereszteles">Keresztelési kép</a> · <a href="#f-arpas-hazassag">Házassági kép</a></td></tr>
-            <tr id="hely-budapest" data-scope="varga"><th scope="row">Budapest</th><td>Varga Béla és Tengelics Mária házassága, 1937</td><td><a href="#f-hazassag">Anyakönyvi kép</a></td></tr>
-            <tr id="hely-jozsefvaros" data-scope="mezes"><th scope="row">Budapest VIII.</th><td>Mézes Ferenc és Bense Mária neve egy 1941-es halotti lapon. Az iraton szereplő cím Kis Fuvaros utca 10.</td><td><a href="#f-mezes">Anyakönyvi kép</a> · a családi kapcsolat ellenőrzésre vár</td></tr>
-            <tr id="hely-komarom" data-scope="mezes"><th scope="row">Komárom</th><td>Mézes Ferenc asztalos lehetséges születési helye</td><td>Családi közlés · a történeti hely pontosítandó</td></tr>
-            <tr id="hely-toalmas" data-scope="mezes"><th scope="row">Tóalmás</th><td>Bense Mária és Terézia születését itt jegyezték be. Szüleik Bense Mihály és Szécsi Erzsébet. Mária születésénél Boldogkátapuszta szerepel.</td><td><a href="#f-bense-maria">Születési lap</a></td></tr>
-            <tr id="hely-pusztamonostor" data-scope="mezes"><th scope="row">Pusztamonostor</th><td>Bense Mihály születése, a Bense–Szécsi házasság 1901-ben és Bense Rozália születése 1902-ben.</td><td><a href="#f-bense-szecsi-hazassag">Házassági lap</a> · <a href="#f-bense-rozalia-szuletes">Születési lap</a></td></tr>
-            <tr id="hely-szentlorinckata" data-scope="mezes"><th scope="row">Szentlőrinckáta</th><td>Szécsi Erzsébet születési helye az 1901-es házassági bejegyzés szerint.</td><td><a href="#f-bense-szecsi-hazassag">Házassági lap</a></td></tr>
-            <tr id="hely-eger" data-scope="blasko"><th scope="row">Eger</th><td>Pap Katalin születése és a házaspár tanítóképzős kötődése</td><td>Családi közlés</td></tr>
-            <tr id="hely-polgar" data-scope="blasko"><th scope="row">Polgár</th><td>Az 1911-ben Dévaványán született Blaskó Béla itt kezdett tanítani.</td><td>Görbeházi pedagógusi visszaemlékezés</td></tr>
-            <tr id="hely-gorbehaza" data-scope="blasko"><th scope="row">Görbeháza</th><td>Pap Katalin 1941-ben, Blaskó Béla 1942-ben érkezett tanítani. Az iskola mellett állt a szolgálati lakásuk.</td><td><a href="#f-blasko-riport">Korabeli sajtó</a> és pedagógusi visszaemlékezés</td></tr>
-            <tr data-scope="blasko"><th scope="row">Dévaványa és Kápolna</th><td>Az 1887-ben született Blaskó Béla Dévaványán iparos tanonciskolát vezetett, Kápolnán kántortanító és iskolaigazgató volt.</td><td><a href="#f-blasko-kantor">Pedagógusi életrajz</a></td></tr>
-            <tr id="hely-devavanya" data-scope="blasko"><th scope="row">Dévaványa</th><td>Blaskó Béla tanító és Czibulka Irén itt házasodtak össze 1910-ben. A következő évben itt született Béla fiuk.</td><td><a href="#f-blasko-czibulka-hazassag">Házassági lap</a> · <a href="#f-blasko-bela-szuletes">Születési lap</a></td></tr>
-            <tr id="hely-mezotur" data-scope="blasko"><th scope="row">Mezőtúr</th><td>Vigh Vilma itt született 1867. március 21-én. Szülei Vigh Pál és Griff Terézia.</td><td><a href="#f-vigh-vilma-kereszteles">Keresztelési lap</a></td></tr>
-            <tr id="hely-tiszapuspoki" data-scope="blasko"><th scope="row">Tiszapüspöki</th><td>Polgár József és Kolonits Anna 1795-ben, fiuk, Polgár Pál és Telek Anna 1822-ben kötött itt házasságot.</td><td><a href="#f-polgar-kolonits-1795">Az 1795-ös esküvő</a> · <a href="#f-polgar-telek-1822">Az 1822-es esküvő</a></td></tr>
-            <tr id="hely-torokszentmiklos" data-scope="blasko"><th scope="row">Törökszentmiklós</th><td>Blaskó István és Polgár Ágnes házassága 1855-ben, fiuk, Blaskó Pál keresztelése 1859-ben, majd Pál és Vigh Vilma esküvője 1883-ban.</td><td><a href="#f-blasko-polgar-hazassag">Az 1855-ös esküvő</a> · <a href="#f-blasko-pal-kereszteles">Az 1859-es keresztelés</a> · <a href="#f-blasko-vigh-hazassag">Az 1883-as esküvő</a></td></tr>
-            <tr id="hely-kapolna" data-scope="blasko"><th scope="row">Kápolna</th><td>Blaskó Béla kántortanítóként és igazgatóként dolgozott itt. Vigh Vilma 1955-ben itt halt meg.</td><td><a href="#f-blasko-kantor">Életrajz</a> · <a href="#f-vigh-vilma-halal">Halotti lap</a></td></tr>
-            <tr id="hely-hatvan" data-scope="murai"><th scope="row">Hatvan</th><td>A Murai ág kutatásának egyik kiindulópontja</td><td>Családi közlés</td></tr>
+          <tbody><tr id="hely-rabacsanak" data-scope="varga"><th scope="row">Rábacsanak</th><td>Tengelics János és Nagy Ilona 1891-es esküvője, Varga Béla és Tengelics Mária születése. Varga Imre földművesként, később napszámosként szerepel.</td><td><a href="#f-tengelics-nagy-hazassag">1891-es házassági kép</a> · <a href="#f-jozsef">1898-as születési kép</a> · <a href="#f-varga">1911-es születési kép</a></td></tr>
+<tr id="hely-arpas" data-scope="varga"><th scope="row">Árpás</th><td>Feller Mária itt született és itt keresztelték. Szülei, Feller Móricz és Sámson Erzsébet itt házasodtak össze. A házassági sor az ő szüleiket is megnevezi.</td><td><a href="#f-feller-kereszteles">Keresztelési kép</a> · <a href="#f-arpas-hazassag">Házassági kép</a></td></tr>
+<tr id="hely-budapest" data-scope="varga"><th scope="row">Budapest</th><td>Varga Béla és Tengelics Mária házassága, 1937</td><td><a href="#f-hazassag">Anyakönyvi kép</a></td></tr>
+<tr id="hely-jozsefvaros" data-scope="mezes"><th scope="row">Budapest VIII.</th><td>Mézes Ferenc és Bense Mária neve egy 1941-es halotti lapon. Az iraton szereplő cím Kis Fuvaros utca 10.</td><td><a href="#f-mezes">Anyakönyvi kép</a> · a családi kapcsolat ellenőrzésre vár</td></tr>
+<tr id="hely-komarom" data-scope="mezes"><th scope="row">Komárom</th><td>Mézes Ferenc asztalos lehetséges születési helye</td><td>Családi közlés · a történeti hely pontosítandó</td></tr>
+<tr id="hely-toalmas" data-scope="mezes"><th scope="row">Tóalmás</th><td>Bense Mária és Terézia születését itt jegyezték be. Szüleik Bense Mihály és Szécsi Erzsébet. Mária születésénél Boldogkátapuszta szerepel.</td><td><a href="#f-bense-maria">Születési lap</a></td></tr>
+<tr id="hely-pusztamonostor" data-scope="mezes"><th scope="row">Pusztamonostor</th><td>Bense Mihály születése, a Bense–Szécsi házasság 1901-ben és Bense Rozália születése 1902-ben.</td><td><a href="#f-bense-szecsi-hazassag">Házassági lap</a> · <a href="#f-bense-rozalia-szuletes">Születési lap</a></td></tr>
+<tr id="hely-szentlorinckata" data-scope="mezes"><th scope="row">Szentlőrinckáta</th><td>Szécsi Erzsébet születési helye az 1901-es házassági bejegyzés szerint.</td><td><a href="#f-bense-szecsi-hazassag">Házassági lap</a></td></tr>
+<tr id="hely-eger" data-scope="blasko"><th scope="row">Eger</th><td>Pap Katalin születése és a házaspár tanítóképzős kötődése</td><td>Családi közlés</td></tr>
+<tr id="hely-polgar" data-scope="blasko"><th scope="row">Polgár</th><td>Az 1911-ben Dévaványán született Blaskó Béla itt kezdett tanítani.</td><td>Görbeházi pedagógusi visszaemlékezés</td></tr>
+<tr id="hely-gorbehaza" data-scope="blasko"><th scope="row">Görbeháza</th><td>Pap Katalin 1941-ben, Blaskó Béla 1942-ben érkezett tanítani. Az iskola mellett állt a szolgálati lakásuk.</td><td><a href="#f-blasko-riport">Korabeli sajtó</a> és pedagógusi visszaemlékezés</td></tr>
+<tr data-scope="blasko"><th scope="row">Dévaványa és Kápolna</th><td>Az 1887-ben született Blaskó Béla Dévaványán iparos tanonciskolát vezetett, Kápolnán kántortanító és iskolaigazgató volt.</td><td><a href="#f-blasko-kantor">Pedagógusi életrajz</a></td></tr>
+<tr id="hely-devavanya" data-scope="blasko"><th scope="row">Dévaványa</th><td>Blaskó Béla tanító és Czibulka Irén itt házasodtak össze 1910-ben. A következő évben itt született Béla fiuk.</td><td><a href="#f-blasko-czibulka-hazassag">Házassági lap</a> · <a href="#f-blasko-bela-szuletes">Születési lap</a></td></tr>
+<tr id="hely-mezotur" data-scope="blasko"><th scope="row">Mezőtúr</th><td>Vigh Vilma itt született 1867. március 21-én. Szülei Vigh Pál és Griff Terézia.</td><td><a href="#f-vigh-vilma-kereszteles">Keresztelési lap</a></td></tr>
+<tr id="hely-tiszapuspoki" data-scope="blasko"><th scope="row">Tiszapüspöki</th><td>Polgár József és Kolonits Anna 1795-ben, fiuk, Polgár Pál és Telek Anna 1822-ben kötött itt házasságot.</td><td><a href="#f-polgar-kolonits-1795">Az 1795-ös esküvő</a> · <a href="#f-polgar-telek-1822">Az 1822-es esküvő</a></td></tr>
+<tr id="hely-torokszentmiklos" data-scope="blasko"><th scope="row">Törökszentmiklós</th><td>Blaskó István és Polgár Ágnes házassága 1855-ben, fiuk, Blaskó Pál keresztelése 1859-ben, majd Pál és Vigh Vilma esküvője 1883-ban.</td><td><a href="#f-blasko-polgar-hazassag">Az 1855-ös esküvő</a> · <a href="#f-blasko-pal-kereszteles">Az 1859-es keresztelés</a> · <a href="#f-blasko-vigh-hazassag">Az 1883-as esküvő</a></td></tr>
+<tr id="hely-kapolna" data-scope="blasko"><th scope="row">Kápolna</th><td>Blaskó Béla kántortanítóként és igazgatóként dolgozott itt. Vigh Vilma 1955-ben itt halt meg.</td><td><a href="#f-blasko-kantor">Életrajz</a> · <a href="#f-vigh-vilma-halal">Halotti lap</a></td></tr>
+<tr id="hely-hatvan" data-scope="murai"><th scope="row">Hatvan</th><td>A Murai ág kutatásának egyik kiindulópontja</td><td>Családi közlés</td></tr>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
           </tbody>
         </table>
       </div>
@@ -321,66 +347,59 @@
         <button type="button" data-clear>Szűrők törlése</button>
       </div>
       <p class="collection-status" data-status role="status" hidden></p>
-      <div class="journal" id="naplo-items">
-        <article class="panel" id="varga-jozsef" data-scope="varga" data-year="1898" data-place="Rábacsanak">
-        <span class="tag">Oldalág · anyakönyvi kép</span>
-        <h3>Varga József</h3>
-        <p>Varga Béla bátyja, Varga Imre és Feller Mária fia. 1898. június 1-jén született. Szülei akkor Rábacsanakon éltek.</p>
-        <p><a href="#f-jozsef">Születési bejegyzés</a></p>
-      </article>
-        <article class="panel" id="mezes-sandor-gyaszjelentes" data-scope="mezes" data-year="1942" data-place="Kispest|Révkomárom">
+      <div class="journal" id="naplo-items"><article class="panel" id="mezes-sandor-gyaszjelentes" data-scope="mezes" data-year="1942" data-place="Kispest|Révkomárom">
           <h3>A kispesti gyászjelentés Ferencet is megnevezi</h3>
           <p>Mézes Sándor és Kemenczky Júlia Révkomáromban születtek, később Kispesten éltek. Az 1942-es gyászjelentésben Júlia mellett hat gyermekük áll, köztük Ferenc. A hat unoka egyikét Klárikának hívták. A gyászjelentés Ferenc feleségét csak Mézes Ferencnéként említi, és nem köti külön egyik unokát sem Ferenc házasságához.</p>
           <p>A komáromi hely és az anya neve egyezik a családi emlékezettel. Sándor ezért erős apajelölt. A komáromi újság 1927-ben vasúti tisztviselőként említ egy ugyanilyen nevű férfit, majd 1928-ban a feleségét Dechy Júliaként nevezi meg. A családi emlékezet Bense Mária férjét asztalosként ismeri. Ferenc és Mária saját esküvői lapja továbbra is keresendő.</p>
           <p><a href="#f-mezes-sandor-gyasz">Az eredeti gyászjelentés</a> · <a href="#f-mezes-sandor-kereszteles">Sándor komáromi születése</a> · <a href="#f-kemenczky-julianna-kereszteles">Júlia komáromi születése</a> · <a href="#f-mezes-dechy-sajto">A névazonosságot tisztázó újsághírek</a></p>
         </article>
-        <article class="panel" id="rabacsanaki-eskuvo" data-scope="varga" data-year="1891" data-place="Rábacsanak">
+<article class="panel" id="rabacsanaki-eskuvo" data-scope="varga" data-year="1891" data-place="Rábacsanak">
           <h3>Egy februári esküvő Rábacsanakon</h3>
           <p>1891. február 3-án a 27 éves Tengelics János feleségül vette a 18 éves Nagy Ilonát. Mindketten Rábacsanakon éltek. Az esküvői sor János apját, Tengelics Istvánt és Ilona apját, Nagy Imrét is gazdaként említi. János anyját Balogh Teréznek, Ilonáét Posgai Erzsébetnek hívták.</p>
           <p>Ilonát gyermekkorában Ilka néven írták be a rábacsanaki keresztelési könyvbe. Az esküvői és a keresztelési lap ugyanazt a két szülőt nevezi meg.</p>
           <p><a href="#f-tengelics-nagy-hazassag">Az esküvői lap</a> · <a href="#f-tengelics-janos-kereszteles">János keresztelése</a> · <a href="#f-nagy-ilona-kereszteles">Ilka keresztelése</a></p>
         </article>
-        <article class="panel" id="bense-pusztamonostor" data-scope="mezes" data-year="1901" data-place="Pusztamonostor|Szentlőrinckáta|Tóalmás">
+<article class="panel" id="bense-pusztamonostor" data-scope="mezes" data-year="1901" data-place="Pusztamonostor|Szentlőrinckáta|Tóalmás">
           <h3>A Bense család Pusztamonostoron</h3>
           <p>Bense Mihály és a szentlőrinckátai Szécsi Erzsébet 1901-ben Pusztamonostoron házasodtak össze. A vőlegény és az apja egyaránt mezőgazdasági cseléd volt. Mihály anyját Rankó Teréznek hívták.</p>
           <p>Elsőként ismert lányuk, Rozália, 1902-ben Pusztamonostoron született. Amikor 1919-ben Tóalmáson férjhez ment Tóth Pálhoz, már mindkét szülője elhunyt. Húga, Mária születését 1910-ben ugyanott anyakönyvezték.</p>
           <p><a href="#f-bense-szecsi-hazassag">A szülők esküvői lapja</a> · <a href="#f-bense-rozalia-szuletes">Rozália születési lapja</a> · <a href="#f-bense-rozalia-hazassag">Rozália esküvői lapja</a></p>
         </article>
-        <article class="panel" id="bense-ranko-szulok" data-scope="mezes" data-year="1907" data-place="Pusztamonostor|Zsámbok">
+<article class="panel" id="bense-ranko-szulok" data-scope="mezes" data-year="1907" data-place="Pusztamonostor|Zsámbok">
           <h3>Négy felmenő a Bense–Rankó ág hatodik nemzedékében</h3>
           <p>Rankó Terézia 51 évesen halt meg Pusztamonostoron. A halotti lapja Rankó Lászlót és Kocsis Teréziát nevezi meg a szüleiként. Férje, az 1856-ban született idősebb Bense Mihály a következő évben újraházasodott. Az esküvői lapján ott áll az ő két szülőjének neve is, Bense Mihályé és Balogh Veronikáé.</p>
           <p>Teréziának és Mihálynak legalább két fia született Pusztamonostoron. Az idősebb fiú, Mihály, Bense Mária édesapja lett. Öccsét, Józsefet 1887 áprilisában keresztelték meg.</p>
           <p><a href="#f-ranko-terez-1907">Rankó Terézia halotti lapja</a> · <a href="#f-bense-mihaly-1908">Bense Mihály esküvői lapja</a> · <a href="#f-bense-jozsef-1887">József keresztelése</a></p>
         </article>
-        <article class="panel" id="bense-ranko-hetedik" data-scope="mezes" data-year="1832" data-place="Zsámbok|Jászfelsőszentgyörgy">
+<article class="panel" id="bense-ranko-hetedik" data-scope="mezes" data-year="1832" data-place="Zsámbok|Jászfelsőszentgyörgy">
           <h3>Öt új felmenő Zsámbokról és Jászfelsőszentgyörgyről</h3>
           <p>Az 1832-ben Zsámbokon keresztelt Bense Mihály szüleit két irat is megnevezi. Bense György és Holló Erzsébet neve az 1850-es esküvőjén magyarul került az anyakönyvbe, a keresztelésén latinul írták be.</p>
           <p>Rankó László 24 éves özvegy volt, amikor 1849 májusában Jászfelsőszentgyörgyön feleségül vette a 19 éves Kocsis Terézt. Az esküvői lapból ismerjük László szüleit, Rankó Józsefet és Harmath Ágnest, valamint Teréz apját, Kocsis Józsefet. Teréz édesanyjának keresztneve Rozália volt.</p>
           <p><a href="#f-bense-mihaly-1832">A zsámboki források</a> · <a href="#f-ranko-kocsis-1849">A jászfelsőszentgyörgyi esküvői lap</a></p>
         </article>
-        <article class="panel" id="arpasi-hetedik-nemzedek" data-scope="varga" data-year="1841" data-place="Árpás">
+<article class="panel" id="arpasi-hetedik-nemzedek" data-scope="varga" data-year="1841" data-place="Árpás">
           <h3>Négy új felmenő az árpási esküvői lapon</h3>
           <p>1841 májusában Sámson László és Gerebenits Erzsébet Árpáson kelt egybe. Az esketési sor mind a négy szülő nevét megőrizte. Sámson György zsellérként szerepel fia 1799-es keresztelésénél. Gerebenits Mihály és Szabó Judit mindketten özvegyek voltak, amikor 1816-ban összeházasodtak.</p>
           <p><a href="#f-samson-gerebenits-hazassag">Az 1841-es anyakönyvi lap</a> · <a href="#csaladfa">A hetedik nemzedék a családfán</a></p>
         </article>
-        <article class="panel" id="fekete-rozalia-apja" data-scope="mezes" data-year="1881" data-place="Jásztelek|Tóalmás">
+<article class="panel" id="fekete-rozalia-apja" data-scope="mezes" data-year="1881" data-place="Jásztelek|Tóalmás">
           <h3>Jásztelekről Boldogkátapusztára</h3>
           <p>Szécsi Erzsébet bátyja, István 1881-ben Jászteleken született. Amikor 1904-ben megnősült, már Boldogkátapusztán lakott a szüleivel, és béresként dolgozott. Öccse, Mihály 1923-ban kocsisként szerepelt a tóalmási házassági könyvben.</p>
           <p>Apjukat 1904-ben gulyásként, 1926-ban mezőgazdasági cselédként jegyezték be. Anyjuk, Fekete Rozália 81 éves korában halt meg Tóalmáson. A halotti lapja megőrizte édesapja, Fekete András nevét.</p>
           <p><a href="#f-szecsi-istvan-hazassag">István házassági lapja</a> · <a href="#f-szecsi-mihaly-hazassag">Mihály házassági lapja</a> · <a href="#f-fekete-rozalia-halal">Rozália halotti lapja</a></p>
         </article>
-        <article class="panel" id="szecsi-erzsebet-szulei" data-scope="mezes" data-year="1917" data-place="Tóalmás">
+<article class="panel" id="szecsi-erzsebet-szulei" data-scope="mezes" data-year="1917" data-place="Tóalmás">
           <h3>A tóalmási anyakönyv megőrizte Mária anyai nagyszüleinek nevét</h3>
           <p>Szécsi Erzsébet 1917. március 5-én, 32 évesen halt meg. Boldogkátapusztán élt, és a bejegyzés már Bense Mihály özvegyeként említi. A hivatalnok Erzsébet édesapját Szécsi Pálként, édesanyját Fekete Rozálként írta be. Erzsébet halálát Szécsi Pálné jelentette be.</p>
           <p><a href="#f-szecsi-erzsebet">A tóalmási halotti lap</a></p>
         </article>
-        <article class="panel" id="bense-maria-toalmas" data-scope="mezes" data-year="1910" data-place="Tóalmás">
+<article class="panel" id="bense-maria-toalmas" data-scope="mezes" data-year="1910" data-place="Tóalmás">
           <h3>Bense Mária születése Tóalmáson</h3>
           <p>Mária 1910. október 8-án született. A tóalmási születési lapon Boldogkátapuszta szerepel, szüleiként Bense Mihályt és Szécsi Erzsébetet jegyezték be. A házaspár Terézia nevű lányának születését már két évvel korábban bejegyezték ugyanott.</p>
           <p>Szécsi Erzsébet 1917-ben, 32 évesen halt meg. Ekkor már Bense Mihály özvegyeként szerepelt. Mária hatéves volt.</p>
           <p><a href="#f-bense-maria">Mária születési lapja</a> · <a href="#f-bense-terezia">Terézia születési lapja</a> · <a href="#f-szecsi-erzsebet">Erzsébet halotti lapja</a></p>
         </article>
-        <article class="panel" id="mezes-kis-fuvaros-utca" data-scope="mezes" data-year="1941" data-place="Budapest (Józsefváros)|Tóalmás">
+<article class="panel" id="mezes-kis-fuvaros-utca" data-scope="mezes" data-year="1941" data-place="Budapest (Józsefváros)|Tóalmás">
           <time datetime="2026-12-15">2026. december 15.</time>
           <h3>A Mézes–Bense névpár a Józsefvárosban</h3>
           <p>A kis Mézes Ferenc két hónapos volt, amikor 1941. március 23-án meghalt. Az eredeti józsefvárosi lapon a szülők neve Mézes Ferenc és Bense Mária. A bejelentő Mézes Ferencnéként írta alá a lapot. A Kis Fuvaros utca 10. támpont a házassági bejegyzés kereséséhez. Mézes Klárával a kapcsolat még vizsgálandó.</p>
@@ -388,56 +407,81 @@
           <p><a href="https://www.familysearch.org/ark:/61903/3:1:S3HY-DKR3-RXC?view=explore">Józsefváros, a folytató tekercs</a> · <a href="https://aol.mnl.gov.hu/adatbazis/allami-anyakonyvek/adatlap/0B27183EA9EB43EFACCD0F2F999CA633">Tóalmás, az 1927–1945-ös kötet adatlapja</a></p>
           <p><a href="#f-mezes">Az eredeti halotti lap</a> · <a href="#hely-jozsefvaros">A helyszín</a></p>
         </article>
-        <article class="panel" id="polgar-telek-felmenok" data-scope="blasko" data-year="1795" data-place="Tiszapüspöki|Törökszentmiklós">
+<article class="panel" id="polgar-telek-felmenok" data-scope="blasko" data-year="1795" data-place="Tiszapüspöki|Törökszentmiklós">
           <h3>Polgár Ágnes családja Tiszapüspökig követhető</h3>
           <p>Ágnest 1829. január 27-én keresztelték Törökszentmiklóson. Szülei Polgár Pál és Telek Anna. Apja neve az 1898-as halotti lapján is szerepel. Édesanyját a halotti lapon Telek Apollóniának írták, az 1822-es házasságiban és az 1829-es keresztelésiben Anna áll.</p>
           <p>Pál húszéves volt, amikor 1822-ben Tiszapüspökiben megnősült. A tiszapüspöki 1802-es keresztelése Polgár Józsefet és Kolonits Annát nevezi meg szüleiként. József és Anna 1795. november 2-án ugyanott kötött házasságot.</p>
           <p><a href="#f-polgar-agnes-1829">Ágnes keresztelése</a> · <a href="#f-polgar-agnes-1898">Ágnes halotti lapja</a> · <a href="#f-polgar-telek-1822">Pál és Anna esküvője</a> · <a href="#f-polgar-pal-1802">Pál keresztelése</a> · <a href="#f-polgar-kolonits-1795">József és Anna esküvője</a></p>
         </article>
-        <article class="panel" id="blasko-negy-felmeno" data-scope="blasko" data-year="1855" data-place="Törökszentmiklós|Mezőtúr">
+<article class="panel" id="blasko-negy-felmeno" data-scope="blasko" data-year="1855" data-place="Törökszentmiklós|Mezőtúr">
           <h3>Két törökszentmiklósi esküvő négy felmenőt nevez meg</h3>
           <p>Blaskó Pál 1883. május 29-én vette feleségül Vigh Vilmát. Az esküvői sor és Pál 1859-es keresztelése ugyanazt a két szülőt nevezi meg, Blaskó Istvánt és Polgár Ágnest.</p>
           <p>István és Ágnes 1855. október 30-án ugyanott kötött házasságot. István 1824-es mezőtúri keresztelési lapján és az esküvői sorban is Blaskó Márton és Kiss Apollónia szerepel szülőként.</p>
           <p><a href="#f-blasko-polgar-hazassag">István és Ágnes esküvője</a> · <a href="#f-blasko-pal-kereszteles">Pál keresztelése</a> · <a href="#f-blasko-vigh-hazassag">Pál és Vilma esküvője</a></p>
         </article>
-        <article class="panel" id="vigh-vilma-mezotur-kapolna" data-scope="blasko" data-year="1867" data-place="Mezőtúr|Törökszentmiklós|Kápolna">
+<article class="panel" id="vigh-vilma-mezotur-kapolna" data-scope="blasko" data-year="1867" data-place="Mezőtúr|Törökszentmiklós|Kápolna">
           <time datetime="2026-12-15">2026. december 15.</time>
           <h3>Vigh Vilma útja Mezőtúrtól Kápolnáig</h3>
           <p>A mezőtúri keresztelési könyvben Vigh Vilhelminaként szerepel. 1867. március 21-én született, apja Vigh Pál, anyja Griff Terézia. A kápolnai anyakönyv 88 évvel később özvegy Blaskó Pálnéként jegyzi be, ugyanazokkal a szülőnevekkel. A halotti lap a házasság helyét és évét is megőrizte: Törökszentmiklós, 1883.</p>
           <p><a href="#f-vigh-vilma-kereszteles">A mezőtúri keresztelés</a> · <a href="#f-vigh-vilma-halal">A kápolnai halotti lap</a></p>
         </article>
-        <article class="panel" id="devavanyai-eskuvo-1910" data-scope="blasko" data-year="1910" data-place="Dévaványa">
+<article class="panel" id="devavanyai-eskuvo-1910" data-scope="blasko" data-year="1910" data-place="Dévaványa">
           <time datetime="2026-12-15">2026. december 15.</time>
           <h3>A dévaványai tanító 1910-es esküvője</h3>
           <p>Blaskó Béla már tanítóként szerepel, amikor 1910. július 6-án Dévaványán feleségül vette Czibulka Irént. Az anyakönyv a vőlegény szüleiként Blaskó Pált és Vigh Vilmát, a menyasszony szüleiként Czibulka Gáspárt és Sambach Máriát nevezi meg. A házaspár fia a következő nyáron ugyanitt született. Ő lett később Görbeházán matematika–fizika szakos tanár.</p>
           <p><a href="#f-blasko-czibulka-hazassag">A dévaványai házassági lap</a> · <a href="#f-blasko-bela-szuletes">Béla születési lapja</a></p>
         </article>
-        <article class="panel" id="gorbehazi-tanitok" data-scope="blasko" data-year="1941" data-place="Görbeháza|Polgár|Eger">
+<article class="panel" id="gorbehazi-tanitok" data-scope="blasko" data-year="1941" data-place="Görbeháza|Polgár|Eger">
           <h3>A görbeházi tanítóházaspár és a konyhai különórák</h3>
           <p>Pap Katalin 1940-ben az egri Angolkisasszonyok tanítóképzőjében szerzett oklevelet. Görbeházán tanított, és Molnár Lászlóné nyugalmazott igazgató visszaemlékezése szerint az iskola melletti lakásuk konyhájában segített azoknak a gyerekeknek, akiknek több gyakorlásra volt szükségük. Az iskolában később tantermet neveztek el róla.</p>
           <p>Férje, az 1911-ben Dévaványán született Blaskó Béla Polgáron kezdett tanítani. 1942-ben Görbeházára költözött, később matematikát és fizikát tanított. Az 1980-as faluriportban felidézte, hogyan merült el a cipője a sárban, amikor 1931-ben először érkezett a telepre népszámlálóként.</p>
           <p><a href="#f-blasko-riport">A görbeházi riport</a> · <a href="#f-blasko-kituntetes">Az 1962-es kitüntetés</a></p>
         </article>
-        <article class="panel" id="arpas-eskuvo-1874" data-scope="varga" data-year="1874" data-place="Árpás">
+<article class="panel" id="arpas-eskuvo-1874" data-scope="varga" data-year="1874" data-place="Árpás">
           <time datetime="2026-12-15">2026. december 15.</time>
           <h3>Egy árpási esküvőn négy új felmenő neve került elő</h3>
           <p>Feller Móricz és Sámson Erzsébet 1874. január 18-án házasodtak össze Árpáson. A vőlegény Feller János és Csizmazia Zsuzsanna fia, a menyasszony Sámson László és Gerebenits Erzsébet lánya volt. Egy évvel később ugyanitt keresztelték meg lányukat, Máriát.</p>
           <p>A menyasszony életkoránál 18 év olvasható. Az azonos szülőktől 1850-ben megkeresztelt Erzsébet ekkor 23 éves lett volna, így a házassági ág biztos, a születési év még kérdéses.</p>
           <p><a href="#f-arpas-hazassag">Az árpási házassági lap</a> · <a href="#f-samson-kereszteles">Az 1850-es keresztelés</a></p>
         </article>
-        <article class="panel" id="feller-arpas" data-scope="varga" data-year="1875" data-place="Árpás|Rábacsanak">
+<article class="panel" id="feller-arpas" data-scope="varga" data-year="1875" data-place="Árpás|Rábacsanak">
           <time datetime="2026-12-15">2026. december 15.</time>
           <h3>Feller Mária rábacsanaki otthonából Árpásig vezet a nyom</h3>
           <p>Amikor Józsefet 1898-ban bejegyezték, anyja 23 éves volt, és Árpást adták meg születési helyeként. Az árpási anyakönyvben 1875. január 24-én szerepel Mári születése és keresztelése. Szülei Feller Móricz és Sámson Erzse. József bejegyzése idején Mária háztartásbeli volt, férje, Varga Imre földműves.</p>
           <p><a href="#f-feller-kereszteles">Az árpási keresztelés</a> · <a href="#f-jozsef">József születési lapja</a></p>
         </article>
-        <article class="panel" data-scope="varga" data-year="1937" data-place="Budapest|Rábacsanak">
+<article class="panel" data-scope="varga" data-year="1937" data-place="Budapest|Rábacsanak">
           <time datetime="2026-12-15">2026. december 15.</time>
           <h3>Az 1937-es házasság összeköti a két születési bejegyzést</h3>
           <p>Az 1937. április 3-i budapesti házassági bejegyzés mindkét házasuló születési helyeként Rábacsanakot adja meg. Varga Béla születési lapján Feller Mária olvasható, a családban Fellner alakban maradt fenn a név. Tengelics Mária apját a születési és a házassági bejegyzés is Jánosként nevezi meg, a korábbi családi közlésben István szerepelt.</p>
           <p><strong>Következő ellenőrzés.</strong> Varga László születési bejegyzése igazolhatja a családi közlés szerinti kapcsolatot a házaspárral.</p>
           <p><a href="#f-varga">Születési források és az 1937-es házasság</a></p>
         </article>
+<article id="czibulka-devavanya-fojegyzo" class="panel" data-scope="blasko" data-place="Dévaványa" data-year="1916"><h3>A dévaványai főjegyző és az induló Kner nyomda</h3><p>Czibulka Irén apja, Gáspár négy évtizedet töltött Dévaványa szolgálatában. Főjegyzőként közel ötvenféle nyomtatvánnyal adta az első nagy munkát Kner Izidor induló nyomdájának. 1916-ban halt meg. A nekrológ a kitüntetése mellett a fiát, Czibulka Gyula földbirtokost is megnevezi. Gyula neve már Irén 1910-es esküvőjén is felbukkan, tanúként, nagykörűi lakóhellyel.</p><p><a href="#f-czibulka-gaspar-1916">A nekrológ</a> · <a href="#f-czibulka-kner-emlekirat">Kner visszaemlékezése</a> · <a href="#f-blasko-czibulka-hazassag">Irén esküvői lapja</a></p></article>
+<article class="panel" id="telek-czako-tiszapuspoki" data-scope="blasko" data-place="Tiszapüspöki" data-year="1804"><h3>Telek Anna családja az 1770-es évek Tiszapüspökijében</h3><p>Telek Anna szülei, Telek György és Czakó Erzsébet, 1799-ben házasodtak össze Tiszapüspökiben. Ugyanott keresztelték meg Annát öt évvel később, és ott ment férjhez Polgár Pálhoz is. György 1777-es keresztelésénél Telek Pál és Kozák Erzsébet neve áll, Erzsébet 1779-es lapján pedig Czakó Sebestyén és Ladányi Katalin neve.</p><p><a href="#f-telek-anna-1804">Anna keresztelése</a> · <a href="#f-telek-czako-1799">A szülők esküvője</a> · <a href="#f-telek-gyorgy-1777">György keresztelése</a> · <a href="#f-czako-erzsebet-1779">Erzsébet keresztelése</a></p></article><article class="panel" id="varga-jozsef" data-scope="varga" data-year="1898" data-place="Rábacsanak">
+        <span class="tag">Oldalág · anyakönyvi kép</span>
+        <h3>Varga József</h3>
+        <p>Varga Béla bátyja, Varga Imre és Feller Mária fia. 1898. június 1-jén született. Szülei akkor Rábacsanakon éltek.</p>
+        <p><a href="#f-jozsef">Születési bejegyzés</a></p>
+      </article>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
       </div>
     </section>
 
@@ -458,272 +502,271 @@
         <button type="button" data-clear>Szűrők törlése</button>
       </div>
       <p class="collection-status" data-status role="status" hidden></p>
-      <ul class="source-list" id="forrasok-items">
-        <li id="f-polgar-kolonits-1795" data-scope="blasko" data-place="Tiszapüspöki" data-year="1795">
+      <ul class="source-list" id="forrasok-items"><li id="f-polgar-kolonits-1795" data-scope="blasko" data-place="Tiszapüspöki" data-year="1795">
           <strong>Házassági anyakönyvi kép</strong>
           <a href="https://www.familysearch.org/ark:/61903/3:1:939J-VKTK">Polgár József és Kolonits Anna házassága, 1795</a>
           <p>Tiszapüspöki, római katolikus kötet, november 2., DGS 004659837, 149. kép. A vőlegény 20, a menyasszony 19 éves.</p>
         </li>
-        <li id="f-polgar-pal-1802" data-scope="blasko" data-place="Tiszapüspöki" data-year="1802">
+<li id="f-polgar-pal-1802" data-scope="blasko" data-place="Tiszapüspöki" data-year="1802">
           <strong>Keresztelési anyakönyvi kép</strong>
           <a href="https://www.familysearch.org/ark:/61903/3:1:939J-VK9G-7">Polgár Pál keresztelése, 1802</a>
           <p>Tiszapüspöki, római katolikus kötet, DGS 004659837, 64. kép. Paulus szülei Pólgár Josephus és Kolonits Anna.</p>
         </li>
-        <li id="f-polgar-telek-1822" data-scope="blasko" data-place="Tiszapüspöki" data-year="1822">
+<li id="f-polgar-telek-1822" data-scope="blasko" data-place="Tiszapüspöki" data-year="1822">
           <strong>Házassági anyakönyvi kép</strong>
           <a href="https://www.familysearch.org/ark:/61903/3:1:939J-VKR4">Polgár Pál és Telek Anna házassága, 1822</a>
           <p>Tiszapüspöki, római katolikus kötet, november 12., DGS 004659837, 162. kép. A bejegyzésben Paulus Polgár 20, Anna Telek 17 éves.</p>
         </li>
-        <li id="f-polgar-agnes-1829" data-scope="blasko" data-place="Törökszentmiklós" data-year="1829">
+<li id="f-polgar-agnes-1829" data-scope="blasko" data-place="Törökszentmiklós" data-year="1829">
           <strong>Keresztelési anyakönyvi kép</strong>
           <a href="https://www.familysearch.org/ark:/61903/3:1:9Q97-YSBW-37R">Polgár Ágnes keresztelése, 1829</a>
           <p>Törökszentmiklós, római katolikus kötet, január 27., DGS 004520905, 2. kötetrész, 69. kép. Ágnes szülei Bolgár Paulus és Telek Anna.</p>
         </li>
-        <li id="f-polgar-agnes-1898" data-scope="blasko" data-place="Törökszentmiklós" data-year="1898">
+<li id="f-polgar-agnes-1898" data-scope="blasko" data-place="Törökszentmiklós" data-year="1898">
           <strong>Halotti anyakönyvi kép</strong>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33SQ-GGY1-HQM">Özvegy Blaskó Istvánné Polgár Ágnes halotti bejegyzése, 1898</a>
           <p>Törökszentmiklós, 588. kép, jobb oldal. Az elhunyt 69 éves volt. Apja Polgár Pál kisbirtokos, anyja itt Telek Apollónia. A bejelentő Blaskó Pál.</p>
         </li>
-        <li id="f-blasko-istvan-1824" data-scope="blasko" data-place="Mezőtúr" data-year="1824">
+<li id="f-blasko-istvan-1824" data-scope="blasko" data-place="Mezőtúr" data-year="1824">
           <strong>Keresztelési anyakönyvi kép</strong>
           <a href="https://www.familysearch.org/ark:/61903/3:1:9398-XL9Q-QL">Blaskó István keresztelése, 1824</a>
           <p>Mezőtúr, római katolikus kötet, DGS 004551524, 56. kép. A keresztelési sor Blaskó Mártont és Kiss Apollóniát nevezi meg szülőként.</p>
         </li>
-        <li id="f-blasko-polgar-hazassag" data-scope="blasko" data-place="Törökszentmiklós" data-year="1855">
+<li id="f-blasko-polgar-hazassag" data-scope="blasko" data-place="Törökszentmiklós" data-year="1855">
           <strong>Házassági anyakönyvi kép</strong>
           <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS1K-XS1R-Z">Blaskó István és Polgár Ágnes házassága, 1855</a>
           <p>Törökszentmiklós, római katolikus kötet, október 30., 33. bejegyzés, DGS 008423206, 442. kép. A vőlegény szülei Martinus és Apollonia Kiss. A menyasszonynál a korábbi férj neve szerepel.</p>
         </li>
-        <li id="f-blasko-pal-kereszteles" data-scope="blasko" data-place="Törökszentmiklós" data-year="1859">
+<li id="f-blasko-pal-kereszteles" data-scope="blasko" data-place="Törökszentmiklós" data-year="1859">
           <strong>Keresztelési anyakönyvi kép</strong>
           <a href="https://www.familysearch.org/ark:/61903/3:1:9Q97-YSBW-32T">Blaskó Pál keresztelése, 1859</a>
           <p>Törökszentmiklós, római katolikus kötet, DGS 004520905, 3. kötetrész, 141. kép, 22. bejegyzés. Paulus szülei Blasko Stephanus és Polgár Ágnes. A névmutató az anya nevét Pelgar alakban közli.</p>
         </li>
-        <li id="f-blasko-vigh-hazassag" data-scope="blasko" data-place="Törökszentmiklós" data-year="1883">
+<li id="f-blasko-vigh-hazassag" data-scope="blasko" data-place="Törökszentmiklós" data-year="1883">
           <strong>Házassági anyakönyvi kép</strong>
           <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS1K-XS1K-9">Blaskó Pál és Vigh Vilma házassága, 1883</a>
-          <p>Törökszentmiklós, római katolikus kötet, május 29., 33. bejegyzés, DGS 008423206, 655. kép. A vőlegény szülei István és Polgár Ágnes, a menyasszonyé Vigh Pál és Griff Teréz.</p>
+          <p>Törökszentmiklós, római katolikus kötet, május 29., 33. bejegyzés, DGS 008423206, 655. kép. A 24 éves nőtlen vőlegény foglalkozása szűrszabó. A menyasszony a lap szerint 17 éves hajadon. Mindketten római katolikusok. A vőlegény szülei István és Polgár Ágnes, a menyasszonyé Vigh Pál és Griff Teréz.</p>
         </li>
-        <li id="f-vigh-vilma-kereszteles" data-scope="blasko" data-place="Mezőtúr" data-year="1867">
+<li id="f-vigh-vilma-kereszteles" data-scope="blasko" data-place="Mezőtúr" data-year="1867">
           <span class="tag">Keresztelési anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:9398-XL9S-NN">Vigh Vilhelmina mezőtúri keresztelése, 1867</a>
           <p>Mezőtúr, római katolikus kötet, 27. bejegyzés, 69. kép. Szülei neve latinul Paulus Vigh és Theresia Griff.</p>
         </li>
-        <li id="f-vigh-vilma-halal" data-scope="blasko" data-place="Kápolna" data-year="1955">
+<li id="f-vigh-vilma-halal" data-scope="blasko" data-place="Kápolna" data-year="1955">
           <span class="tag">Halotti anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33SQ-GPZS-95ZZ">Özvegy Blaskó Pálné Vigh Vilma halála, 1955</a>
           <p>Kápolna, november 20., 20. bejegyzés, a kép utolsó sora. Megadja mezőtúri születési adatait, szüleit és az 1883-as törökszentmiklósi házasságot.</p>
         </li>
-        <li id="f-blasko-czibulka-hazassag" data-scope="blasko" data-place="Dévaványa" data-year="1910">
+<li id="f-blasko-czibulka-hazassag" data-scope="blasko" data-place="Dévaványa" data-year="1910">
           <span class="tag">Házassági anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9GB7-CC">Blaskó Béla és Czibulka Irén házassága, 1910</a>
           <p>Dévaványa, 1910. július 6., 57. bejegyzés, 61. kép a kötet nézetében. A tanító szülei Blaskó Pál és Vigh Vilma, Czibulka Irén szülei Czibulka Gáspár és Sambach Mária.</p>
         </li>
-        <li id="f-blasko-bela-szuletes" data-scope="blasko" data-place="Dévaványa" data-year="1911">
+<li id="f-blasko-bela-szuletes" data-scope="blasko" data-place="Dévaványa" data-year="1911">
           <span class="tag">Születési anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9GBZ-9XY3">A későbbi görbeházi tanító, Blaskó Béla születése, 1911</a>
           <p>Dévaványa, 1911. június 7., 256. kép, legfelső sor. A szülők Blaskó Béla tanító és Czibulka Irén.</p>
         </li>
-        <li id="f-blasko-kantor" data-scope="blasko" data-place="Kápolna">
+<li id="f-blasko-kantor" data-scope="blasko" data-place="Kápolna">
           <span class="tag">Pedagógusi életrajz</span>
           <a href="https://publikacio.uni-eszterhazy.hu/6884/1/Tan%C3%ADt%C3%B3sors.pdf#page=140">Blaskó Béla kápolnai kántortanító és Czibulka Irén</a>
           <p>A Tanítósors életrajzi bejegyzése megadja a kántortanító születési helyét, állomáshelyeit és felesége nevét.</p>
         </li>
-        <li id="f-blasko-kituntetes" data-scope="blasko" data-place="Görbeháza" data-year="1962">
+<li id="f-blasko-kituntetes" data-scope="blasko" data-place="Görbeháza" data-year="1962">
           <span class="tag">Korabeli sajtó</span>
           <a href="https://epa.oszk.hu/05500/05561/01722/pdf/EPA05561_hajdu_bihari_naplo_1962_128.pdf#page=1">Blaskó Béla pedagógusnapi kitüntetése, 1962</a>
           <p>A Hajdú-bihari Napló a görbeházi Blaskó Bélát az Oktatásügy Kiváló Dolgozója kitüntetettjei között sorolja fel.</p>
         </li>
-        <li id="f-blasko-riport" data-scope="blasko" data-place="Görbeháza" data-year="1980">
+<li id="f-blasko-riport" data-scope="blasko" data-place="Görbeháza" data-year="1980">
           <span class="tag">Korabeli sajtó</span>
           <a href="https://www.epa.hu/05500/05561/07208/pdf/EPA05561_hajdu_bihari_naplo_1980_098.pdf#page=6">Görbeháza Blaskó Béla emlékeiben, 1980</a>
           <p>Bényei József riportjában a nyugalmazott pedagógus az első görbeházi útjáról mesél. 1931-ben népszámlálni érkezett a telepre.</p>
         </li>
-        <li id="f-arpas-hazassag" data-scope="varga" data-place="Árpás" data-year="1874">
+<li id="f-arpas-hazassag" data-scope="varga" data-place="Árpás" data-year="1874">
           <span class="tag">Házassági anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSPH-D973-T?cat=koha%3A102888&amp;view=explore&amp;lang=hu&amp;groupId=M963-ZWJ">Feller Móricz és Sámson Erzsébet házassága, 1874</a>
           <p>Árpás, 1874. január 18., 117. kép. A vőlegény szülei Feller János és Csizmazia Zsuzsanna, a menyasszonyé Sámson László és Gerebenits Erzsébet.</p>
         </li>
-        <li id="f-moricz-kereszteles" data-scope="varga" data-place="Árpás" data-year="1843">
+<li id="f-moricz-kereszteles" data-scope="varga" data-place="Árpás" data-year="1843">
           <span class="tag">Keresztelési anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:9396-CS35-G">Feller Móricz keresztelése, 1843</a>
           <p>Árpás, szeptember 10., 52. kép a kötet nézetében. A szülőnevek egyeznek az 1874-es házassági sor adataival.</p>
         </li>
-        <li id="f-samson-gerebenits-hazassag" data-scope="varga" data-place="Árpás" data-year="1841">
+<li id="f-samson-gerebenits-hazassag" data-scope="varga" data-place="Árpás" data-year="1841">
           <span class="tag">Házassági anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSPH-D97D-9?view=explore">Sámson László és Gerebenits Erzsébet házassága, Árpás, 1841</a>
           <p>Május 16., 25. oldal, DGS 008237847, 63. kép. A vőlegény szülei Sámson György és Élő Ilona, a menyasszony szülei Gerebenits Mihály és Szabó Judit. Mindkét házasuló árpási.</p>
         </li>
-        <li id="f-samson-laszlo-kereszteles" data-scope="varga" data-place="Árpás" data-year="1799">
+<li id="f-samson-laszlo-kereszteles" data-scope="varga" data-place="Árpás" data-year="1799">
           <span class="tag">Keresztelési anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:939J-XQJT-6?view=explore">Sámson László keresztelése, Árpás, 1799</a>
           <p>Május 20., DGS 004659129, 352. kép. Ladislaus szülei Georgius Samson és Helena Élő. Az apa zsellérként szerepel.</p>
         </li>
-        <li id="f-gerebenits-szabo-hazassag" data-scope="varga" data-place="Árpás" data-year="1816">
+<li id="f-gerebenits-szabo-hazassag" data-scope="varga" data-place="Árpás" data-year="1816">
           <span class="tag">Házassági anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSPH-D97Z-1?view=explore">Gerebenits Mihály és Szabó Judit házassága, Árpás, 1816</a>
           <p>Május 12., DGS 008237847, 24. kép. A vőlegény 48 éves özvegy zsellér. A menyasszony a bejegyzés szerint 35 éves és Bősze József özvegye.</p>
         </li>
-        <li id="f-samson-kereszteles" data-scope="varga" data-place="Árpás" data-year="1850">
+<li id="f-samson-kereszteles" data-scope="varga" data-place="Árpás" data-year="1850">
           <span class="tag">Keresztelési anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:9396-CS3J-4">Sámson Erzsébet nevű gyermek keresztelése, 1850</a>
           <p>Árpás, október 24., 65. kép a kötet nézetében. A szülőnevek egyeznek az 1874-es házassági bejegyzésével. Az ott közölt életkor eltér, ezért Erzsébet születési éve a fán 1850?.</p>
         </li>
-        <li id="f-feller-kereszteles" data-scope="varga" data-place="Árpás" data-year="1875">
+<li id="f-feller-kereszteles" data-scope="varga" data-place="Árpás" data-year="1875">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:9396-C3ZR">Feller Mári születése és keresztelése, 1875</a>
           <p>Árpás, 1875. január 24., 5. bejegyzés, 86. kép. Szülei Feller Móricz és Sámson Erzse. József 1898-as születési lapján az anya Feller Mária, árpási születésű, 23 éves.</p>
         </li>
-        <li id="f-jozsef" data-scope="varga" data-place="Rábacsanak" data-year="1898">
+<li id="f-jozsef" data-scope="varga" data-place="Rábacsanak" data-year="1898">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9TVN-6VC">Varga József születése, 1898</a>
           <p>Szilsárkányi kötet, 49. bejegyzés, 170. kép jobb oldala. Szülei Varga Imre és Feller Mária, lakhelyük Rábacsanak.</p>
         </li>
-        <li id="f-varga" data-scope="varga" data-place="Rábacsanak" data-year="1911">
+<li id="f-varga" data-scope="varga" data-place="Rábacsanak" data-year="1911">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9TVN-X69">Varga Béla születése, 1911</a>
           <p>Szilsárkányi kötet, 83. kép. Varga Imre és Feller Mária neve és rábacsanaki lakhelye.</p>
         </li>
-        <li id="f-tengelics" data-scope="varga" data-place="Rábacsanak" data-year="1910">
+<li id="f-tengelics" data-scope="varga" data-place="Rábacsanak" data-year="1910">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33SQ-GTVN-DCR">Tengelics Mária születése, 1910</a>
           <p>Szilsárkányi kötet, 63. kép. Tengelics János és Nagy Ilona neve és rábacsanaki lakhelye.</p>
         </li>
-        <li id="f-tengelics-nagy-hazassag" data-scope="varga" data-place="Rábacsanak" data-year="1891">
+<li id="f-tengelics-nagy-hazassag" data-scope="varga" data-place="Rábacsanak" data-year="1891">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:939J-1BL8-K?view=explore">Tengelics János és Nagy Ilona házassága, Rábacsanak, 1891</a>
           <p>Február 3., 1. bejegyzés, 35. oldal, DGS 004666274, 490. kép. A vőlegény szülei Tengelits István gazda és Balogh Teréz, a menyasszonyé Nagy Imre gazda és Posgai Erzsébet.</p>
         </li>
-        <li id="f-tengelics-janos-kereszteles" data-scope="varga" data-place="Rábacsanak" data-year="1864">
+<li id="f-tengelics-janos-kereszteles" data-scope="varga" data-place="Rábacsanak" data-year="1864">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:939J-1B5Y-S?view=explore">Tengelics János keresztelése, Rábacsanak, 1864</a>
           <p>Január 24., 7. bejegyzés, a 2. kötetrész 77. képe. A szülőpár azonos az 1891-es házassági lapon szereplővel.</p>
         </li>
-        <li id="f-nagy-ilona-kereszteles" data-scope="varga" data-place="Rábacsanak" data-year="1873">
+<li id="f-nagy-ilona-kereszteles" data-scope="varga" data-place="Rábacsanak" data-year="1873">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:939J-1B5C-7?view=explore">Nagy Ilka keresztelése, Rábacsanak, 1873</a>
           <p>November 12., 43. bejegyzés, a 3. kötet 16. képe. Szülei Nagy Imre földműves gazda és Posgai Erzsébet. Ugyanez a szülőpár szerepel Ilona házassági lapján.</p>
         </li>
-        <li id="f-hazassag" data-scope="varga" data-place="Budapest" data-year="1937">
+<li id="f-hazassag" data-scope="varga" data-place="Budapest" data-year="1937">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:S3HT-DWK3-LNQ">Varga Béla és Tengelics Mária házassága, 1937</a>
           <p>Budapest, 201. bejegyzés, 70. kép. Rábacsanak szerepel mindkét születési helynél.</p>
         </li>
-        <li id="f-halal" data-scope="varga" data-place="Budapest" data-year="1966">
+<li id="f-halal" data-scope="varga" data-place="Budapest" data-year="1966">
           <span class="tag">Index</span>
           <a href="https://www.familysearch.org/ark:/61903/1:1:6MPV-VXN2">Varga Béla halála, 1966</a>
           <p>A házastárs és a szülők neve egyezik a többi bejegyzésben olvasható nevekkel.</p>
         </li>
-        <li id="f-mezes-sandor-halal" data-scope="mezes" data-place="Budapest" data-year="1942">
+<li id="f-mezes-sandor-halal" data-scope="mezes" data-place="Budapest" data-year="1942">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:S3HT-DR99-33R?view=explore">Mézes Sándor halotti bejegyzése, Budapest, 1942</a>
           <p>3755. bejegyzés, november 5-i halálozás. A 76 éves férfi felesége Kemenczky Julianna, szülei Mézes József és Tuba Mária. Lakhelye Kispest.</p>
         </li>
-        <li id="f-kemenczky-julianna-halal" data-scope="mezes" data-place="Kispest" data-year="1945">
+<li id="f-kemenczky-julianna-halal" data-scope="mezes" data-place="Kispest" data-year="1945">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9PB8-P1W?view=explore">Kemenczky Julianna halotti bejegyzése, Kispest, 1945</a>
           <p>954. bejegyzés, július 12-i halálozás. A 75 éves Juliannát Mézes Sándor özvegyeként, ugyanazon a címen jegyezték be. Szülei Kemenczky János és Pathy Nagy Klára.</p>
         </li>
-        <li id="f-mezes-sandor-gyasz" data-scope="mezes" data-place="Kispest" data-year="1942">
+<li id="f-mezes-sandor-gyasz" data-scope="mezes" data-place="Kispest" data-year="1942">
           <span class="tag">Gyászjelentés</span>
           <a href="https://dspace.oszk.hu/handle/20.500.12346/423918">Mézes Sándor gyászjelentése, 1942</a>
           <p>Az Országos Széchényi Könyvtár példánya. Kemenczky Júlia a feleség, Ferenc a hat gyermek egyike. A kispesti cím és a halál napja egyezik az anyakönyvi bejegyzéssel.</p>
         </li>
-        <li id="f-mezes-dechy-sajto" data-scope="mezes" data-place="Komárom" data-year="1927">
+<li id="f-mezes-dechy-sajto" data-scope="mezes" data-place="Komárom" data-year="1927">
           <span class="tag">Korabeli sajtó</span>
           <a href="https://library.hungaricana.hu/hu/view/KomaromiLapok_1927_07-12/?pg=531">Mézes Ferenc vasúti tisztviselő, Komáromi Lapok, 1927</a>
           <p>Az 1927. december 29-i hír Dechy Ferenc vejeként említi a vasúti tisztviselőt. Egy <a href="https://library.hungaricana.hu/hu/view/KomaromiLapok_1928_07-12/?pg=476">1928. december 13-i ingatlanhír</a> Dechy Júliát nevezi meg Mézes Ferenc feleségeként.</p>
         </li>
-        <li id="f-mezes-sandor-kereszteles" data-scope="mezes" data-place="Révkomárom" data-year="1866">
+<li id="f-mezes-sandor-kereszteles" data-scope="mezes" data-place="Révkomárom" data-year="1866">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-LBT7-XMM?view=explore">Mézes Sándor születése, Komárom, 1866</a>
           <p>Március 10-i születés, március 14-i református keresztelés, 46. bejegyzés, DGS 005223270, a kötet 32. képe. Szülei Mézes József földműves és Tuba Mária.</p>
         </li>
-        <li id="f-kemenczky-julianna-kereszteles" data-scope="mezes" data-place="Révkomárom" data-year="1869">
+<li id="f-kemenczky-julianna-kereszteles" data-scope="mezes" data-place="Révkomárom" data-year="1869">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-8BT7-FZD?view=explore">Kemenczky Julianna születése, Komárom, 1869</a>
           <p>December 12-i születés, december 15-i református keresztelés, 120. bejegyzés, a kötet 90. képe. Szülei Kemenczky János földműves és Nagy Klára.</p>
         </li>
-        <li id="f-mezes-istvan-1971" data-scope="mezes" data-place="Budapest" data-year="1971">
+<li id="f-mezes-istvan-1971" data-scope="mezes" data-place="Budapest" data-year="1971">
           <span class="tag">Anyakönyvi kép</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:S3HY-6PQC-YV9?view=explore">Mézes István halotti bejegyzése, Budapest, 1971</a>
           <p>1145. bejegyzés. István 1903. október 17-én született Komáromban. Szülei Mézes Sándor és Kemenczky Júlia.</p>
         </li>
-        <li id="f-bense-szecsi-hazassag" data-scope="mezes" data-place="Pusztamonostor" data-year="1901">
+<li id="f-bense-szecsi-hazassag" data-scope="mezes" data-place="Pusztamonostor" data-year="1901">
           <a href="https://www.familysearch.org/ark:/61903/3:1:33SQ-GGB3-SNN?view=explore">Bense Mihály és Szécsi Erzsébet házassága, Pusztamonostor, 1901</a>
           <p>November 30., 17. bejegyzés, DGS 004811963, a kötet 89. képe. A vőlegény 1880. október 4-én született Pusztamonostoron, szülei Bense Mihály és Rankó Teréz. A menyasszony Szentlőrinckátán született 1884. szeptember 27-én, szülei Szécsi Pál és Fekete Rozál.</p>
         </li>
-        <li id="f-bense-mihaly-1908" data-scope="mezes" data-place="Pusztamonostor" data-year="1908">
+<li id="f-bense-mihaly-1908" data-scope="mezes" data-place="Pusztamonostor" data-year="1908">
           <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9GBW-CSC?view=explore">Idősebb Bense Mihály házassága, Pusztamonostor, 1908</a>
           <p>Szeptember 30., 5. bejegyzés. A vőlegény 1856. november 3-án született. Szülei Bense Mihály és Balogh Veronika. Felesége Punyi Teréz lett. <a href="https://www.familysearch.org/ark:/61903/3:1:939V-Y3CW?view=explore">Az 1856-os zsámboki keresztelési lap</a></p>
         </li>
-        <li id="f-ranko-terez-1907" data-scope="mezes" data-place="Pusztamonostor" data-year="1907">
+<li id="f-ranko-terez-1907" data-scope="mezes" data-place="Pusztamonostor" data-year="1907">
           <a href="https://www.familysearch.org/ark:/61903/3:1:33S7-9GYB-28Y?view=explore">Rankó Terézia halotti bejegyzése, Pusztamonostor, 1907</a>
           <p>Február 13., 5. bejegyzés. Bense Mihály felesége 51 évesen halt meg. Szülei Rankó László és Kocsis Terézia. A FamilySearch névmutatójában a Rankó név Bankóként szerepel.</p>
         </li>
-        <li id="f-bense-mihaly-1832" data-scope="mezes" data-place="Zsámbok" data-year="1832">
+<li id="f-bense-mihaly-1832" data-scope="mezes" data-place="Zsámbok" data-year="1832">
           <a href="https://www.familysearch.org/ark:/61903/3:1:939V-Y367?view=explore">Bense Mihály keresztelése, Zsámbok, 1832</a>
           <p>Szeptember 22. A szülők latin névalakja Georgius Bense és Elisabetha Holló. Az 1850-es zsámboki házassági sorban Bense György és Holló Erzsébet áll. <a href="https://www.familysearch.org/ark:/61903/3:1:939V-Y3QS?view=explore">Az 1850-es házassági lap</a></p>
         </li>
-        <li id="f-ranko-kocsis-1849" data-scope="mezes" data-place="Jászfelsőszentgyörgy" data-year="1849">
+<li id="f-ranko-kocsis-1849" data-scope="mezes" data-place="Jászfelsőszentgyörgy" data-year="1849">
           <a href="https://www.familysearch.org/ark:/61903/3:1:939J-11TX-5?view=explore">Rankó László és Kocsis Teréz házassága, Jászfelsőszentgyörgy, 1849</a>
           <p>A májusi bejegyzésben a 24 éves, özvegy vőlegény szülei Rankó József és Harmath Ágnes. A 19 éves menyasszony apja Kocsis József, anyja Rozália. Rozália vezetéknevének olvasata még bizonytalan. <a href="https://www.familysearch.org/ark:/61903/3:1:939J-11TJ-3?view=explore">Lányuk, Terézia 1856-os keresztelési lapja</a></p>
         </li>
-        <li id="f-bense-jozsef-1887" data-scope="mezes" data-place="Pusztamonostor" data-year="1887">
+<li id="f-bense-jozsef-1887" data-scope="mezes" data-place="Pusztamonostor" data-year="1887">
           <a href="https://www.familysearch.org/ark:/61903/3:1:939J-11Y2-1?view=explore">Bense József keresztelése, Pusztamonostor, 1887</a>
           <p>A 17. bejegyzés szerint április 17-én született és április 18-án keresztelték. Szülei Bense Mihály és Rankó Teréz. József az 1880-ban született Mihály öccse.</p>
         </li>
-        <li id="f-bense-rozalia-szuletes" data-scope="mezes" data-place="Pusztamonostor" data-year="1902">
+<li id="f-bense-rozalia-szuletes" data-scope="mezes" data-place="Pusztamonostor" data-year="1902">
           <a href="https://www.familysearch.org/ark:/61903/3:1:33SQ-GGB3-3V5?view=explore">Bense Rozália születése, Pusztamonostor, 1902</a>
           <p>Július 20., 46. bejegyzés, a kötet 33. képe. Szülei Bense Mihály mezőgazdasági cseléd és Szécsi Erzsébet. Ugyanez a névpár szerepel Bense Mária 1910-es tóalmási születési lapján.</p>
         </li>
-        <li id="f-bense-rozalia-hazassag" data-scope="mezes" data-place="Tóalmás" data-year="1919">
+<li id="f-bense-rozalia-hazassag" data-scope="mezes" data-place="Tóalmás" data-year="1919">
           <a href="https://aol.mnl.gov.hu/hwrview/allami-anyakonyvek-docs/192C26A79FA24EC4AD4406636B25571E/">Bense Rozália házassága, Tóalmás, 1919</a>
           <p>November 28., 65. bejegyzés, 175. oldal. Rozália Tóth Pálhoz ment feleségül. A lap 1902. július 20-i születési dátumot közöl, és mindkét szülőjét néhaiként jelöli.</p>
         </li>
-        <li id="f-bense-maria" data-scope="mezes" data-place="Tóalmás" data-year="1910">
+<li id="f-bense-maria" data-scope="mezes" data-place="Tóalmás" data-year="1910">
           <a href="https://adatbazisokonline.mnl.gov.hu/static/documents/allami-anyakonyvek-docs/image/pest/HU_MNL_PVL_XXXIII_0001_a_0174_a_0003/85E5D95B1FBA4A76D16248D56D6408F5.jpg">Bense Mária születése, Tóalmás, 1910</a>
           <p>Magyar Nemzeti Levéltár, HU-MNL-PML-XXXIII.1.a.-174.-a-3., 386. kép, 100. bejegyzés. Szülei Bense Mihály és Szécsi Erzsébet.</p>
         </li>
-        <li id="f-bense-terezia" data-scope="mezes" data-place="Tóalmás" data-year="1908">
+<li id="f-bense-terezia" data-scope="mezes" data-place="Tóalmás" data-year="1908">
           <a href="https://aol.mnl.gov.hu/hwrview/allami-anyakonyvek-docs/BA9C535599EF43D4C7517D812CF023E1/">Bense Terézia születése, Tóalmás, 1908</a>
           <p>A 323. kép 62. bejegyzésében ugyanaz a szülőpár szerepel.</p>
         </li>
-        <li id="f-bense-terezia-halal" data-scope="mezes" data-place="Tóalmás" data-year="1917">
+<li id="f-bense-terezia-halal" data-scope="mezes" data-place="Tóalmás" data-year="1917">
           <a href="https://aol.mnl.gov.hu/hwrview/allami-anyakonyvek-docs/93ED279CA13345E90A23329753D7E8CE/">Bense Terézia halotti bejegyzése, Tóalmás, 1917</a>
           <p>146. kép, 7. bejegyzés. A család Boldogkátapusztán lakott. Az édesapa néhaiként szerepel, Szécsi Erzsébet özvegyként jelentette be a halálesetet januárban.</p>
         </li>
-        <li id="f-szecsi-pal-halal" data-scope="mezes" data-place="Tóalmás" data-year="1926">
+<li id="f-szecsi-pal-halal" data-scope="mezes" data-place="Tóalmás" data-year="1926">
           <a href="https://aol.mnl.gov.hu/hwrview/allami-anyakonyvek-docs/09619C61392E4DDD7646B0EDC51A00E2/">Szécsi Pál halála, Tóalmás, 1926</a>
           <p>275. kép, 23. bejegyzés. Április 12-én halt meg, 78 évesen. Mezőgazdasági cselédként szerepel, felesége Fekete Rozália.</p>
         </li>
-        <li id="f-fekete-rozalia-halal" data-scope="mezes" data-place="Tóalmás" data-year="1936">
+<li id="f-fekete-rozalia-halal" data-scope="mezes" data-place="Tóalmás" data-year="1936">
           <a href="https://aol.mnl.gov.hu/hwrview/allami-anyakonyvek-docs/13ADE3D8F19C466965837142B2F3896E/">Fekete Rozália halála, Tóalmás, 1936</a>
           <p>129. kép, 47. bejegyzés. December 17-én, 81 évesen halt meg. Szécsi Pál özvegye, apja Fekete András. Anyja nevét ismeretlenként jegyezték be.</p>
         </li>
-        <li id="f-szecsi-istvan-kereszteles" data-scope="mezes" data-place="Jásztelek" data-year="1881">
+<li id="f-szecsi-istvan-kereszteles" data-scope="mezes" data-place="Jásztelek" data-year="1881">
           <a href="https://www.familysearch.org/ark:/61903/3:1:9398-NWW7-V?view=explore">Szécsi István keresztelése, Jásztelek, 1881</a>
           <p>Római katolikus anyakönyv, DGS 004552468, 129. kép. A bejegyzés Szécsi Pált és Fekete Rozált nevezi meg szülőként. <a href="https://www.familysearch.org/ark:/61903/1:1:X6JY-P8Z">FamilySearch-index</a></p>
         </li>
-        <li id="f-szecsi-istvan-hazassag" data-scope="mezes" data-place="Tóalmás" data-year="1904">
+<li id="f-szecsi-istvan-hazassag" data-scope="mezes" data-place="Tóalmás" data-year="1904">
           <a href="https://aol.mnl.gov.hu/hwrview/allami-anyakonyvek-docs/CCDE4B1AC2BD44A18D7FD8157467EF30/">Szécsi István házassági bejegyzése, Tóalmás, 1904</a>
           <p>209-r. oldal, 22. bejegyzés, október 24. A vőlegény 1881. augusztus 10-én született Jászteleken és béresként dolgozott. Szülei Szécsi Pál gulyás és Fekete Rozália. A család Boldogkátapusztán lakott.</p>
         </li>
-        <li id="f-szecsi-mihaly-hazassag" data-scope="mezes" data-place="Tóalmás" data-year="1923">
+<li id="f-szecsi-mihaly-hazassag" data-scope="mezes" data-place="Tóalmás" data-year="1923">
           <a href="https://aol.mnl.gov.hu/hwrview/allami-anyakonyvek-docs/16C500B8F19645EADAD491B17690C71F/">Szécsi Mihály házassága, Tóalmás, 1923</a>
           <p>222. kép, 7. bejegyzés. Szécsi Mihály kocsis, Szécsi Pál és Fekete Rozália fia. Október 19-én kötött házasságot.</p>
         </li>
-        <li id="f-szecsi-erzsebet" data-scope="mezes" data-place="Tóalmás" data-year="1917">
+<li id="f-szecsi-erzsebet" data-scope="mezes" data-place="Tóalmás" data-year="1917">
           <a href="https://aol.mnl.gov.hu/hwrview/allami-anyakonyvek-docs/89BE586F38FC4E262D8286CE4F4D7D3B/">Szécsi Erzsébet halotti bejegyzése, Tóalmás, 1917</a>
           <p>A 148. kép 24. bejegyzése szerint 1917. március 5-én, 32 évesen halt meg. Bense Mihály özvegye volt. A szülőknél Szécsi Pál és Fekete Rozál szerepel. <a href="https://aol.mnl.gov.hu/static/documents/allami-anyakonyvek-docs/image/pest/HU_MNL_PVL_XXXIII_0001_a_0174_c_0003/89BE586F38FC4E262D8286CE4F4D7D3B.jpg">Az eredeti lap képe</a></p>
         </li>
-        <li id="f-mezes" data-scope="mezes" data-place="Budapest (Józsefváros)" data-year="1941">
+<li id="f-mezes" data-scope="mezes" data-place="Budapest (Józsefváros)" data-year="1941">
           <span class="tag">Anyakönyvi kép · a családi kapcsolat ellenőrzésre vár</span>
           <a href="https://www.familysearch.org/ark:/61903/3:1:S3HY-DR6Q-Q42?view=explore">A Mézes–Bense névpár és a Kis Fuvaros utcai cím, 1941</a>
           <p>Budapest VIII., 129. kép, legfelső sor. A két hónapos Mézes Ferenc szüleiként Mézes Ferencet és Bense Máriát jegyezték be. A cím helyes olvasata Kis Fuvaros utca 10. A bejelentő aláírása Mézes Ferencné. Mézes Klárával a kapcsolat még vizsgálandó.</p>
           <p><a href="https://www.familysearch.org/ark:/61903/1:1:6CTH-LY1B">Kereshető névmutató</a></p>
         </li>
-        <li id="f-komaromi-lapok" data-scope="mezes" data-place="Komárom" data-year="1944">
+<li id="f-komaromi-lapok" data-scope="mezes" data-place="Komárom" data-year="1944">
           <span class="tag">Újságoldal · azonosítási jelölt</span>
           <a href="https://www.jmvk-komarom.hu/wp-content/uploads/2020/12/kl1944_34.pdf#page=4">Komáromi Lapok, 1944. augusztus 19. · 4. oldal</a>
           <p>A komáromi újság egyik közgyűlési névsorában szerepel Mézes Ferenc. A név és a település illik a családi nyomhoz. A lap alapján a rokoni kapcsolat még nyitott.</p>
@@ -732,11 +775,75 @@
           <figcaption>Komáromi Lapok, 1944. augusztus 19., 4. oldal, névsorkivágat. A képre kattintva nagyítható. A névazonosság ellenőrzése még nyitott.</figcaption>
         </figure>
         </li>
-        <li id="f-erdi-olvasokor" data-scope="mezes" data-place="Érd">
+<li id="f-erdi-olvasokor" data-scope="mezes" data-place="Érd">
           <span class="tag">Helytörténeti visszaemlékezés · névazonosság</span>
           <a href="https://www.csukalib.hu/download/ht/ht_1.pdf#page=11">Az érdi Újtelepi Olvasókör könyvtárosa · 11. PDF-oldal</a>
           <p>Érden egy Mézes Ferenc vezette az olvasókör könyvtárát. Az ugyanott említett MÁV-asztalos Csonkás János volt. A visszaemlékezés nem kapcsolja az érdi Mézes Ferencet a komáromi családhoz.</p>
         </li>
+<li id="f-czibulka-gaspar-1916" data-scope="blasko" data-place="Dévaványa" data-year="1916"><span class="tag">Nyomtatott forrás</span><a href="https://www.epa.hu/01600/01668/00353/pdf/EPA01668_nagykoros_es_videke_1916_018.pdf#page=4">Czibulka Gáspár nekrológja, 1916</a><p>Nagykőrös és Vidéke, 1916. február 13., 18. szám, 4. oldal. A nekrológ közli a halálozás napját, a hivatali pálya hosszát, a kitüntetést és Czibulka Gyula nevét.</p></li>
+<li id="f-czibulka-kner-emlekirat" data-scope="blasko" data-place="Dévaványa"><span class="tag">Nyomtatott forrás</span><a href="https://mek.oszk.hu/11600/11635/pdf/11635.pdf#page=26">Kner Izidor visszaemlékezése a dévaványai főjegyző megrendeléséről</a><p>26. oldal. A visszaemlékezés név szerint említi Czibulka Gáspár dévaványai főjegyzőt az induló nyomda első nagy megrendelőjeként.</p></li>
+<li id="f-telek-anna-1804" data-scope="blasko" data-place="Tiszapüspöki" data-year="1804"><span class="tag">Anyakönyvi kép</span><a href="https://www.familysearch.org/ark:/61903/3:1:939J-VK98-7?view=explore">Telek Anna keresztelése, 1804</a><p>Tiszapüspöki, DGS 004659837, 67. kép, 99. oldal, május 18. Anna szülei Georgius Telek és Elisabetha Czakó.</p></li>
+<li id="f-telek-czako-1799" data-scope="blasko" data-place="Tiszapüspöki" data-year="1799"><span class="tag">Anyakönyvi kép</span><a href="https://www.familysearch.org/ark:/61903/3:1:939J-VK9M-7?view=explore">Telek György és Czakó Erzsébet házassága, 1799</a><p>Tiszapüspöki, DGS 004659837, 151. kép, november 17. A vőlegény 21, a menyasszony 19 éves. Mindkét név korabeli alakja olvasható: Georg Telek és Elisab. Czakó.</p></li>
+<li id="f-telek-gyorgy-1777" data-scope="blasko" data-place="Tiszapüspöki" data-year="1777"><span class="tag">Anyakönyvi kép</span><a href="https://www.familysearch.org/ark:/61903/3:1:939J-VK9Q-4?view=explore">Telek György keresztelése, 1777</a><p>Tiszapüspöki, DGS 004659837, 20. kép, jobb oldal, április 11. Georgius szülei Paulus Telek és Elisabetha Kozák.</p></li>
+<li id="f-czako-erzsebet-1779" data-scope="blasko" data-place="Tiszapüspöki" data-year="1779"><span class="tag">Anyakönyvi kép</span><a href="https://www.familysearch.org/ark:/61903/3:1:939J-VKL1?view=explore">Czakó Erzsébet keresztelése, 1779</a><p>Tiszapüspöki, DGS 004659837, 24. kép, 15. oldal, június 6. Elisabetha szülei Sebastianus Czakó és Catharina Ladányi.</p></li>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
       </ul>
     </section>
 
@@ -759,120 +866,909 @@
         <h2 id="gaps-title">Nyitott kérdések</h2>
         <p>Minden nyomhoz megadjuk, milyen irat segíthet eldönteni a kérdést.</p>
       </div>
-      <div class="cards">
-        <article class="panel" data-scope="varga">
+      <div class="cards"><article class="panel" data-scope="varga">
           <span class="tag">Varga–Tengelics</span>
           <h3>A rábacsanaki apai ág</h3>
           <p>Varga Imre és Feller Mária házassági irata Varga Imre szüleihez vezethet. A Tengelics család következő nemzedékét az <a href="#rabacsanaki-eskuvo">1891-es rábacsanaki házassági lap</a> igazolja.</p>
         </article>
-        <article class="panel" data-scope="mezes">
+<article class="panel" data-scope="mezes">
           <span class="tag">Mézes–Bense</span>
           <h3>Melyik évben született Mézes Ferenc?</h3>
           <p>A családban 1905 és 1915 is elhangzott. Mézes Sándor 1942-es gyászjelentése Kemenczky Júliát a feleségeként és Ferencet a fiaként sorolja fel. A családi azonosítást Ferenc saját születési vagy házassági bejegyzése teheti bizonyossá.</p>
           <p><a href="#mezes-sandor-gyaszjelentes">A gyászjelentés története</a></p>
         </article>
-        <article class="panel" data-scope="blasko">
+<article class="panel" data-scope="blasko">
           <span class="tag">Blaskó–Pap</span>
           <h3>Pap Katalin egri családja</h3>
           <p>Pap Katalin egri születési adata konkrét kiindulópont. A róla készült arckép szerint édesapja egri asztalosmester volt. A nevét egri anyakönyvi vagy iparos iratból lehet ellenőrizni.</p>
         </article>
-        <article class="panel" data-scope="murai">
+<article class="panel" data-scope="murai">
           <span class="tag">Murai–Fekete</span>
           <h3>Murai Gábor és Fekete Éva felmenői</h3>
           <p>A szülőnevekhez a házassági bejegyzés a következő keresendő irat. Hatvan a családi közlésben szereplő támpont.</p>
         </article>
+        
+        
+        
+        
       </div>
     </section>
 
     <footer>Megjelenítési minta <a href="https://family.arminhamp.com/">Family research · Armin Hamp</a></footer>
   </main>
   <script src="atlas-geometry.js?v=20261217"></script>
-  <script src="atlas-data.js?v=polgar-telek-felmenok"></script>
+  <script src="atlas-data.js?v=telek-czako-felmenok"></script>
   <script src="atlas.js?v=20261217"></script>
   <script>
     'use strict';
 
     const branches = [
-      { id: 'varga', label: 'Varga–Tengelics' },
-      { id: 'mezes', label: 'Mézes–Bense' },
-      { id: 'blasko', label: 'Blaskó–Pap' },
-      { id: 'murai', label: 'Murai–Fekete' }
-    ];
+  {
+    "id": "varga",
+    "label": "Varga–Tengelics"
+  },
+  {
+    "id": "mezes",
+    "label": "Mézes–Bense"
+  },
+  {
+    "id": "blasko",
+    "label": "Blaskó–Pap"
+  },
+  {
+    "id": "murai",
+    "label": "Murai–Fekete"
+  }
+];
     const people = {
-      2: { name: 'Varga Balázs', children: '2' },
-      3: { name: 'Blaskó Ágnes', children: '2' },
-      4: { name: 'Varga László', note: 'Szülei azonosítása a családi közlésen alapul.' },
-      5: { name: 'Mézes Klára' },
-      6: { name: 'Blaskó Béla (fiatalabb)' },
-      7: { name: 'Murai Andrea' },
-      8: { name: 'Varga Béla', born: '1911', died: '1966', birthplace: 'Rábacsanak', basis: 'Anyakönyvi kép és index', note: 'Az 1937-es házasság és a halotti index is támogatja az azonosítást.', sources: ['f-varga', 'f-hazassag', 'f-halal'] },
-      9: { name: 'Tengelics Mária', born: '1910', birthplace: 'Rábacsanak', basis: 'Anyakönyvi kép', note: 'Az apja a születési és a házassági bejegyzésben is Tengelics János.', sources: ['f-tengelics', 'f-hazassag'] },
-      10: { name: 'Mézes Ferenc', born: '1905? vagy 1915?', died: '1989', birthplace: 'Komárom?', note: 'A születési hely és az asztalos foglalkozás családi közlés. Mézes Sándor gyászjelentésében szerepel egy Ferenc nevű fiú. Az anya neve alapján az egyezés erős, Ferenc saját iratával ellenőrizendő.', sources: ['f-mezes', 'f-mezes-sandor-gyasz'] },
-      11: { name: 'Bense Mária', born: '1910', died: '1995', birthplace: 'Tóalmás (Boldogkátapuszta)', basis: 'Születési anyakönyvi kép', note: 'Október 8-án született. Szülei Bense Mihály és Szécsi Erzsébet. A budapesti halotti iratban szereplő azonos nevű anya kutatási jelölt.', sources: ['f-bense-maria', 'f-mezes'] },
-      12: { name: 'Blaskó Béla (idősebb)', born: '1911', died: '2009', birthplace: 'Dévaványa', basis: 'Anyakönyvi kép és korabeli sajtó', note: 'Egerben képezte magát. Polgáron tanított, 1942-ben Görbeházára költözött. Matematika–fizika szakos tanár és iskolaigazgató-helyettes volt.', sources: ['f-blasko-bela-szuletes', 'f-blasko-kituntetes', 'f-blasko-riport'] },
-      13: { name: 'Pap Katalin', born: '1920', died: '2000', birthplace: 'Eger', basis: 'Pedagógusi visszaemlékezés', note: 'Az Angolkisasszonyok egri tanítóképzőjében végzett. 1941-től Görbeházán tanított.' },
-      14: { name: 'Murai Gábor' },
-      15: { name: 'Fekete Éva', note: 'Édesanyja Müller Irén a családi közlés szerint. Fekete János lehetséges apa.' },
-      16: { name: 'Varga Imre', born: '1865–1866?', birthplace: 'Rábacsanak', children: 'Legalább 2', basis: 'Anyakönyvi kép', note: 'A születési év az iratokban közölt életkorból becsült. József születésekor (1898) földműves, Béla születésekor (1911) napszámos.', sources: ['f-jozsef', 'f-varga'] },
-      17: { name: 'Feller Mária', born: '1875', birthplace: 'Árpás', children: 'Legalább 2', basis: 'Anyakönyvi kép', note: 'Rábacsanakon élt. 1898-ban háztartásbeli. A családi közlésben Fellner alakban is szerepel.', sources: ['f-feller-kereszteles', 'f-jozsef', 'f-varga', 'f-halal'] },
-      18: { name: 'Tengelics János', born: '1864', birthplace: 'Rábacsanak', basis: 'Anyakönyvi képek', note: 'Január 24-én keresztelték. Szülei Tengelics István és Balogh Teréz. 1891. február 3-án Nagy Ilonát vette feleségül.', sources: ['f-tengelics-janos-kereszteles', 'f-tengelics-nagy-hazassag', 'f-tengelics', 'f-hazassag'] },
-      19: { name: 'Nagy Ilona', born: '1873', birthplace: 'Rábacsanak', basis: 'Anyakönyvi képek', note: 'November 12-én született és Ilka néven keresztelték. Szülei Nagy Imre és Posgai Erzsébet.', sources: ['f-nagy-ilona-kereszteles', 'f-tengelics-nagy-hazassag', 'f-tengelics', 'f-hazassag'] },
-      20: { name: 'Mézes Sándor', candidate: true, born: '1866', died: '1942', birthplace: 'Révkomárom', children: 'Legalább 6', basis: 'Gyászjelentés és anyakönyvi képek', note: 'A gyászjelentése Kemenczky Júlia férjeként és egy Mézes Ferenc nevű fiú apjaként azonosítja. Ferenc családi azonossága további ellenőrzésre vár.', sources: ['f-mezes-sandor-gyasz', 'f-mezes-sandor-kereszteles', 'f-mezes-sandor-halal'] },
-      21: { name: 'Kemenczky Júlia', note: 'A családi emlékezet szerint Mézes Ferenc anyja. A komáromi, 1869-ben született Kemenczky Julianna az erős azonosítási jelölt.', sources: ['f-mezes-sandor-gyasz', 'f-kemenczky-julianna-kereszteles', 'f-kemenczky-julianna-halal'] },
-      22: { name: 'Bense Mihály', born: '1880', birthplace: 'Pusztamonostor', children: 'Legalább 3', basis: 'Anyakönyvi képek', note: 'Október 4-én született. Szülei Bense Mihály és Rankó Teréz. Évi díjas mezőgazdasági cselédként szerepel az 1901-es esküvői lapon. Feleségét 1917 januárjában már özvegyként jegyezték be.', sources: ['f-bense-szecsi-hazassag', 'f-bense-rozalia-szuletes', 'f-bense-maria', 'f-bense-terezia', 'f-bense-terezia-halal'] },
-      23: { name: 'Szécsi Erzsébet', born: '1884', died: '1917', birthplace: 'Szentlőrinckáta', children: 'Legalább 3', basis: 'Anyakönyvi képek', note: 'A házassági lap szerint szeptember 27-én született. Tóalmáson 1917. március 5-én, 32 évesen halt meg. Szülei Szécsi Pál és Fekete Rozál.', sources: ['f-bense-szecsi-hazassag', 'f-bense-rozalia-szuletes', 'f-bense-maria', 'f-bense-terezia', 'f-szecsi-erzsebet'] },
-      24: { name: 'Blaskó Béla (kántortanító)', born: '1887', birthplace: 'Törökszentmiklós', basis: 'Anyakönyvi kép és pedagógusi életrajz', note: 'Dévaványán tanított, és itt kötött házasságot Czibulka Irénnel. Kápolnán kántortanító, dalárdavezető és 1928-tól iskolaigazgató volt.', sources: ['f-blasko-czibulka-hazassag', 'f-blasko-kantor'] },
-      25: { name: 'Czibulka Irén', basis: 'Anyakönyvi kép', note: 'Czibulka Gáspár és Sambach Mária lánya. 1910. július 6-án Dévaványán ment feleségül Blaskó Bélához.', sources: ['f-blasko-czibulka-hazassag', 'f-blasko-bela-szuletes'] },
-      30: { name: 'Fekete János?', candidate: true, note: 'Fekete Éva lehetséges apja a családi közlés szerint.' },
-      31: { name: 'Müller Irén', note: 'Fekete Éva édesanyja a családi közlés szerint.' },
-      34: { name: 'Feller Móricz', born: '1843', birthplace: 'Árpás? (keresztelés)', basis: 'Anyakönyvi kép', note: 'Árpáson keresztelték meg. 1874-ben itt vette feleségül Sámson Erzsébetet.', sources: ['f-moricz-kereszteles', 'f-arpas-hazassag', 'f-feller-kereszteles'] },
-      35: { name: 'Sámson Erzsébet', born: '1850?', birthplace: 'Árpás?', basis: 'Anyakönyvi kép', note: 'Feller Mária anyja. Az 1874-es házassági sorban 18 éves. Az azonos szülők 1850-ben megkeresztelt Erzsébet nevű lánya ekkor 23 éves lett volna.', sources: ['f-arpas-hazassag', 'f-samson-kereszteles', 'f-feller-kereszteles'] },
-      36: { name: 'Tengelics István', basis: 'Anyakönyvi képek', note: 'Tengelits alakban szerepel. János apja, az esküvői lapon gazdaként szerepel.', sources: ['f-tengelics-nagy-hazassag', 'f-tengelics-janos-kereszteles'] },
-      37: { name: 'Balogh Teréz', basis: 'Anyakönyvi képek', note: 'Tengelics János anyja. A latin keresztelési sorban Theresia Balog alakban szerepel.', sources: ['f-tengelics-nagy-hazassag', 'f-tengelics-janos-kereszteles'] },
-      38: { name: 'Nagy Imre', basis: 'Anyakönyvi képek', note: 'Nagy Ilona apja. Lánya keresztelésekor földműves gazdaként jegyezték be.', sources: ['f-tengelics-nagy-hazassag', 'f-nagy-ilona-kereszteles'] },
-      39: { name: 'Posgai Erzsébet', basis: 'Anyakönyvi képek', note: 'Nagy Ilona anyja. Lánya esküvői és keresztelési lapja egyaránt megnevezi.', sources: ['f-tengelics-nagy-hazassag', 'f-nagy-ilona-kereszteles'] },
-      40: { name: 'Mézes József', candidate: true, basis: 'Anyakönyvi képek', note: 'Mézes Sándor igazolt apja, komáromi földműves. Helye a családfán Sándor apai azonosításától függ.', sources: ['f-mezes-sandor-kereszteles', 'f-mezes-sandor-halal'] },
-      41: { name: 'Tuba Mária', candidate: true, basis: 'Anyakönyvi képek', note: 'Mézes Sándor igazolt anyja. Helye a családfán Sándor apai azonosításától függ.', sources: ['f-mezes-sandor-kereszteles', 'f-mezes-sandor-halal'] },
-      42: { name: 'Kemenczky János', candidate: true, basis: 'Anyakönyvi képek', note: 'Az 1869-ben született Kemenczky Julianna igazolt apja, komáromi földműves. Helye a családfán Julianna azonosításától függ.', sources: ['f-kemenczky-julianna-kereszteles', 'f-kemenczky-julianna-halal'] },
-      43: { name: 'Pathy Nagy Klára', candidate: true, basis: 'Anyakönyvi képek', note: 'Kemenczky Julianna igazolt anyja. A keresztelési lapon Nagy Klára, a halotti lapon Pathy Nagy Klára. Helye a családfán Julianna azonosításától függ.', sources: ['f-kemenczky-julianna-kereszteles', 'f-kemenczky-julianna-halal'] },
-      44: { name: 'Bense Mihály (idősebb)', born: '1856', birthplace: 'Zsámbok', children: 'Legalább 2', basis: 'Anyakönyvi képek', note: 'Mezőgazdasági cseléd. Rankó Teréz férje, Mihály és József apja. 1908-ban Pusztamonostoron Punyi Terézzel házasodott össze. Szülei Bense Mihály és Balogh Veronika.', sources: ['f-bense-szecsi-hazassag', 'f-bense-mihaly-1908', 'f-bense-jozsef-1887'] },
-      45: { name: 'Rankó Teréz', born: '1855–1856?', died: '1907', children: 'Legalább 2', basis: 'Anyakönyvi képek', note: 'Mihály és József anyja. Pusztamonostoron halt meg, 51 évesen. Szülei Rankó László és Kocsis Terézia.', sources: ['f-bense-szecsi-hazassag', 'f-ranko-terez-1907', 'f-bense-jozsef-1887'] },
-      46: { name: 'Szécsi Pál', born: '1847–1848?', died: '1926', children: 'Legalább 3', basis: 'Anyakönyvi képek', note: '1904-ben gulyásként dolgozott Boldogkátapusztán. 1926-ban mezőgazdasági cselédként jegyezték be. Tóalmáson 1926. április 12-én, 78 évesen halt meg. A születési év az életkorból becsült adat.', sources: ['f-szecsi-pal-halal', 'f-szecsi-erzsebet', 'f-bense-szecsi-hazassag', 'f-szecsi-istvan-hazassag', 'f-szecsi-mihaly-hazassag'] },
-      47: { name: 'Fekete Rozália', born: '1854–1855?', died: '1936', children: 'Legalább 3', basis: 'Anyakönyvi képek', note: 'Erzsébet halotti lapján Rozálként szerepel. Tóalmáson 1936. december 17-én, 81 évesen halt meg. Apja Fekete András. A születési év az életkorból becsült adat.', sources: ['f-fekete-rozalia-halal', 'f-szecsi-erzsebet', 'f-szecsi-istvan-hazassag', 'f-szecsi-mihaly-hazassag'] },
-      48: { name: 'Blaskó Pál', born: '1859', birthplace: 'Törökszentmiklós', basis: 'Anyakönyvi képek', note: 'Blaskó István és Polgár Ágnes fia. 1883. május 29-én vette feleségül Vigh Vilmát. A kántortanító Blaskó Béla apja.', sources: ['f-blasko-pal-kereszteles', 'f-blasko-vigh-hazassag', 'f-blasko-czibulka-hazassag'] },
-      49: { name: 'Vigh Vilma', born: '1867', died: '1955', birthplace: 'Mezőtúr', basis: 'Anyakönyvi kép', note: 'Vilhelminaként keresztelték. 1883. május 29-én Törökszentmiklóson házasodott össze Blaskó Pállal.', sources: ['f-vigh-vilma-kereszteles', 'f-blasko-vigh-hazassag', 'f-vigh-vilma-halal', 'f-blasko-czibulka-hazassag'] },
-      50: { name: 'Czibulka Gáspár', basis: 'Anyakönyvi kép', note: 'Czibulka Irén apja az 1910-es dévaványai házassági bejegyzés szerint.', sources: ['f-blasko-czibulka-hazassag'] },
-      51: { name: 'Sambach Mária', basis: 'Anyakönyvi kép', note: 'Czibulka Irén anyja az 1910-es dévaványai házassági bejegyzés szerint.', sources: ['f-blasko-czibulka-hazassag'] },
-      68: { name: 'Feller János', basis: 'Anyakönyvi kép', note: 'Feller Móricz apja az árpási házassági és keresztelési bejegyzés szerint.', sources: ['f-arpas-hazassag', 'f-moricz-kereszteles'] },
-      69: { name: 'Csizmazia Zsuzsanna', basis: 'Anyakönyvi kép', note: 'Feller Móricz anyja az árpási házassági és keresztelési bejegyzés szerint.', sources: ['f-arpas-hazassag', 'f-moricz-kereszteles'] },
-      70: { name: 'Sámson László', born: '1799', birthplace: 'Árpás (keresztelés)', basis: 'Anyakönyvi képek', note: 'Május 20-án keresztelték. 1841-ben Árpáson vette feleségül Gerebenits Erzsébetet. Mindkét bejegyzés Sámson Györgyöt és Élő Ilonát nevezi meg szüleiként.', sources: ['f-samson-laszlo-kereszteles', 'f-samson-gerebenits-hazassag', 'f-arpas-hazassag'] },
-      71: { name: 'Gerebenits Erzsébet', basis: 'Anyakönyvi képek', note: 'Sámson László felesége. Az 1841-es árpási házassági bejegyzés Gerebenits Mihály és Szabó Judit lányaként nevezi meg.', sources: ['f-samson-gerebenits-hazassag', 'f-arpas-hazassag', 'f-samson-kereszteles'] },
-      88: { name: 'Bense Mihály', born: '1832', birthplace: 'Zsámbok (keresztelés)', basis: 'Anyakönyvi képek', note: 'Az 1856-ban Zsámbokon született Bense Mihály apja. Saját keresztelési lapja és 1850-es házassági bejegyzése Bense Györgyöt és Holló Erzsébetet nevezi meg szüleiként.', sources: ['f-bense-mihaly-1908', 'f-bense-mihaly-1832'] },
-      89: { name: 'Balogh Veronika', basis: 'Anyakönyvi képek', note: 'Az 1856-ban Zsámbokon született Bense Mihály anyja. A fiú 1908-as házassági bejegyzésében is szerepel.', sources: ['f-bense-mihaly-1908'] },
-      90: { name: 'Rankó László', born: '1824–1825?', basis: 'Anyakönyvi képek', note: 'Rankó Terézia apja. 1849-ben 24 éves özvegy csizmadia volt. Szülei Rankó József és Harmath Ágnes.', sources: ['f-ranko-terez-1907', 'f-ranko-kocsis-1849'] },
-      91: { name: 'Kocsis Terézia', born: '1829–1830?', basis: 'Anyakönyvi képek', note: 'Rankó Terézia anyja. 1849-ben 19 évesen ment férjhez. Apja Kocsis József, anyja Rozália. Rozália vezetékneve még ellenőrzésre vár.', sources: ['f-ranko-terez-1907', 'f-ranko-kocsis-1849'] },
-      94: { name: 'Fekete András', basis: 'Halotti anyakönyvi kép', note: 'Fekete Rozália apja az 1936-os tóalmási halotti bejegyzés szerint.', sources: ['f-fekete-rozalia-halal'] },
-      96: { name: 'Blaskó István', born: '1824', birthplace: 'Mezőtúr', basis: 'Anyakönyvi képek', note: 'Blaskó Pál apja. 1855. október 30-án Törökszentmiklóson vette feleségül Polgár Ágnest. Az 1824-es keresztelési és az 1855-ös esküvői lap Blaskó Mártont és Kiss Apollóniát nevezi meg szüleiként.', sources: ['f-blasko-istvan-1824', 'f-blasko-polgar-hazassag', 'f-blasko-pal-kereszteles'] },
-      97: { name: 'Polgár Ágnes', born: '1829', died: '1898', birthplace: 'Törökszentmiklós', basis: 'Anyakönyvi képek', note: 'Blaskó Pál anyja. 1829. január 27-én keresztelték, szülei Polgár Pál és Telek Anna. 26 éves özvegyként ment feleségül Blaskó Istvánhoz. Halotti lapján édesanyja Telek Apollónia néven szerepel.', sources: ['f-polgar-agnes-1829', 'f-blasko-polgar-hazassag', 'f-polgar-agnes-1898'] },
-      98: { name: 'Vigh Pál', basis: 'Anyakönyvi kép', note: 'Vigh Vilma apja. A mezőtúri keresztelési lapon Paulus Vigh alakban szerepel.', sources: ['f-vigh-vilma-kereszteles', 'f-vigh-vilma-halal'] },
-      99: { name: 'Griff Terézia', basis: 'Anyakönyvi kép', note: 'Vigh Vilma anyja. A mezőtúri keresztelési lapon Theresia Griff alakban szerepel.', sources: ['f-vigh-vilma-kereszteles', 'f-vigh-vilma-halal'] },
-      140: { name: 'Sámson György', basis: 'Anyakönyvi képek', note: 'Sámson László apja. Fia 1799-es keresztelésekor Árpáson zsellérként szerepel, latinul Georgius Samson.', sources: ['f-samson-laszlo-kereszteles', 'f-samson-gerebenits-hazassag'] },
-      141: { name: 'Élő Ilona', basis: 'Anyakönyvi képek', note: 'Sámson László anyja. Fia 1799-es keresztelésekor latinul Helena Élőként szerepel.', sources: ['f-samson-laszlo-kereszteles', 'f-samson-gerebenits-hazassag'] },
-      142: { name: 'Gerebenits Mihály', born: '1767–1768?', basis: 'Anyakönyvi képek', note: 'Gerebenits Erzsébet apja. 1816-ban 48 éves özvegy zsellérként vette feleségül Szabó Juditot Árpáson. A születési év az életkorból becsült adat.', sources: ['f-samson-gerebenits-hazassag', 'f-gerebenits-szabo-hazassag'] },
-      143: { name: 'Szabó Judit', born: '1780–1781?', basis: 'Anyakönyvi képek', note: 'Gerebenits Erzsébet anyja. Bősze József özvegye volt, amikor 1816-ban, a bejegyzés szerint 35 évesen, férjhez ment Gerebenits Mihályhoz. A születési év az életkorból becsült adat.', sources: ['f-samson-gerebenits-hazassag', 'f-gerebenits-szabo-hazassag'] },
-      176: { name: 'Bense György', basis: 'Anyakönyvi képek', note: 'Az 1832-ben Zsámbokon keresztelt Bense Mihály apja. A keresztelési lapon Georgius Bense alakban szerepel.', sources: ['f-bense-mihaly-1832'] },
-      177: { name: 'Holló Erzsébet', basis: 'Anyakönyvi képek', note: 'Az 1832-ben Zsámbokon keresztelt Bense Mihály anyja. A keresztelési lapon Elisabetha Holló, fia 1850-es házassági lapján Holló Erzsébet.', sources: ['f-bense-mihaly-1832'] },
-      180: { name: 'Rankó József', basis: 'Házassági anyakönyvi kép', note: 'Rankó László apja a fia 1849-es jászfelsőszentgyörgyi esküvői lapján.', sources: ['f-ranko-kocsis-1849'] },
-      181: { name: 'Harmath Ágnes', basis: 'Házassági anyakönyvi kép', note: 'Rankó László anyja a fia 1849-es jászfelsőszentgyörgyi esküvői lapján.', sources: ['f-ranko-kocsis-1849'] },
-      182: { name: 'Kocsis József', basis: 'Házassági anyakönyvi kép', note: 'Kocsis Teréz apja a lánya 1849-es jászfelsőszentgyörgyi esküvői lapján. A bejegyzésben Kotsis alakban szerepel.', sources: ['f-ranko-kocsis-1849'] },
-      192: { name: 'Blaskó Márton', basis: 'Anyakönyvi képek', note: 'Blaskó István apja az 1824-es mezőtúri keresztelési és az 1855-ös törökszentmiklósi házassági lapon. A szülei keresendők.', sources: ['f-blasko-istvan-1824', 'f-blasko-polgar-hazassag'] },
-      193: { name: 'Kiss Apollónia', basis: 'Anyakönyvi képek', note: 'Blaskó István anyja az 1824-es mezőtúri keresztelési és az 1855-ös törökszentmiklósi házassági lapon. A szülei keresendők.', sources: ['f-blasko-istvan-1824', 'f-blasko-polgar-hazassag'] },
-      194: { name: 'Polgár Pál', born: '1802', birthplace: 'Tiszapüspöki (keresztelés)', basis: 'Anyakönyvi képek', note: 'Polgár Ágnes apja, az 1898-as halotti lapon kisbirtokosként szerepel. Húszévesen házasodott össze Telek Annával 1822-ben. A tiszapüspöki keresztelés Polgár Józsefet és Kolonits Annát nevezi meg szüleiként.', sources: ['f-polgar-agnes-1829', 'f-polgar-agnes-1898', 'f-polgar-telek-1822', 'f-polgar-pal-1802'] },
-      195: { name: 'Telek Anna', born: '1804–1805?', basis: 'Anyakönyvi képek', note: 'Polgár Ágnes anyja. 17 évesen ment férjhez 1822-ben Polgár Pálhoz. A születési év becslés. Ágnes halotti lapján Telek Apollónia, keresztelési lapján és saját esküvőjén Telek Anna áll.', sources: ['f-polgar-agnes-1829', 'f-polgar-telek-1822', 'f-polgar-agnes-1898'] },
-      388: { name: 'Polgár József', born: '1774–1775?', basis: 'Anyakönyvi képek', note: 'Polgár Pál apja a tiszapüspöki keresztelési lapon. 1795. november 2-án, a bejegyzés szerint húszévesen vette feleségül Kolonits Annát.', sources: ['f-polgar-pal-1802', 'f-polgar-kolonits-1795'] },
-      389: { name: 'Kolonits Anna', born: '1775–1776?', basis: 'Anyakönyvi képek', note: 'Polgár Pál anyja a tiszapüspöki keresztelési lapon. 1795. november 2-án, a bejegyzés szerint tizenkilenc évesen ment férjhez Polgár Józsefhez.', sources: ['f-polgar-pal-1802', 'f-polgar-kolonits-1795'] }
-    };
+  "2": {
+    "id": "p2",
+    "name": "Varga Balázs",
+    "children": "2"
+  },
+  "3": {
+    "id": "p3",
+    "name": "Blaskó Ágnes",
+    "children": "2"
+  },
+  "4": {
+    "id": "p4",
+    "name": "Varga László",
+    "note": "Szülei azonosítása a családi közlésen alapul."
+  },
+  "5": {
+    "id": "p5",
+    "name": "Mézes Klára"
+  },
+  "6": {
+    "id": "p6",
+    "name": "Blaskó Béla (fiatalabb)"
+  },
+  "7": {
+    "id": "p7",
+    "name": "Murai Andrea"
+  },
+  "8": {
+    "id": "p8",
+    "name": "Varga Béla",
+    "born": "1911",
+    "died": "1966",
+    "birthplace": "Rábacsanak",
+    "basis": "Anyakönyvi kép és index",
+    "note": "Az 1937-es házasság és a halotti index is támogatja az azonosítást.",
+    "sources": [
+      "f-varga",
+      "f-hazassag",
+      "f-halal"
+    ]
+  },
+  "9": {
+    "id": "p9",
+    "name": "Tengelics Mária",
+    "born": "1910",
+    "birthplace": "Rábacsanak",
+    "basis": "Anyakönyvi kép",
+    "note": "Az apja a születési és a házassági bejegyzésben is Tengelics János.",
+    "sources": [
+      "f-tengelics",
+      "f-hazassag"
+    ]
+  },
+  "10": {
+    "id": "p10",
+    "name": "Mézes Ferenc",
+    "born": "1905? vagy 1915?",
+    "died": "1989",
+    "birthplace": "Komárom?",
+    "note": "A születési hely és az asztalos foglalkozás családi közlés. Mézes Sándor gyászjelentésében szerepel egy Ferenc nevű fiú. Az anya neve alapján az egyezés erős, Ferenc saját iratával ellenőrizendő.",
+    "sources": [
+      "f-mezes",
+      "f-mezes-sandor-gyasz"
+    ]
+  },
+  "11": {
+    "id": "p11",
+    "name": "Bense Mária",
+    "born": "1910",
+    "died": "1995",
+    "birthplace": "Tóalmás (Boldogkátapuszta)",
+    "basis": "Születési anyakönyvi kép",
+    "note": "Október 8-án született. Szülei Bense Mihály és Szécsi Erzsébet. A budapesti halotti iratban szereplő azonos nevű anya kutatási jelölt.",
+    "sources": [
+      "f-bense-maria",
+      "f-mezes"
+    ]
+  },
+  "12": {
+    "id": "p12",
+    "name": "Blaskó Béla (idősebb)",
+    "born": "1911",
+    "died": "2009",
+    "birthplace": "Dévaványa",
+    "basis": "Anyakönyvi kép és korabeli sajtó",
+    "note": "Egerben képezte magát. Polgáron tanított, 1942-ben Görbeházára költözött. Matematika–fizika szakos tanár és iskolaigazgató-helyettes volt.",
+    "sources": [
+      "f-blasko-bela-szuletes",
+      "f-blasko-kituntetes",
+      "f-blasko-riport"
+    ]
+  },
+  "13": {
+    "id": "p13",
+    "name": "Pap Katalin",
+    "born": "1920",
+    "died": "2000",
+    "birthplace": "Eger",
+    "basis": "Pedagógusi visszaemlékezés",
+    "note": "Az Angolkisasszonyok egri tanítóképzőjében végzett. 1941-től Görbeházán tanított."
+  },
+  "14": {
+    "id": "p14",
+    "name": "Murai Gábor"
+  },
+  "15": {
+    "id": "p15",
+    "name": "Fekete Éva",
+    "note": "Édesanyja Müller Irén a családi közlés szerint. Fekete János lehetséges apa."
+  },
+  "16": {
+    "id": "p16",
+    "name": "Varga Imre",
+    "born": "1865–1866?",
+    "birthplace": "Rábacsanak",
+    "children": "Legalább 2",
+    "basis": "Anyakönyvi kép",
+    "note": "A születési év az iratokban közölt életkorból becsült. József születésekor (1898) földműves, Béla születésekor (1911) napszámos.",
+    "sources": [
+      "f-jozsef",
+      "f-varga"
+    ]
+  },
+  "17": {
+    "id": "p17",
+    "name": "Feller Mária",
+    "born": "1875",
+    "birthplace": "Árpás",
+    "children": "Legalább 2",
+    "basis": "Anyakönyvi kép",
+    "note": "Rábacsanakon élt. 1898-ban háztartásbeli. A családi közlésben Fellner alakban is szerepel.",
+    "sources": [
+      "f-feller-kereszteles",
+      "f-jozsef",
+      "f-varga",
+      "f-halal"
+    ]
+  },
+  "18": {
+    "id": "p18",
+    "name": "Tengelics János",
+    "born": "1864",
+    "birthplace": "Rábacsanak",
+    "basis": "Anyakönyvi képek",
+    "note": "Január 24-én keresztelték. Szülei Tengelics István és Balogh Teréz. 1891. február 3-án Nagy Ilonát vette feleségül.",
+    "sources": [
+      "f-tengelics-janos-kereszteles",
+      "f-tengelics-nagy-hazassag",
+      "f-tengelics",
+      "f-hazassag"
+    ]
+  },
+  "19": {
+    "id": "p19",
+    "name": "Nagy Ilona",
+    "born": "1873",
+    "birthplace": "Rábacsanak",
+    "basis": "Anyakönyvi képek",
+    "note": "November 12-én született és Ilka néven keresztelték. Szülei Nagy Imre és Posgai Erzsébet.",
+    "sources": [
+      "f-nagy-ilona-kereszteles",
+      "f-tengelics-nagy-hazassag",
+      "f-tengelics",
+      "f-hazassag"
+    ]
+  },
+  "20": {
+    "id": "p20",
+    "name": "Mézes Sándor",
+    "candidate": true,
+    "born": "1866",
+    "died": "1942",
+    "birthplace": "Révkomárom",
+    "children": "Legalább 6",
+    "basis": "Gyászjelentés és anyakönyvi képek",
+    "note": "A gyászjelentése Kemenczky Júlia férjeként és egy Mézes Ferenc nevű fiú apjaként azonosítja. Ferenc családi azonossága további ellenőrzésre vár.",
+    "sources": [
+      "f-mezes-sandor-gyasz",
+      "f-mezes-sandor-kereszteles",
+      "f-mezes-sandor-halal"
+    ]
+  },
+  "21": {
+    "id": "p21",
+    "name": "Kemenczky Júlia",
+    "note": "A családi emlékezet szerint Mézes Ferenc anyja. A komáromi, 1869-ben született Kemenczky Julianna az erős azonosítási jelölt.",
+    "sources": [
+      "f-mezes-sandor-gyasz",
+      "f-kemenczky-julianna-kereszteles",
+      "f-kemenczky-julianna-halal"
+    ]
+  },
+  "22": {
+    "id": "p22",
+    "name": "Bense Mihály",
+    "born": "1880",
+    "birthplace": "Pusztamonostor",
+    "children": "Legalább 3",
+    "basis": "Anyakönyvi képek",
+    "note": "Október 4-én született. Szülei Bense Mihály és Rankó Teréz. Évi díjas mezőgazdasági cselédként szerepel az 1901-es esküvői lapon. Feleségét 1917 januárjában már özvegyként jegyezték be.",
+    "sources": [
+      "f-bense-szecsi-hazassag",
+      "f-bense-rozalia-szuletes",
+      "f-bense-maria",
+      "f-bense-terezia",
+      "f-bense-terezia-halal"
+    ]
+  },
+  "23": {
+    "id": "p23",
+    "name": "Szécsi Erzsébet",
+    "born": "1884",
+    "died": "1917",
+    "birthplace": "Szentlőrinckáta",
+    "children": "Legalább 3",
+    "basis": "Anyakönyvi képek",
+    "note": "A házassági lap szerint szeptember 27-én született. Tóalmáson 1917. március 5-én, 32 évesen halt meg. Szülei Szécsi Pál és Fekete Rozál.",
+    "sources": [
+      "f-bense-szecsi-hazassag",
+      "f-bense-rozalia-szuletes",
+      "f-bense-maria",
+      "f-bense-terezia",
+      "f-szecsi-erzsebet"
+    ]
+  },
+  "24": {
+    "id": "p24",
+    "name": "Blaskó Béla (kántortanító)",
+    "born": "1887",
+    "birthplace": "Törökszentmiklós",
+    "basis": "Anyakönyvi kép és pedagógusi életrajz",
+    "note": "Dévaványán tanított, és itt kötött házasságot Czibulka Irénnel. Kápolnán kántortanító, dalárdavezető és 1928-tól iskolaigazgató volt.",
+    "sources": [
+      "f-blasko-czibulka-hazassag",
+      "f-blasko-kantor"
+    ]
+  },
+  "25": {
+    "id": "p25",
+    "name": "Czibulka Irén",
+    "basis": "Anyakönyvi kép",
+    "note": "Czibulka Gáspár és Sambach Mária lánya. 1910. július 6-án Dévaványán ment feleségül Blaskó Bélához. Az esküvői lap szerint 1882. április 8-án született, római katolikus, lakóhelye a házasság idején Dévaványa volt. Az egyik tanú a nagykörűi Czibulka Gyula.",
+    "sources": [
+      "f-blasko-czibulka-hazassag",
+      "f-blasko-bela-szuletes"
+    ],
+    "born": "1882"
+  },
+  "30": {
+    "id": "p30",
+    "name": "Fekete János?",
+    "candidate": true,
+    "note": "Fekete Éva lehetséges apja a családi közlés szerint."
+  },
+  "31": {
+    "id": "p31",
+    "name": "Müller Irén",
+    "note": "Fekete Éva édesanyja a családi közlés szerint."
+  },
+  "34": {
+    "id": "p34",
+    "name": "Feller Móricz",
+    "born": "1843",
+    "birthplace": "Árpás? (keresztelés)",
+    "basis": "Anyakönyvi kép",
+    "note": "Árpáson keresztelték meg. 1874-ben itt vette feleségül Sámson Erzsébetet.",
+    "sources": [
+      "f-moricz-kereszteles",
+      "f-arpas-hazassag",
+      "f-feller-kereszteles"
+    ]
+  },
+  "35": {
+    "id": "p35",
+    "name": "Sámson Erzsébet",
+    "born": "1850?",
+    "birthplace": "Árpás?",
+    "basis": "Anyakönyvi kép",
+    "note": "Feller Mária anyja. Az 1874-es házassági sorban 18 éves. Az azonos szülők 1850-ben megkeresztelt Erzsébet nevű lánya ekkor 23 éves lett volna.",
+    "sources": [
+      "f-arpas-hazassag",
+      "f-samson-kereszteles",
+      "f-feller-kereszteles"
+    ]
+  },
+  "36": {
+    "id": "p36",
+    "name": "Tengelics István",
+    "basis": "Anyakönyvi képek",
+    "note": "Tengelits alakban szerepel. János apja, az esküvői lapon gazdaként szerepel.",
+    "sources": [
+      "f-tengelics-nagy-hazassag",
+      "f-tengelics-janos-kereszteles"
+    ]
+  },
+  "37": {
+    "id": "p37",
+    "name": "Balogh Teréz",
+    "basis": "Anyakönyvi képek",
+    "note": "Tengelics János anyja. A latin keresztelési sorban Theresia Balog alakban szerepel.",
+    "sources": [
+      "f-tengelics-nagy-hazassag",
+      "f-tengelics-janos-kereszteles"
+    ]
+  },
+  "38": {
+    "id": "p38",
+    "name": "Nagy Imre",
+    "basis": "Anyakönyvi képek",
+    "note": "Nagy Ilona apja. Lánya keresztelésekor földműves gazdaként jegyezték be.",
+    "sources": [
+      "f-tengelics-nagy-hazassag",
+      "f-nagy-ilona-kereszteles"
+    ]
+  },
+  "39": {
+    "id": "p39",
+    "name": "Posgai Erzsébet",
+    "basis": "Anyakönyvi képek",
+    "note": "Nagy Ilona anyja. Lánya esküvői és keresztelési lapja egyaránt megnevezi.",
+    "sources": [
+      "f-tengelics-nagy-hazassag",
+      "f-nagy-ilona-kereszteles"
+    ]
+  },
+  "40": {
+    "id": "p40",
+    "name": "Mézes József",
+    "candidate": true,
+    "basis": "Anyakönyvi képek",
+    "note": "Mézes Sándor igazolt apja, komáromi földműves. Helye a családfán Sándor apai azonosításától függ.",
+    "sources": [
+      "f-mezes-sandor-kereszteles",
+      "f-mezes-sandor-halal"
+    ]
+  },
+  "41": {
+    "id": "p41",
+    "name": "Tuba Mária",
+    "candidate": true,
+    "basis": "Anyakönyvi képek",
+    "note": "Mézes Sándor igazolt anyja. Helye a családfán Sándor apai azonosításától függ.",
+    "sources": [
+      "f-mezes-sandor-kereszteles",
+      "f-mezes-sandor-halal"
+    ]
+  },
+  "42": {
+    "id": "p42",
+    "name": "Kemenczky János",
+    "candidate": true,
+    "basis": "Anyakönyvi képek",
+    "note": "Az 1869-ben született Kemenczky Julianna igazolt apja, komáromi földműves. Helye a családfán Julianna azonosításától függ.",
+    "sources": [
+      "f-kemenczky-julianna-kereszteles",
+      "f-kemenczky-julianna-halal"
+    ]
+  },
+  "43": {
+    "id": "p43",
+    "name": "Pathy Nagy Klára",
+    "candidate": true,
+    "basis": "Anyakönyvi képek",
+    "note": "Kemenczky Julianna igazolt anyja. A keresztelési lapon Nagy Klára, a halotti lapon Pathy Nagy Klára. Helye a családfán Julianna azonosításától függ.",
+    "sources": [
+      "f-kemenczky-julianna-kereszteles",
+      "f-kemenczky-julianna-halal"
+    ]
+  },
+  "44": {
+    "id": "p44",
+    "name": "Bense Mihály (idősebb)",
+    "born": "1856",
+    "birthplace": "Zsámbok",
+    "children": "Legalább 2",
+    "basis": "Anyakönyvi képek",
+    "note": "Mezőgazdasági cseléd. Rankó Teréz férje, Mihály és József apja. 1908-ban Pusztamonostoron Punyi Terézzel házasodott össze. Szülei Bense Mihály és Balogh Veronika.",
+    "sources": [
+      "f-bense-szecsi-hazassag",
+      "f-bense-mihaly-1908",
+      "f-bense-jozsef-1887"
+    ]
+  },
+  "45": {
+    "id": "p45",
+    "name": "Rankó Teréz",
+    "born": "1855–1856?",
+    "died": "1907",
+    "children": "Legalább 2",
+    "basis": "Anyakönyvi képek",
+    "note": "Mihály és József anyja. Pusztamonostoron halt meg, 51 évesen. Szülei Rankó László és Kocsis Terézia.",
+    "sources": [
+      "f-bense-szecsi-hazassag",
+      "f-ranko-terez-1907",
+      "f-bense-jozsef-1887"
+    ]
+  },
+  "46": {
+    "id": "p46",
+    "name": "Szécsi Pál",
+    "born": "1847–1848?",
+    "died": "1926",
+    "children": "Legalább 3",
+    "basis": "Anyakönyvi képek",
+    "note": "1904-ben gulyásként dolgozott Boldogkátapusztán. 1926-ban mezőgazdasági cselédként jegyezték be. Tóalmáson 1926. április 12-én, 78 évesen halt meg. A születési év az életkorból becsült adat.",
+    "sources": [
+      "f-szecsi-pal-halal",
+      "f-szecsi-erzsebet",
+      "f-bense-szecsi-hazassag",
+      "f-szecsi-istvan-hazassag",
+      "f-szecsi-mihaly-hazassag"
+    ]
+  },
+  "47": {
+    "id": "p47",
+    "name": "Fekete Rozália",
+    "born": "1854–1855?",
+    "died": "1936",
+    "children": "Legalább 3",
+    "basis": "Anyakönyvi képek",
+    "note": "Erzsébet halotti lapján Rozálként szerepel. Tóalmáson 1936. december 17-én, 81 évesen halt meg. Apja Fekete András. A születési év az életkorból becsült adat.",
+    "sources": [
+      "f-fekete-rozalia-halal",
+      "f-szecsi-erzsebet",
+      "f-szecsi-istvan-hazassag",
+      "f-szecsi-mihaly-hazassag"
+    ]
+  },
+  "48": {
+    "id": "p48",
+    "name": "Blaskó Pál",
+    "born": "1859",
+    "birthplace": "Törökszentmiklós",
+    "basis": "Anyakönyvi képek",
+    "note": "Blaskó István és Polgár Ágnes fia, a kántortanító Blaskó Béla apja. 1883. május 29-én, 24 éves nőtlen római katolikusként vette feleségül Vigh Vilmát Törökszentmiklóson. Az esküvői sor törökszentmiklósi kötődést rögzít.",
+    "sources": [
+      "f-blasko-pal-kereszteles",
+      "f-blasko-vigh-hazassag",
+      "f-blasko-czibulka-hazassag"
+    ],
+    "occupation": "Szűrszabó (1883)"
+  },
+  "49": {
+    "id": "p49",
+    "name": "Vigh Vilma",
+    "born": "1867",
+    "died": "1955",
+    "birthplace": "Mezőtúr",
+    "basis": "Anyakönyvi kép",
+    "note": "Vilhelmina néven szerepel a mezőtúri római katolikus keresztelési könyvben. A 27. bejegyzés szerint 1867. március 21-én született és március 22-én keresztelték. A szülei Vigh Pál és Griff Terézia, a házszám 591. 1883. május 29-én, 17 éves hajadonként és római katolikusként szerepel a törökszentmiklósi esküvői lapon, férje Blaskó Pál. A házassági életkor egy évvel magasabb a keresztelési sor alapján számoltnál.",
+    "sources": [
+      "f-vigh-vilma-kereszteles",
+      "f-blasko-vigh-hazassag",
+      "f-vigh-vilma-halal",
+      "f-blasko-czibulka-hazassag"
+    ]
+  },
+  "50": {
+    "id": "p50",
+    "name": "Czibulka Gáspár",
+    "basis": "Anyakönyvi kép",
+    "note": "Czibulka Irén apja az 1910-es dévaványai házassági bejegyzés szerint. A korabeli újság szerint 1916. február 1-jén, életének 82. évében halt meg. A lap 53 év hivatali szolgálatról számol be, ebből 40 évet Dévaványán töltött. Koronás arany érdemkeresztet kapott. Fia, Czibulka Gyula földbirtokos volt. Kner Izidor visszaemlékezése szerint főjegyzőként ő adta az induló nyomda első nagy megrendelését, közel ötvenféle nyomtatványmintával. Születési éve a közölt életkor becslése.",
+    "sources": [
+      "f-blasko-czibulka-hazassag",
+      "f-czibulka-gaspar-1916",
+      "f-czibulka-kner-emlekirat"
+    ],
+    "occupation": "Dévaványai főjegyző",
+    "born": "1834–1835?",
+    "died": "1916"
+  },
+  "51": {
+    "id": "p51",
+    "name": "Sambach Mária",
+    "basis": "Anyakönyvi kép",
+    "note": "Czibulka Irén anyja az 1910-es dévaványai házassági bejegyzés szerint.",
+    "sources": [
+      "f-blasko-czibulka-hazassag"
+    ]
+  },
+  "68": {
+    "id": "p68",
+    "name": "Feller János",
+    "basis": "Anyakönyvi kép",
+    "note": "Feller Móricz apja az árpási házassági és keresztelési bejegyzés szerint.",
+    "sources": [
+      "f-arpas-hazassag",
+      "f-moricz-kereszteles"
+    ]
+  },
+  "69": {
+    "id": "p69",
+    "name": "Csizmazia Zsuzsanna",
+    "basis": "Anyakönyvi kép",
+    "note": "Feller Móricz anyja az árpási házassági és keresztelési bejegyzés szerint.",
+    "sources": [
+      "f-arpas-hazassag",
+      "f-moricz-kereszteles"
+    ]
+  },
+  "70": {
+    "id": "p70",
+    "name": "Sámson László",
+    "born": "1799",
+    "birthplace": "Árpás (keresztelés)",
+    "basis": "Anyakönyvi képek",
+    "note": "Május 20-án keresztelték. 1841-ben Árpáson vette feleségül Gerebenits Erzsébetet. Mindkét bejegyzés Sámson Györgyöt és Élő Ilonát nevezi meg szüleiként.",
+    "sources": [
+      "f-samson-laszlo-kereszteles",
+      "f-samson-gerebenits-hazassag",
+      "f-arpas-hazassag"
+    ]
+  },
+  "71": {
+    "id": "p71",
+    "name": "Gerebenits Erzsébet",
+    "basis": "Anyakönyvi képek",
+    "note": "Sámson László felesége. Az 1841-es árpási házassági bejegyzés Gerebenits Mihály és Szabó Judit lányaként nevezi meg.",
+    "sources": [
+      "f-samson-gerebenits-hazassag",
+      "f-arpas-hazassag",
+      "f-samson-kereszteles"
+    ]
+  },
+  "88": {
+    "id": "p88",
+    "name": "Bense Mihály",
+    "born": "1832",
+    "birthplace": "Zsámbok (keresztelés)",
+    "basis": "Anyakönyvi képek",
+    "note": "Az 1856-ban Zsámbokon született Bense Mihály apja. Saját keresztelési lapja és 1850-es házassági bejegyzése Bense Györgyöt és Holló Erzsébetet nevezi meg szüleiként.",
+    "sources": [
+      "f-bense-mihaly-1908",
+      "f-bense-mihaly-1832"
+    ]
+  },
+  "89": {
+    "id": "p89",
+    "name": "Balogh Veronika",
+    "basis": "Anyakönyvi képek",
+    "note": "Az 1856-ban Zsámbokon született Bense Mihály anyja. A fiú 1908-as házassági bejegyzésében is szerepel.",
+    "sources": [
+      "f-bense-mihaly-1908"
+    ]
+  },
+  "90": {
+    "id": "p90",
+    "name": "Rankó László",
+    "born": "1824–1825?",
+    "basis": "Anyakönyvi képek",
+    "note": "Rankó Terézia apja. 1849-ben 24 éves özvegy csizmadia volt. Szülei Rankó József és Harmath Ágnes.",
+    "sources": [
+      "f-ranko-terez-1907",
+      "f-ranko-kocsis-1849"
+    ]
+  },
+  "91": {
+    "id": "p91",
+    "name": "Kocsis Terézia",
+    "born": "1829–1830?",
+    "basis": "Anyakönyvi képek",
+    "note": "Rankó Terézia anyja. 1849-ben 19 évesen ment férjhez. Apja Kocsis József, anyja Rozália. Rozália vezetékneve még ellenőrzésre vár.",
+    "sources": [
+      "f-ranko-terez-1907",
+      "f-ranko-kocsis-1849"
+    ]
+  },
+  "94": {
+    "id": "p94",
+    "name": "Fekete András",
+    "basis": "Halotti anyakönyvi kép",
+    "note": "Fekete Rozália apja az 1936-os tóalmási halotti bejegyzés szerint.",
+    "sources": [
+      "f-fekete-rozalia-halal"
+    ]
+  },
+  "96": {
+    "id": "p96",
+    "name": "Blaskó István",
+    "born": "1824",
+    "birthplace": "Mezőtúr",
+    "basis": "Anyakönyvi képek",
+    "note": "Blaskó Pál apja. 1855. október 30-án Törökszentmiklóson vette feleségül Polgár Ágnest. Az 1824-es keresztelési és az 1855-ös esküvői lap Blaskó Mártont és Kiss Apollóniát nevezi meg szüleiként.",
+    "sources": [
+      "f-blasko-istvan-1824",
+      "f-blasko-polgar-hazassag",
+      "f-blasko-pal-kereszteles"
+    ]
+  },
+  "97": {
+    "id": "p97",
+    "name": "Polgár Ágnes",
+    "born": "1829",
+    "died": "1898",
+    "birthplace": "Törökszentmiklós",
+    "basis": "Anyakönyvi képek",
+    "note": "Blaskó Pál anyja. 1829. január 27-én keresztelték, szülei Polgár Pál és Telek Anna. 26 éves özvegyként ment feleségül Blaskó Istvánhoz. Halotti lapján édesanyja Telek Apollónia néven szerepel.",
+    "sources": [
+      "f-polgar-agnes-1829",
+      "f-blasko-polgar-hazassag",
+      "f-polgar-agnes-1898"
+    ]
+  },
+  "98": {
+    "id": "p98",
+    "name": "Vigh Pál",
+    "basis": "Anyakönyvi kép",
+    "note": "Vigh Vilma apja. A mezőtúri keresztelési lapon Paulus Vigh alakban szerepel.",
+    "sources": [
+      "f-vigh-vilma-kereszteles",
+      "f-vigh-vilma-halal"
+    ]
+  },
+  "99": {
+    "id": "p99",
+    "name": "Griff Terézia",
+    "basis": "Anyakönyvi kép",
+    "note": "Vigh Vilma anyja. A mezőtúri keresztelési lapon Theresia Griff alakban szerepel.",
+    "sources": [
+      "f-vigh-vilma-kereszteles",
+      "f-vigh-vilma-halal"
+    ]
+  },
+  "140": {
+    "id": "p140",
+    "name": "Sámson György",
+    "basis": "Anyakönyvi képek",
+    "note": "Sámson László apja. Fia 1799-es keresztelésekor Árpáson zsellérként szerepel, latinul Georgius Samson.",
+    "sources": [
+      "f-samson-laszlo-kereszteles",
+      "f-samson-gerebenits-hazassag"
+    ]
+  },
+  "141": {
+    "id": "p141",
+    "name": "Élő Ilona",
+    "basis": "Anyakönyvi képek",
+    "note": "Sámson László anyja. Fia 1799-es keresztelésekor latinul Helena Élőként szerepel.",
+    "sources": [
+      "f-samson-laszlo-kereszteles",
+      "f-samson-gerebenits-hazassag"
+    ]
+  },
+  "142": {
+    "id": "p142",
+    "name": "Gerebenits Mihály",
+    "born": "1767–1768?",
+    "basis": "Anyakönyvi képek",
+    "note": "Gerebenits Erzsébet apja. 1816-ban 48 éves özvegy zsellérként vette feleségül Szabó Juditot Árpáson. A születési év az életkorból becsült adat.",
+    "sources": [
+      "f-samson-gerebenits-hazassag",
+      "f-gerebenits-szabo-hazassag"
+    ]
+  },
+  "143": {
+    "id": "p143",
+    "name": "Szabó Judit",
+    "born": "1780–1781?",
+    "basis": "Anyakönyvi képek",
+    "note": "Gerebenits Erzsébet anyja. Bősze József özvegye volt, amikor 1816-ban, a bejegyzés szerint 35 évesen, férjhez ment Gerebenits Mihályhoz. A születési év az életkorból becsült adat.",
+    "sources": [
+      "f-samson-gerebenits-hazassag",
+      "f-gerebenits-szabo-hazassag"
+    ]
+  },
+  "176": {
+    "id": "p176",
+    "name": "Bense György",
+    "basis": "Anyakönyvi képek",
+    "note": "Az 1832-ben Zsámbokon keresztelt Bense Mihály apja. A keresztelési lapon Georgius Bense alakban szerepel.",
+    "sources": [
+      "f-bense-mihaly-1832"
+    ]
+  },
+  "177": {
+    "id": "p177",
+    "name": "Holló Erzsébet",
+    "basis": "Anyakönyvi képek",
+    "note": "Az 1832-ben Zsámbokon keresztelt Bense Mihály anyja. A keresztelési lapon Elisabetha Holló, fia 1850-es házassági lapján Holló Erzsébet.",
+    "sources": [
+      "f-bense-mihaly-1832"
+    ]
+  },
+  "180": {
+    "id": "p180",
+    "name": "Rankó József",
+    "basis": "Házassági anyakönyvi kép",
+    "note": "Rankó László apja a fia 1849-es jászfelsőszentgyörgyi esküvői lapján.",
+    "sources": [
+      "f-ranko-kocsis-1849"
+    ]
+  },
+  "181": {
+    "id": "p181",
+    "name": "Harmath Ágnes",
+    "basis": "Házassági anyakönyvi kép",
+    "note": "Rankó László anyja a fia 1849-es jászfelsőszentgyörgyi esküvői lapján.",
+    "sources": [
+      "f-ranko-kocsis-1849"
+    ]
+  },
+  "182": {
+    "id": "p182",
+    "name": "Kocsis József",
+    "basis": "Házassági anyakönyvi kép",
+    "note": "Kocsis Teréz apja a lánya 1849-es jászfelsőszentgyörgyi esküvői lapján. A bejegyzésben Kotsis alakban szerepel.",
+    "sources": [
+      "f-ranko-kocsis-1849"
+    ]
+  },
+  "192": {
+    "id": "p192",
+    "name": "Blaskó Márton",
+    "basis": "Anyakönyvi képek",
+    "note": "Blaskó István apja az 1824-es mezőtúri keresztelési és az 1855-ös törökszentmiklósi házassági lapon. A szülei keresendők.",
+    "sources": [
+      "f-blasko-istvan-1824",
+      "f-blasko-polgar-hazassag"
+    ]
+  },
+  "193": {
+    "id": "p193",
+    "name": "Kiss Apollónia",
+    "basis": "Anyakönyvi képek",
+    "note": "Blaskó István anyja az 1824-es mezőtúri keresztelési és az 1855-ös törökszentmiklósi házassági lapon. A szülei keresendők.",
+    "sources": [
+      "f-blasko-istvan-1824",
+      "f-blasko-polgar-hazassag"
+    ]
+  },
+  "194": {
+    "id": "p194",
+    "name": "Polgár Pál",
+    "born": "1802",
+    "birthplace": "Tiszapüspöki (keresztelés)",
+    "basis": "Anyakönyvi képek",
+    "note": "Polgár Ágnes apja, az 1898-as halotti lapon kisbirtokosként szerepel. Húszévesen házasodott össze Telek Annával 1822-ben. A tiszapüspöki keresztelés Polgár Józsefet és Kolonits Annát nevezi meg szüleiként.",
+    "sources": [
+      "f-polgar-agnes-1829",
+      "f-polgar-agnes-1898",
+      "f-polgar-telek-1822",
+      "f-polgar-pal-1802"
+    ],
+    "occupation": "Kisbirtokos (lánya halotti bejegyzése szerint)"
+  },
+  "195": {
+    "id": "p195",
+    "name": "Telek Anna",
+    "born": "1804",
+    "basis": "Anyakönyvi képek",
+    "note": "Polgár Ágnes anyja. 1804. május 18-án keresztelték Tiszapüspökiben. Szülei Telek György és Czakó Erzsébet. A római katolikus sor a családot tiszapüspöki nemesként jelöli. 1822. november 12-én ugyanitt ment férjhez Polgár Pálhoz. Az esküvőn 17 éves hajadonként írták be, ami egy évvel eltér a keresztelés alapján számolható életkortól. Lánya, Ágnes keresztelési lapján Anna, későbbi halotti lapján Telek Apollónia szerepel.",
+    "sources": [
+      "f-telek-anna-1804",
+      "f-polgar-agnes-1829",
+      "f-polgar-telek-1822",
+      "f-polgar-agnes-1898"
+    ],
+    "birthplace": "Tiszapüspöki (keresztelés)"
+  },
+  "388": {
+    "id": "p388",
+    "name": "Polgár József",
+    "born": "1774–1775?",
+    "basis": "Anyakönyvi képek",
+    "note": "Polgár Pál apja a tiszapüspöki keresztelési lapon. 1795. november 2-án, a bejegyzés szerint húszévesen vette feleségül Kolonits Annát. Az esküvői lapon tiszapüspöki lakosként és közrendűként szerepel.",
+    "sources": [
+      "f-polgar-pal-1802",
+      "f-polgar-kolonits-1795"
+    ]
+  },
+  "389": {
+    "id": "p389",
+    "name": "Kolonits Anna",
+    "born": "1775–1776?",
+    "basis": "Anyakönyvi képek",
+    "note": "Polgár Pál anyja a tiszapüspöki keresztelési lapon. 1795. november 2-án, a bejegyzés szerint tizenkilenc évesen ment férjhez Polgár Józsefhez. Az esküvői lapon tiszapüspöki lakosként és nemesként szerepel.",
+    "sources": [
+      "f-polgar-pal-1802",
+      "f-polgar-kolonits-1795"
+    ]
+  },
+  "390": {
+    "id": "p-telek-gyorgy",
+    "name": "Telek György",
+    "born": "1777",
+    "birthplace": "Tiszapüspöki (keresztelés)",
+    "basis": "Egyházi anyakönyvi bejegyzés",
+    "note": "1777. április 11-én keresztelték. A latin sorban Georgius, szülei Telek Pál és Kozák Erzsébet. 1799. november 17-én, a házassági sor szerint 21 éves nőtlenként vette feleségül a 19 éves Czakó Erzsébetet Tiszapüspökiben. A keresztelési évből számolt kor 22 év. Lánya, Anna keresztelési során nemesi jelölés olvasható.",
+    "sources": [
+      "f-telek-gyorgy-1777",
+      "f-telek-czako-1799",
+      "f-telek-anna-1804"
+    ]
+  },
+  "391": {
+    "id": "p-czako-erzsebet",
+    "name": "Czakó Erzsébet",
+    "born": "1779",
+    "birthplace": "Tiszapüspöki (keresztelés)",
+    "basis": "Egyházi anyakönyvi bejegyzés",
+    "note": "1779. június 6-án keresztelték Elisabetha néven. Szülei Czakó Sebestyén és Ladányi Katalin. A bejegyzés közrendű, tiszapüspöki római katolikus családot jelöl. 1799. november 17-én ugyanott, az esketési lap szerint 19 éves hajadonként ment feleségül Telek Györgyhöz. A keresztelési dátum alapján ekkor 20 éves volt.",
+    "sources": [
+      "f-czako-erzsebet-1779",
+      "f-telek-czako-1799",
+      "f-telek-anna-1804"
+    ]
+  },
+  "780": {
+    "id": "p-telek-pal-1777",
+    "name": "Telek Pál",
+    "basis": "Egyházi anyakönyvi bejegyzés",
+    "note": "Telek György apja. Fia 1777-es tiszapüspöki keresztelési sorában Paulus Telek alakban szerepel Kozák Erzsébet mellett. A sor tiszapüspöki, katolikus családot jelöl.",
+    "sources": [
+      "f-telek-gyorgy-1777"
+    ]
+  },
+  "781": {
+    "id": "p-kozak-erzsebet-1777",
+    "name": "Kozák Erzsébet",
+    "basis": "Egyházi anyakönyvi bejegyzés",
+    "note": "Telek György anyja. Fia 1777-es tiszapüspöki keresztelési sorában Elisabetha Kozák alakban szerepel Telek Pál mellett. A sor tiszapüspöki, katolikus családot jelöl.",
+    "sources": [
+      "f-telek-gyorgy-1777"
+    ]
+  },
+  "782": {
+    "id": "p-czako-sebestyen-1779",
+    "name": "Czakó Sebestyén",
+    "basis": "Egyházi anyakönyvi bejegyzés",
+    "note": "Czakó Erzsébet apja. Lánya keresztelési lapján Sebastianus Czakó alakban szerepel. A családot a közrendű, tiszapüspöki római katolikus lakosok közé jegyezték.",
+    "sources": [
+      "f-czako-erzsebet-1779"
+    ]
+  },
+  "783": {
+    "id": "p-ladanyi-katalin-1779",
+    "name": "Ladányi Katalin",
+    "basis": "Egyházi anyakönyvi bejegyzés",
+    "note": "Czakó Erzsébet anyja. Lánya keresztelési lapján Catharina Ladányi alakban szerepel. A családot a közrendű, tiszapüspöki római katolikus lakosok közé jegyezték.",
+    "sources": [
+      "f-czako-erzsebet-1779"
+    ]
+  }
+};
     const generationNames = ['Kiindulópont', 'Szülők', 'Nagyszülők', 'Dédszülők', 'Ükszülők', 'Szépszülők', '6. nemzedék', '7. nemzedék', '8. nemzedék'];
+    if (Object.keys(people).some(id => Number(id) >= 2 ** generationNames.length)) {
+      generationNames.push('9. nemzedék');
+    }
     const ids = Array.from({ length: 2 ** generationNames.length - 1 }, (_, index) => index + 1);
     const depth = id => Math.floor(Math.log2(id));
     const branchOf = id => depth(id) >= 2 ? branches[Math.floor(id / 2 ** (depth(id) - 2)) - 4] : undefined;
@@ -1037,7 +1933,8 @@
           ['Születési év', person.born],
           ['Halálozási év', person.died],
           ['Születési hely', person.birthplace],
-          ['Ismert gyermekek', knownChildren]
+          ['Ismert gyermekek', knownChildren],
+          ...(person.occupation ? [['Foglalkozás', person.occupation]] : [])
         ]) {
           const item = addText(facts, 'div', '');
           addText(item, 'dt', label);
@@ -1271,14 +2168,94 @@
       const eventRows = atlasData.events.map(([place, type, year, ids, description, sources, uncertainty]) => [
         atlasData.places[place][0], type, year, ids, description, sources, uncertainty
       ]);
-      eventRows.push(
-        ['Zsámbok', 'birth', 1832, [88,176,177], 'Bense Mihály keresztelése. Szülei Bense György és Holló Erzsébet.', ['f-bense-mihaly-1832']],
-        ['Jászfelsőszentgyörgy', 'marriage', 1849, [90,91,180,181,182], 'Rankó László és Kocsis Teréz házassága. A vőlegény 24 éves özvegy csizmadia, a menyasszony 19 éves.', ['f-ranko-kocsis-1849']],
-        ['Jászfelsőszentgyörgy', 'birth', 1856, [45,90,91], 'Rankó Terézia keresztelése.', ['f-ranko-kocsis-1849']],
-        ['Pusztamonostor', 'birth', 1887, [44,45], 'Bense József születése és keresztelése.', ['f-bense-jozsef-1887']],
-        ['Pusztamonostor', 'death', 1907, [44,45,90,91], 'Rankó Terézia halála, 51 évesen.', ['f-ranko-terez-1907']],
-        ['Pusztamonostor', 'marriage', 1908, [44,88,89], 'Idősebb Bense Mihály és Punyi Teréz házassága.', ['f-bense-mihaly-1908']]
-      );
+      eventRows.push(...[
+  [
+    "Zsámbok",
+    "birth",
+    1832,
+    [
+      88,
+      176,
+      177
+    ],
+    "Bense Mihály keresztelése. Szülei Bense György és Holló Erzsébet.",
+    [
+      "f-bense-mihaly-1832"
+    ]
+  ],
+  [
+    "Jászfelsőszentgyörgy",
+    "marriage",
+    1849,
+    [
+      90,
+      91,
+      180,
+      181,
+      182
+    ],
+    "Rankó László és Kocsis Teréz házassága. A vőlegény 24 éves özvegy csizmadia, a menyasszony 19 éves.",
+    [
+      "f-ranko-kocsis-1849"
+    ]
+  ],
+  [
+    "Jászfelsőszentgyörgy",
+    "birth",
+    1856,
+    [
+      45,
+      90,
+      91
+    ],
+    "Rankó Terézia keresztelése.",
+    [
+      "f-ranko-kocsis-1849"
+    ]
+  ],
+  [
+    "Pusztamonostor",
+    "birth",
+    1887,
+    [
+      44,
+      45
+    ],
+    "Bense József születése és keresztelése.",
+    [
+      "f-bense-jozsef-1887"
+    ]
+  ],
+  [
+    "Pusztamonostor",
+    "death",
+    1907,
+    [
+      44,
+      45,
+      90,
+      91
+    ],
+    "Rankó Terézia halála, 51 évesen.",
+    [
+      "f-ranko-terez-1907"
+    ]
+  ],
+  [
+    "Pusztamonostor",
+    "marriage",
+    1908,
+    [
+      44,
+      88,
+      89
+    ],
+    "Idősebb Bense Mihály és Punyi Teréz házassága.",
+    [
+      "f-bense-mihaly-1908"
+    ]
+  ]
+]);
       for (const [place, type, year, ids, description, sources, uncertainty] of eventRows) {
         const branch = ids.map(id => typeof id === 'number' ? branchOf(id)?.id : atlasData.relatives[id]?.branch).find(Boolean);
         const item = addText(byId('esemenyek-items'), 'li', '');
@@ -1400,6 +2377,62 @@
     }
     setTheme(darkMode.matches);
   </script>
+<script>(function enhanceSourceLinks() {
+  const library = document.getElementById('forrasok');
+  if (!library) return;
+
+  const hint = document.createElement('p');
+  hint.className = 'source-view-hint';
+  hint.textContent = 'A dokumentum adatai és a bejegyzés leírása itt olvasható. A hivatkozás új lapon nyitja meg az eredeti iratot a gyűjteményben.';
+  {
+    const controls = library.querySelector('.collection-controls');
+    library.insertBefore(hint, controls);
+  }
+
+  const directImages = document.createElement('ul');
+  directImages.className = 'source-direct-images';
+  const isImage = link => /\.(jpe?g|png|webp)$/i.test(link.pathname);
+  const isFamilySearch = link => /(^|\.)familysearch\.org$/i.test(link.hostname);
+  const isIndex = link => isFamilySearch(link) && link.pathname.includes('/ark:/61903/1:1:');
+  for (const card of library.querySelectorAll('#forrasok-items > li')) {
+    const links = [...card.querySelectorAll('a[href]')].filter(link => /^https?:/.test(link.getAttribute('href')));
+    if (!links.length) continue;
+
+    for (const link of links) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const familySearch = isFamilySearch(link);
+      link.title = isIndex(link) ? 'FamilySearch-névmutató · új lap'
+        : familySearch ? 'FamilySearch · új lapon nyílik meg · belépést kérhet'
+        : 'Az eredeti forrás új lapon nyílik meg';
+      link.setAttribute('aria-label', link.textContent.trim() + (familySearch ? ' · FamilySearch, új lap' : ' · új lap'));
+      link.classList.add('source-external-link');
+      if (isImage(link)) {
+        const row = document.createElement('li');
+        row.append(link.cloneNode(true));
+        directImages.append(row);
+      }
+    }
+
+    const instruction = document.createElement('small');
+    instruction.className = 'source-link-instruction';
+    instruction.textContent = isIndex(links[0]) ? 'FamilySearch-névmutató · a képelérés külön ellenőrizhető'
+      : isImage(links[0]) ? 'Közvetlen dokumentumkép · új lap'
+      : isFamilySearch(links[0])
+      ? 'Eredeti irat a FamilySearchen · új lap · belépést kérhet'
+      : 'Eredeti forrás · új lap';
+    links[0].after(instruction);
+    links[0].classList.add('source-primary-link');
+  }
+  if (directImages.children.length) {
+    const region = document.createElement('div');
+    region.className = 'panel source-direct';
+    const title = document.createElement('h3');
+    title.textContent = 'Közvetlenül megnyitható dokumentumképek';
+    region.append(title, directImages);
+    hint.after(region);
+  }
+})();</script>
 <script>(function connectJournalSources() {
   const journal = document.getElementById('naplo-items');
   if (!journal || !window.HTMLDialogElement) return;
